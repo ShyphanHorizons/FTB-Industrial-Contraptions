@@ -29,8 +29,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -169,27 +169,27 @@ public class NuclearReactorBlockEntity extends GeneratorBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		output.putInt("TimeUntilNextCycle", timeUntilNextCycle);
-		output.putBoolean("Paused", reactor.paused);
-		output.putBoolean("AllowRedstoneControl", reactor.allowRedstoneControl);
-		output.putDouble("EnergyOutput", reactor.energyOutput);
-		output.putInt("Heat", reactor.heat);
-		output.putInt("ActiveColumns", reactor.activeColumns);
-		if (debugSpeed > 0) output.putInt("DebugSpeed", debugSpeed);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putInt("TimeUntilNextCycle", timeUntilNextCycle);
+		tag.putBoolean("Paused", reactor.paused);
+		tag.putBoolean("AllowRedstoneControl", reactor.allowRedstoneControl);
+		tag.putDouble("EnergyOutput", reactor.energyOutput);
+		tag.putInt("Heat", reactor.heat);
+		tag.putInt("ActiveColumns", reactor.activeColumns);
+		if (debugSpeed > 0) tag.putInt("DebugSpeed", debugSpeed);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		timeUntilNextCycle = input.getIntOr("TimeUntilNextCycle", 0);
-		reactor.paused = input.getBooleanOr("Paused", true);
-		reactor.allowRedstoneControl = input.getBooleanOr("AllowRedstoneControl", false);
-		reactor.energyOutput = input.getDoubleOr("EnergyOutput", 0D);
-		reactor.heat = input.getIntOr("Heat", 0);
-		reactor.activeColumns = Math.max(3, Math.min(NuclearReactor.MAX_COLUMNS, input.getIntOr("ActiveColumns", 3)));
-		debugSpeed = input.getIntOr("DebugSpeed", 0);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		timeUntilNextCycle = tag.getInt("TimeUntilNextCycle");
+		reactor.paused = !tag.contains("Paused") || tag.getBoolean("Paused");
+		reactor.allowRedstoneControl = tag.getBoolean("AllowRedstoneControl");
+		reactor.energyOutput = tag.getDouble("EnergyOutput");
+		reactor.heat = tag.getInt("Heat");
+		reactor.activeColumns = Math.max(3, Math.min(NuclearReactor.MAX_COLUMNS, tag.getInt("ActiveColumns")));
+		debugSpeed = tag.getInt("DebugSpeed");
 		pendingChamberRecompute = true;
 	}
 
