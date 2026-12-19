@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/purple"
+      "ingredient": "minecraft:purple_dye"
     }
   ],
   "outputs": [
