@@ -11,14 +11,14 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ElytraItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 import net.minecraft.world.phys.Vec3;
 
 
-public class MechanicalElytraItem extends Item implements EnergyItemHandler {
+public class MechanicalElytraItem extends ElytraItem implements EnergyItemHandler {
 	public MechanicalElytraItem(Properties props) {
 		super(props.stacksTo(1));
 	}
@@ -39,30 +39,35 @@ public class MechanicalElytraItem extends Item implements EnergyItemHandler {
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
-		if (slot != EquipmentSlot.CHEST) return;
+	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+		if (!(level instanceof ServerLevel serverLevel)) return;
 		if (!(entity instanceof LivingEntity le)) return;
-
-		if (le.isFallFlying()) {
-			tickFlight(stack, le);
-			return;
-		}
+		if (le.getItemBySlot(EquipmentSlot.CHEST) != stack || le.isFallFlying()) return;
 
 		double rechargeRate = FTBICConfig.EQUIPMENT.MECHANICAL_ELYTRA_RECHARGE.get();
 		if (rechargeRate <= 0D) return;
-		if (!level.isBrightOutside()) return;
-		if (!level.canSeeSky(le.blockPosition())) return;
+		if (serverLevel.getSkyDarken() >= 4) return;
+		if (!serverLevel.canSeeSky(le.blockPosition())) return;
 		insertEnergy(stack, rechargeRate, false);
 	}
 
-	private void tickFlight(ItemStack stack, LivingEntity le) {
+	@Override
+	public boolean canElytraFly(ItemStack stack, LivingEntity entity) {
+		return isCreativeEnergyItem() || getEnergy(stack) > 0D;
+	}
+
+	@Override
+	public boolean elytraFlightTick(ItemStack stack, LivingEntity entity, int flightTicks) {
+		return entity instanceof LivingEntity living && tickFlight(stack, living);
+	}
+
+	private boolean tickFlight(ItemStack stack, LivingEntity le) {
 		double drain = FTBICConfig.EQUIPMENT.ARMOR_FLIGHT_ENERGY.get();
 		if (drain > 0D && !isCreativeEnergyItem()) {
 			double available = getEnergy(stack);
 			if (available < drain) {
 				setEnergy(stack, 0D);
-				le.stopFallFlying();
-				return;
+				return false;
 			}
 			setEnergy(stack, available - drain);
 		}
@@ -83,6 +88,7 @@ public class MechanicalElytraItem extends Item implements EnergyItemHandler {
 			le.setDeltaMovement(m.add(v.x * d1 + (v.x * d0 - m.x) * 0.5D, v.y * d1 + (v.y * d0 - m.y) * 0.5D, v.z * d1 + (v.z * d0 - m.z) * 0.5D));
 			damageEnergyItem(stack, FTBICConfig.EQUIPMENT.ARMOR_FLIGHT_BOOST.get());
 		}
+		return true;
 	}
 
 	@Override
