@@ -23,7 +23,7 @@ import java.util.Map;
 
 public final class ClientRecipeCache {
 	private static IJeiRuntime runtime;
-	private static final Map<RecipeType<?>, List<?>> CACHE = new HashMap<>();
+	private static final Map<RecipeType<?>, List<Object>> CACHE = new HashMap<>();
 	private static final RecipeType<MachineRecipe> FTBIC_SMELTING =
 			RecipeType.create(FTBIC.MOD_ID, "smelting", MachineRecipe.class);
 
@@ -103,7 +103,7 @@ public final class ClientRecipeCache {
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static synchronized void pushToJei() {
 		if (runtime == null) return;
-		for (Map.Entry<RecipeType<?>, List<?>> entry : CACHE.entrySet()) {
+		for (Map.Entry<RecipeType<?>, List<Object>> entry : CACHE.entrySet()) {
 			if (entry.getValue().isEmpty()) continue;
 			try {
 				runtime.getRecipeManager().addRecipes((RecipeType) entry.getKey(), (List) entry.getValue());
