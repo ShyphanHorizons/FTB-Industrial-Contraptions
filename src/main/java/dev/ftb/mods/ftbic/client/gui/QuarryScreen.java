@@ -2,8 +2,7 @@ package dev.ftb.mods.ftbic.client.gui;
 
 import dev.ftb.mods.ftbic.screen.QuarryMenu;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,7 +16,7 @@ public class QuarryScreen extends ElectricBlockScreen<QuarryMenu> {
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 6; x++) {
 				drawSlot(g, leftPos + 7 + x * 18, topPos + 16 + y * 18);
@@ -32,24 +31,24 @@ public class QuarryScreen extends ElectricBlockScreen<QuarryMenu> {
 	}
 
 	@Override
-	protected void extractOverlayTooltips(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-		super.extractOverlayTooltips(g, mouseX, mouseY);
+	protected void renderOverlayTooltips(GuiGraphics g, int mouseX, int mouseY) {
+		super.renderOverlayTooltips(g, mouseX, mouseY);
 		if (isIn(mouseX, mouseY, leftPos + 129, topPos + 17, 9, 10)) {
-			g.setTooltipForNextFrame(
+			g.renderTooltip(this.font, 
 					Component.literal(this.menu.isPaused() ? "Paused. Click to resume." : "Running. Click to pause."),
 					mouseX, mouseY);
 		}
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		if (isIn(mx, my, leftPos + 129, topPos + 17, 9, 10)) {
 			Minecraft.getInstance().player.connection.send(
 					new ServerboundContainerButtonClickPacket(menu.containerId, 0));
 			return true;
 		}
-		return super.mouseClicked(event, dragging);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 }
