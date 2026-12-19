@@ -10,14 +10,11 @@ import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeHolderType;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 
-public class BasicGeneratorFuelCategory extends AbstractRecipeCategory<RecipeHolder<BasicGeneratorFuelRecipe>> {
+public class BasicGeneratorFuelCategory extends AbstractRecipeCategory<BasicGeneratorFuelRecipe> {
 	public static final int WIDTH = 148;
 	public static final int HEIGHT = 26;
 
@@ -29,20 +26,20 @@ public class BasicGeneratorFuelCategory extends AbstractRecipeCategory<RecipeHol
 	}
 
 	@SuppressWarnings("unchecked")
-	private static IRecipeHolderType<BasicGeneratorFuelRecipe> jeiType() {
-		return IRecipeType.create((RecipeType<BasicGeneratorFuelRecipe>) (RecipeType<?>) FTBICRecipes.BASIC_GENERATOR_FUEL.get());
+	private static RecipeType<BasicGeneratorFuelRecipe> jeiType() {
+		return RecipeType.create("ftbic", "basic_generator_fuel", BasicGeneratorFuelRecipe.class);
 	}
 
 	@Override
-	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<BasicGeneratorFuelRecipe> holder, IFocusGroup focuses) {
+	public void setRecipe(IRecipeLayoutBuilder builder, BasicGeneratorFuelRecipe recipe, IFocusGroup focuses) {
 		builder.addInputSlot(4, 4)
 				.setStandardSlotBackground()
-				.add(holder.value().ingredient());
+				.add(recipe.ingredient());
 	}
 
 	@Override
-	public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<BasicGeneratorFuelRecipe> holder, IFocusGroup focuses) {
-		int ticks = holder.value().ticks();
+	public void createRecipeExtras(IRecipeExtrasBuilder builder, BasicGeneratorFuelRecipe recipe, IFocusGroup focuses) {
+		int ticks = recipe.ticks();
 		double seconds = ticks / 20.0D;
 		double zapsPerTick = FTBICItems.safeGet(
 				FTBICConfig.MACHINES.BASIC_GENERATOR_OUTPUT, 10D);
