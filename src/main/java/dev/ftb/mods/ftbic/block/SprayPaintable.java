@@ -26,10 +26,18 @@ public interface SprayPaintable {
 	}
 
 	default boolean paint(BlockState state, Level level, BlockPos pos, boolean dark) {
-		if (state.getValue(DARK) != dark) {
-			level.setBlock(pos, state.setValue(DARK, dark), 3);
-			return true;
+		BlockState target = state;
+		if (target.hasProperty(DARK) && target.getValue(DARK) != dark) {
+			target = target.setValue(DARK, dark);
 		}
-		return false;
+		DyeColor color = dark ? DyeColor.BLACK : DyeColor.WHITE;
+		if (target.hasProperty(COLOR) && target.getValue(COLOR) != color) {
+			target = target.setValue(COLOR, color);
+		}
+		if (target == state) {
+			return false;
+		}
+		level.setBlock(pos, target, 3);
+		return true;
 	}
 }
