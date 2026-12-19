@@ -94,7 +94,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void basicGeneratorBurnsCoal(GameTestHelper helper) {
+	public static void basicGeneratorBurnsCoal(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.BASIC_GENERATOR.block.get());
 
@@ -114,7 +114,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void basicGeneratorEmptyStaysIdle(GameTestHelper helper) {
+	public static void basicGeneratorEmptyStaysIdle(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.BASIC_GENERATOR.block.get());
 
@@ -131,7 +131,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void basicGeneratorStopsWhenFull(GameTestHelper helper) {
+	public static void basicGeneratorStopsWhenFull(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.BASIC_GENERATOR.block.get());
 
@@ -151,7 +151,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void solarPanelDay(GameTestHelper helper) {
+	public static void solarPanelDay(GameTestHelper helper) {
 		setDayTime(helper, 6000L);
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_SOLAR_PANEL.block.get());
@@ -168,7 +168,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void solarPanelNight(GameTestHelper helper) {
+	public static void solarPanelNight(GameTestHelper helper) {
 		setDayTime(helper, 18000L);
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_SOLAR_PANEL.block.get());
@@ -188,7 +188,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void solarPanelObstructed(GameTestHelper helper) {
+	public static void solarPanelObstructed(GameTestHelper helper) {
 		setDayTime(helper, 6000L);
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_SOLAR_PANEL.block.get());
@@ -206,7 +206,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void evSolarOutputsMoreThanLv(GameTestHelper helper) {
+	public static void evSolarOutputsMoreThanLv(GameTestHelper helper) {
 		setDayTime(helper, 6000L);
 		BlockPos lvPos = new BlockPos(2, 2, 4);
 		BlockPos evPos = new BlockPos(6, 2, 4);
@@ -230,7 +230,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void geothermalConsumesLava(GameTestHelper helper) {
+	public static void geothermalConsumesLava(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.GEOTHERMAL_GENERATOR.block.get());
 
@@ -253,7 +253,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void windmillOutputs(GameTestHelper helper) {
+	public static void windmillOutputs(GameTestHelper helper) {
 		helper.setBlock(SKY.below(), Blocks.STONE);
 		helper.setBlock(SKY, FTBICElectricBlocks.WIND_MILL.block.get());
 
@@ -292,7 +292,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void maceratorProducesBoneMeal(GameTestHelper helper) {
+	public static void maceratorProducesBoneMeal(GameTestHelper helper) {
 		MaceratorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.MACERATOR, MaceratorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 1);
 		be.setChanged();
@@ -308,7 +308,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void advancedMaceratorProducesBoneMeal(GameTestHelper helper) {
+	public static void advancedMaceratorProducesBoneMeal(GameTestHelper helper) {
 		AdvancedMaceratorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.ADVANCED_MACERATOR, AdvancedMaceratorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 1);
 		be.setChanged();
@@ -322,7 +322,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void compressorProducesSandstone(GameTestHelper helper) {
+	public static void compressorProducesSandstone(GameTestHelper helper) {
 		CompressorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.COMPRESSOR, CompressorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.SAND, 8);
 		be.setChanged();
@@ -336,7 +336,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void advancedCompressorProducesSandstone(GameTestHelper helper) {
+	public static void advancedCompressorProducesSandstone(GameTestHelper helper) {
 		AdvancedCompressorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.ADVANCED_COMPRESSOR, AdvancedCompressorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.SAND, 8);
 		be.setChanged();
@@ -350,7 +350,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void centrifugeProducesFlint(GameTestHelper helper) {
+	public static void centrifugeProducesFlint(GameTestHelper helper) {
 		CentrifugeBlockEntity be = placeMachine(helper, FTBICElectricBlocks.CENTRIFUGE, CentrifugeBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.GRAVEL, 4);
 		be.setChanged();
@@ -364,7 +364,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void centrifugeRejectsInputBelowRecipeCount(GameTestHelper helper) {
+	public static void centrifugeRejectsInputBelowRecipeCount(GameTestHelper helper) {
 		CentrifugeBlockEntity be = placeMachine(helper, FTBICElectricBlocks.CENTRIFUGE, CentrifugeBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.KELP, 3);
 		be.setChanged();
@@ -379,7 +379,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void centrifugeConsumesCountFromInputKelp(GameTestHelper helper) {
+	public static void centrifugeConsumesCountFromInputKelp(GameTestHelper helper) {
 		CentrifugeBlockEntity be = placeMachine(helper, FTBICElectricBlocks.CENTRIFUGE, CentrifugeBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.KELP, 20);
 		be.setChanged();
@@ -395,7 +395,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void advancedCentrifugeProducesFlint(GameTestHelper helper) {
+	public static void advancedCentrifugeProducesFlint(GameTestHelper helper) {
 		AdvancedCentrifugeBlockEntity be = placeMachine(helper, FTBICElectricBlocks.ADVANCED_CENTRIFUGE, AdvancedCentrifugeBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.GRAVEL, 4);
 		be.setChanged();
@@ -409,7 +409,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void poweredFurnaceSmeltsRawIron(GameTestHelper helper) {
+	public static void poweredFurnaceSmeltsRawIron(GameTestHelper helper) {
 		PoweredFurnaceBlockEntity be = placeMachine(helper, FTBICElectricBlocks.POWERED_FURNACE, PoweredFurnaceBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.RAW_IRON, 1);
 		be.setChanged();
@@ -423,7 +423,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 400)
-	static void advancedPoweredFurnaceSmeltsRawIron(GameTestHelper helper) {
+	public static void advancedPoweredFurnaceSmeltsRawIron(GameTestHelper helper) {
 		AdvancedPoweredFurnaceBlockEntity be = placeMachine(helper, FTBICElectricBlocks.ADVANCED_POWERED_FURNACE, AdvancedPoweredFurnaceBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.RAW_IRON, 1);
 		be.setChanged();
@@ -437,7 +437,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void maceratorNoRecipeNoProgress(GameTestHelper helper) {
+	public static void maceratorNoRecipeNoProgress(GameTestHelper helper) {
 		MaceratorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.MACERATOR, MaceratorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.APPLE, 4);
 		be.setChanged();
@@ -452,7 +452,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void machineSleepsWhenOutputFull(GameTestHelper helper) {
+	public static void machineSleepsWhenOutputFull(GameTestHelper helper) {
 		MaceratorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.MACERATOR, MaceratorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 4);
 		ItemStack blocker = new ItemStack(Items.BONE_MEAL, Items.BONE_MEAL.getDefaultMaxStackSize());
@@ -469,7 +469,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void machineConsumesEnergyPerTick(GameTestHelper helper) {
+	public static void machineConsumesEnergyPerTick(GameTestHelper helper) {
 		MaceratorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.MACERATOR, MaceratorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 8);
 		double before = be.energy;
@@ -490,7 +490,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void overclockerIncreasesSpeed(GameTestHelper helper) {
+	public static void overclockerIncreasesSpeed(GameTestHelper helper) {
 		BasicMachineBlockEntity be = placeMacerator(helper);
 		double baseSpeed = be.progressSpeed;
 		be.upgradeInventory.setStackInSlot(0, new ItemStack(FTBICItems.OVERCLOCKER_UPGRADE.get(), 1));
@@ -501,7 +501,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void overclockerIncreasesEnergyUse(GameTestHelper helper) {
+	public static void overclockerIncreasesEnergyUse(GameTestHelper helper) {
 		BasicMachineBlockEntity be = placeMacerator(helper);
 		double baseUse = be.energyUse;
 		be.upgradeInventory.setStackInSlot(0, new ItemStack(FTBICItems.OVERCLOCKER_UPGRADE.get(), 1));
@@ -512,7 +512,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void stackedOverclockersMultiplicative(GameTestHelper helper) {
+	public static void stackedOverclockersMultiplicative(GameTestHelper helper) {
 		BasicMachineBlockEntity a = placeMacerator(helper);
 		a.upgradeInventory.setStackInSlot(0, new ItemStack(FTBICItems.OVERCLOCKER_UPGRADE.get(), 1));
 		double oneSpeed = a.progressSpeed;
@@ -526,7 +526,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void transformerUpgradeIncreasesInputCap(GameTestHelper helper) {
+	public static void transformerUpgradeIncreasesInputCap(GameTestHelper helper) {
 		BasicMachineBlockEntity be = placeMacerator(helper);
 		double baseInput = be.maxInputEnergy;
 		be.upgradeInventory.setStackInSlot(0, new ItemStack(FTBICItems.TRANSFORMER_UPGRADE.get(), 1));
@@ -539,7 +539,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void storageUpgradeIncreasesCapacity(GameTestHelper helper) {
+	public static void storageUpgradeIncreasesCapacity(GameTestHelper helper) {
 		BasicMachineBlockEntity be = placeMacerator(helper);
 		double baseCap = be.energyCapacity;
 		be.upgradeInventory.setStackInSlot(0, new ItemStack(FTBICItems.ENERGY_STORAGE_UPGRADE.get(), 1));
@@ -550,7 +550,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void ejectorUpgradeSetsAutoEject(GameTestHelper helper) {
+	public static void ejectorUpgradeSetsAutoEject(GameTestHelper helper) {
 		BasicMachineBlockEntity be = placeMacerator(helper);
 		helper.assertFalse(be.autoEject, "autoEject should be false by default");
 
@@ -561,7 +561,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void upgradePersistedAcrossSave(GameTestHelper helper) {
+	public static void upgradePersistedAcrossSave(GameTestHelper helper) {
 		BasicMachineBlockEntity be = placeMacerator(helper);
 		be.upgradeInventory.setStackInSlot(0, new ItemStack(FTBICItems.OVERCLOCKER_UPGRADE.get(), 2));
 		double speedWithUpgrades = be.progressSpeed;
@@ -580,7 +580,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void batteryBoxDrainsInputBattery(GameTestHelper helper) {
+	public static void batteryBoxDrainsInputBattery(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_BATTERY_BOX.block.get());
 		LVBatteryBoxBlockEntity box = helper.getBlockEntity(CENTER, LVBatteryBoxBlockEntity.class);
@@ -602,7 +602,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void batteryBoxChargesOutputBattery(GameTestHelper helper) {
+	public static void batteryBoxChargesOutputBattery(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_BATTERY_BOX.block.get());
 		LVBatteryBoxBlockEntity box = helper.getBlockEntity(CENTER, LVBatteryBoxBlockEntity.class);
@@ -624,7 +624,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void batteryBoxOutputFaceOnly(GameTestHelper helper) {
+	public static void batteryBoxOutputFaceOnly(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_BATTERY_BOX.block.get());
 		BatteryBoxBlockEntity box = helper.getBlockEntity(CENTER, BatteryBoxBlockEntity.class);
@@ -643,7 +643,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void transformerFaceGeometry(GameTestHelper helper) {
+	public static void transformerFaceGeometry(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_TRANSFORMER.block.get());
 		TransformerBlockEntity tr = helper.getBlockEntity(CENTER, LVTransformerBlockEntity.class);
@@ -662,7 +662,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void cableConnectsGenToMachine(GameTestHelper helper) {
+	public static void cableConnectsGenToMachine(GameTestHelper helper) {
 		BlockPos genPos = new BlockPos(1, 2, 4);
 		BlockPos cablePos = new BlockPos(2, 2, 4);
 		BlockPos machinePos = new BlockPos(3, 2, 4);
@@ -690,7 +690,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void burntCableDoesNotConduct(GameTestHelper helper) {
+	public static void burntCableDoesNotConduct(GameTestHelper helper) {
 		BlockPos genPos = new BlockPos(1, 2, 4);
 		BlockPos burntPos = new BlockPos(2, 2, 4);
 		BlockPos machinePos = new BlockPos(3, 2, 4);
@@ -718,7 +718,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void burntCableStateRetainsCableShape(GameTestHelper helper) {
+	public static void burntCableStateRetainsCableShape(GameTestHelper helper) {
 		BlockPos pos = new BlockPos(4, 2, 4);
 		helper.setBlock(pos.below(), Blocks.STONE);
 		helper.setBlock(pos, FTBICBlocks.LV_CABLE.get());
@@ -734,7 +734,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void networkDistributesToMultipleMachines(GameTestHelper helper) {
+	public static void networkDistributesToMultipleMachines(GameTestHelper helper) {
 		BlockPos genPos = new BlockPos(1, 2, 4);
 		BlockPos c1 = new BlockPos(2, 2, 4);
 		BlockPos c2 = new BlockPos(3, 2, 4);
@@ -775,7 +775,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void networkRebuildOnCableRemoval(GameTestHelper helper) {
+	public static void networkRebuildOnCableRemoval(GameTestHelper helper) {
 		BlockPos genPos = new BlockPos(1, 2, 4);
 		BlockPos cablePos = new BlockPos(2, 2, 4);
 		BlockPos machinePos = new BlockPos(3, 2, 4);
@@ -814,7 +814,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void quarryPausedWithoutEnergy(GameTestHelper helper) {
+	public static void quarryPausedWithoutEnergy(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
 		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
@@ -830,7 +830,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void quarryRedstonePauseFlagSetsOnSignal(GameTestHelper helper) {
+	public static void quarryRedstonePauseFlagSetsOnSignal(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
 		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
@@ -846,7 +846,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void pumpExtractsAdjacentWater(GameTestHelper helper) {
+	public static void pumpExtractsAdjacentWater(GameTestHelper helper) {
 		BlockPos pumpPos = new BlockPos(4, 3, 4);
 		BlockPos waterPos = new BlockPos(4, 2, 4);
 		helper.setBlock(pumpPos.below().below(), Blocks.STONE);
@@ -872,7 +872,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void reactorPlacedDefaultsToPaused(GameTestHelper helper) {
+	public static void reactorPlacedDefaultsToPaused(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.NUCLEAR_REACTOR.block.get());
 		NuclearReactorBlockEntity be = helper.getBlockEntity(CENTER, NuclearReactorBlockEntity.class);
@@ -883,7 +883,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void reactorAttachedChambersIncreaseColumns(GameTestHelper helper) {
+	public static void reactorAttachedChambersIncreaseColumns(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER.north().below(), Blocks.STONE);
 		helper.setBlock(CENTER.south().below(), Blocks.STONE);
@@ -901,7 +901,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void reactorCountsAttachedChambersUpTo6(GameTestHelper helper) {
+	public static void reactorCountsAttachedChambersUpTo6(GameTestHelper helper) {
 		BlockPos center = new BlockPos(4, 3, 4);
 		helper.setBlock(center.below(), Blocks.STONE);
 		helper.setBlock(center, FTBICElectricBlocks.NUCLEAR_REACTOR.block.get());
@@ -916,7 +916,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void reactorDetonatesAtMaxHeat(GameTestHelper helper) {
+	public static void reactorDetonatesAtMaxHeat(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.NUCLEAR_REACTOR.block.get());
 		NuclearReactorBlockEntity be = helper.getBlockEntity(CENTER, NuclearReactorBlockEntity.class);
@@ -936,7 +936,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void antimatterConstructorProgresses(GameTestHelper helper) {
+	public static void antimatterConstructorProgresses(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
 		AntimatterConstructorBlockEntity be = helper.getBlockEntity(CENTER, AntimatterConstructorBlockEntity.class);
@@ -954,7 +954,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void poweredCraftingTableCraftsPlanksIntoTable(GameTestHelper helper) {
+	public static void poweredCraftingTableCraftsPlanksIntoTable(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.POWERED_CRAFTING_TABLE.block.get());
 		PoweredCraftingTableBlockEntity be = helper.getBlockEntity(CENTER, PoweredCraftingTableBlockEntity.class);
@@ -974,7 +974,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void chargePadTransfersEnergyFromBufferToStack(GameTestHelper helper) {
+	public static void chargePadTransfersEnergyFromBufferToStack(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.CHARGE_PAD.block.get());
 		ChargePadBlockEntity pad = helper.getBlockEntity(CENTER, ChargePadBlockEntity.class);
@@ -991,7 +991,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void rechargeableBatteryAcceptsAndHoldsEnergy(GameTestHelper helper) {
+	public static void rechargeableBatteryAcceptsAndHoldsEnergy(GameTestHelper helper) {
 		ItemStack battery = new ItemStack(FTBICItems.LV_BATTERY.get());
 		var h = (EnergyItemHandler) battery.getItem();
 		double cap = h.getEnergyCapacity(battery);
@@ -1002,7 +1002,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void rechargeableBatteryClearsComponentAtZero(GameTestHelper helper) {
+	public static void rechargeableBatteryClearsComponentAtZero(GameTestHelper helper) {
 		ItemStack battery = new ItemStack(FTBICItems.LV_BATTERY.get());
 		var h = (EnergyItemHandler) battery.getItem();
 		h.insertEnergy(battery, h.getEnergyCapacity(battery), false);
@@ -1015,7 +1015,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void singleUseBatteryShrinksAtZero(GameTestHelper helper) {
+	public static void singleUseBatteryShrinksAtZero(GameTestHelper helper) {
 		ItemStack stack = new ItemStack(FTBICItems.SINGLE_USE_BATTERY.get(), 2);
 		var h = (EnergyItemHandler) stack.getItem();
 		double cap = h.getEnergyCapacity(stack);
@@ -1026,7 +1026,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void singleUseBatteryCannotBeRecharged(GameTestHelper helper) {
+	public static void singleUseBatteryCannotBeRecharged(GameTestHelper helper) {
 		ItemStack stack = new ItemStack(FTBICItems.SINGLE_USE_BATTERY.get());
 		var h = (EnergyItemHandler) stack.getItem();
 		helper.assertFalse(h.canInsertEnergy(), "Single-use batteries cannot accept new energy");
@@ -1058,7 +1058,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void fluidCellFillsFromWaterOnUse(GameTestHelper helper) {
+	public static void fluidCellFillsFromWaterOnUse(GameTestHelper helper) {
 		BlockPos waterPos = new BlockPos(4, 2, 4);
 		BlockPos playerPos = new BlockPos(4, 3, 4);
 		helper.setBlock(waterPos.below(), Blocks.STONE);
@@ -1089,7 +1089,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void quarryPickaxeSilkTouchProducesStone(GameTestHelper helper) {
+	public static void quarryPickaxeSilkTouchProducesStone(GameTestHelper helper) {
 		BlockPos ore = new BlockPos(4, 1, 4);
 		BlockPos quarryPos = new BlockPos(4, 2, 4);
 		BlockPos landingPad = new BlockPos(4, 1, 2);
@@ -1120,7 +1120,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void quarryWithoutPickaxeProducesCobble(GameTestHelper helper) {
+	public static void quarryWithoutPickaxeProducesCobble(GameTestHelper helper) {
 		BlockPos ore = new BlockPos(4, 1, 4);
 		BlockPos quarryPos = new BlockPos(4, 2, 4);
 		helper.setBlock(ore, Blocks.STONE);
@@ -1144,7 +1144,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void quarryEfficiencyPickaxeSpeedsUpMining(GameTestHelper helper) {
+	public static void quarryEfficiencyPickaxeSpeedsUpMining(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
 		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
@@ -1170,7 +1170,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void quarryPickaxeRejectsNonPickaxe(GameTestHelper helper) {
+	public static void quarryPickaxeRejectsNonPickaxe(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
 		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
@@ -1188,7 +1188,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void fluidCellIngredientDisplaysFilledStack(GameTestHelper helper) {
+	public static void fluidCellIngredientDisplaysFilledStack(GameTestHelper helper) {
 		FluidCellIngredient ingredient = new FluidCellIngredient(Fluids.WATER);
 		var stacks = ingredient.getItems().toList();
 		helper.assertTrue(!stacks.isEmpty(), "Display should resolve to at least one stack");
@@ -1202,7 +1202,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 20)
-	static void energyTierTransferRatesMatchConfig(GameTestHelper helper) {
+	public static void energyTierTransferRatesMatchConfig(GameTestHelper helper) {
 		helper.assertValueEqual(FTBICConfig.ENERGY.LV_TRANSFER_RATE.get(), EnergyTier.LV.transferRate(), "LV rate");
 		helper.assertValueEqual(FTBICConfig.ENERGY.MV_TRANSFER_RATE.get(), EnergyTier.MV.transferRate(), "MV rate");
 		helper.assertValueEqual(FTBICConfig.ENERGY.HV_TRANSFER_RATE.get(), EnergyTier.HV.transferRate(), "HV rate");
@@ -1212,7 +1212,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void lvCableSurvivesWithinRate(GameTestHelper helper) {
+	public static void lvCableSurvivesWithinRate(GameTestHelper helper) {
 		BlockPos genPos = new BlockPos(1, 2, 4);
 		BlockPos cablePos = new BlockPos(2, 2, 4);
 		BlockPos machinePos = new BlockPos(3, 2, 4);
@@ -1243,7 +1243,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void lvCableBurnsWhenOverloaded(GameTestHelper helper) {
+	public static void lvCableBurnsWhenOverloaded(GameTestHelper helper) {
 		BlockPos srcPos = new BlockPos(1, 2, 4);
 		BlockPos cablePos = new BlockPos(2, 2, 4);
 		BlockPos machinePos = new BlockPos(3, 2, 4);
@@ -1268,7 +1268,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void transformerStepsMvDownToLv(GameTestHelper helper) {
+	public static void transformerStepsMvDownToLv(GameTestHelper helper) {
 		BlockPos mvSrcPos = new BlockPos(1, 2, 4);
 		BlockPos mvCablePos = new BlockPos(2, 2, 4);
 		BlockPos lvTrPos = new BlockPos(3, 2, 4);
@@ -1306,7 +1306,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void rectifierConvertsFeToZaps(GameTestHelper helper) {
+	public static void rectifierConvertsFeToZaps(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
 		LVRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
@@ -1329,7 +1329,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void rectifierFeedsDownstreamMachine(GameTestHelper helper) {
+	public static void rectifierFeedsDownstreamMachine(GameTestHelper helper) {
 		BlockPos recPos = new BlockPos(1, 2, 4);
 		BlockPos cablePos = new BlockPos(2, 2, 4);
 		BlockPos machinePos = new BlockPos(3, 2, 4);
@@ -1359,7 +1359,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void rectifierFaceGeometry(GameTestHelper helper) {
+	public static void rectifierFaceGeometry(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
 		EnergyRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
@@ -1376,7 +1376,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void rectifierRoundtripConservesEnergy(GameTestHelper helper) {
+	public static void rectifierRoundtripConservesEnergy(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
 		LVRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
@@ -1400,7 +1400,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void rectifierFeInsertIsTransactional(GameTestHelper helper) {
+	public static void rectifierFeInsertIsTransactional(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
 		LVRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
@@ -1426,7 +1426,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void teleporterPipeForwardsItemToPeer(GameTestHelper helper) {
+	public static void teleporterPipeForwardsItemToPeer(GameTestHelper helper) {
 		BlockPos aRel = CENTER, bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel), b = placeTeleporter(helper, bRel);
 		linkPeers(helper, a, aRel, b, bRel);
@@ -1445,7 +1445,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void teleporterPipeExtractsFromPeer(GameTestHelper helper) {
+	public static void teleporterPipeExtractsFromPeer(GameTestHelper helper) {
 		BlockPos aRel = CENTER, bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel), b = placeTeleporter(helper, bRel);
 		linkPeers(helper, a, aRel, b, bRel);
@@ -1462,7 +1462,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void teleporterPipeForwardsFluidToPeer(GameTestHelper helper) {
+	public static void teleporterPipeForwardsFluidToPeer(GameTestHelper helper) {
 		BlockPos aRel = CENTER, bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel), b = placeTeleporter(helper, bRel);
 		linkPeers(helper, a, aRel, b, bRel);
@@ -1479,7 +1479,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void teleporterPipeClearStorage(GameTestHelper helper) {
+	public static void teleporterPipeClearStorage(GameTestHelper helper) {
 		BlockPos aRel = CENTER;
 		BlockPos bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel);
@@ -1499,7 +1499,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void teleporterPipeClearFluids(GameTestHelper helper) {
+	public static void teleporterPipeClearFluids(GameTestHelper helper) {
 		BlockPos aRel = CENTER;
 		BlockPos bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel);
@@ -1519,7 +1519,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void teleporterPipeDrainOnActivity(GameTestHelper helper) {
+	public static void teleporterPipeDrainOnActivity(GameTestHelper helper) {
 		BlockPos aRel = CENTER;
 		BlockPos bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel);
@@ -1542,7 +1542,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void reactorSimulatorRunsAndEmitsPower(GameTestHelper helper) {
+	public static void reactorSimulatorRunsAndEmitsPower(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.REACTOR_SIMULATOR.block.get());
 		ReactorSimulatorBlockEntity sim = helper.getBlockEntity(CENTER, ReactorSimulatorBlockEntity.class);
@@ -1566,7 +1566,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void reactorSimulatorEditLock(GameTestHelper helper) {
+	public static void reactorSimulatorEditLock(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.REACTOR_SIMULATOR.block.get());
 		ReactorSimulatorBlockEntity sim = helper.getBlockEntity(CENTER, ReactorSimulatorBlockEntity.class);
@@ -1586,7 +1586,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 100)
-	static void reactorSimulatorImportRoundtrip(GameTestHelper helper) {
+	public static void reactorSimulatorImportRoundtrip(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.REACTOR_SIMULATOR.block.get());
 		ReactorSimulatorBlockEntity sim = helper.getBlockEntity(CENTER, ReactorSimulatorBlockEntity.class);
@@ -1615,7 +1615,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void teleporterPipeBalancesEnergy(GameTestHelper helper) {
+	public static void teleporterPipeBalancesEnergy(GameTestHelper helper) {
 		BlockPos aRel = CENTER;
 		BlockPos bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel);
@@ -1641,7 +1641,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 40)
-	static void teleporterExposesEnergyCapBothDirections(GameTestHelper helper) {
+	public static void teleporterExposesEnergyCapBothDirections(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.TELEPORTER.block.get());
 		TeleporterBlockEntity t = helper.getBlockEntity(CENTER, TeleporterBlockEntity.class);
@@ -1659,7 +1659,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 200)
-	static void teleporterPairRelaysPowerForRemoteExtract(GameTestHelper helper) {
+	public static void teleporterPairRelaysPowerForRemoteExtract(GameTestHelper helper) {
 		BlockPos aRel = CENTER, bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel), b = placeTeleporter(helper, bRel);
 		linkPeers(helper, a, aRel, b, bRel);
@@ -1674,7 +1674,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 40)
-	static void teleporterFiltersOtherTeleportersFromPushNetwork(GameTestHelper helper) {
+	public static void teleporterFiltersOtherTeleportersFromPushNetwork(GameTestHelper helper) {
 		BlockPos aRel = CENTER;
 		BlockPos bRel = CENTER.south(3);
 		TeleporterBlockEntity a = placeTeleporter(helper, aRel);
@@ -1689,7 +1689,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 40)
-	static void insertAcceptsPartialWhenSlotOverflows(GameTestHelper helper) {
+	public static void insertAcceptsPartialWhenSlotOverflows(GameTestHelper helper) {
 		MaceratorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.MACERATOR, MaceratorBlockEntity.class);
 		int slotCap = new ItemStack(Items.BONE).getMaxStackSize();
 		be.inputItems[0] = new ItemStack(Items.BONE, slotCap - 10); be.setChanged();
@@ -1703,7 +1703,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 220)
-	static void machineStallOnFullOutputDoesNotDropItems(GameTestHelper helper) {
+	public static void machineStallOnFullOutputDoesNotDropItems(GameTestHelper helper) {
 		MaceratorBlockEntity be = placeMachine(helper, FTBICElectricBlocks.MACERATOR, MaceratorBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 2);
 		int max = Items.BONE_MEAL.getDefaultMaxStackSize();
@@ -1726,7 +1726,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 40)
-	static void overclockerProgressSpeedScalesAsPower(GameTestHelper helper) {
+	public static void overclockerProgressSpeedScalesAsPower(GameTestHelper helper) {
 		BasicMachineBlockEntity be = placeMacerator(helper);
 		double base = be.progressSpeed;
 		double mult = FTBICConfig.MACHINES.OVERCLOCKER_SPEED.get();
@@ -1741,7 +1741,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 40)
-	static void transactionAbortRestoresMultipleSlots(GameTestHelper helper) {
+	public static void transactionAbortRestoresMultipleSlots(GameTestHelper helper) {
 		CanningMachineBlockEntity be = placeMachine(helper, FTBICElectricBlocks.CANNING_MACHINE, CanningMachineBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 5); be.inputItems[1] = new ItemStack(Items.COAL, 5); be.setChanged();
 		IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(CENTER), Direction.NORTH);
@@ -1756,7 +1756,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 40)
-	static void transactionNestedAbortPreservesOuterWrites(GameTestHelper helper) {
+	public static void transactionNestedAbortPreservesOuterWrites(GameTestHelper helper) {
 		CanningMachineBlockEntity be = placeMachine(helper, FTBICElectricBlocks.CANNING_MACHINE, CanningMachineBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 5); be.inputItems[1] = new ItemStack(Items.COAL, 5); be.setChanged();
 		IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(CENTER), Direction.NORTH);
@@ -1771,7 +1771,7 @@ public class FTBICGameTestFunctions {
 	}
 
 	@GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 40)
-	static void transactionNestedCommitMergesIntoOuter(GameTestHelper helper) {
+	public static void transactionNestedCommitMergesIntoOuter(GameTestHelper helper) {
 		CanningMachineBlockEntity be = placeMachine(helper, FTBICElectricBlocks.CANNING_MACHINE, CanningMachineBlockEntity.class);
 		be.inputItems[0] = new ItemStack(Items.BONE, 5); be.inputItems[1] = new ItemStack(Items.COAL, 5); be.setChanged();
 		IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(CENTER), Direction.NORTH);
