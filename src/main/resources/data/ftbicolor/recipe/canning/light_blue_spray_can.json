@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/light_blue"
+      "ingredient": "minecraft:light_blue_dye"
     }
   ],
   "outputs": [
