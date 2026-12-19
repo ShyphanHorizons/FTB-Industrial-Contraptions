@@ -1,7 +1,7 @@
 package dev.ftb.mods.ftbic.client.gui;
 
 import dev.ftb.mods.ftbic.screen.PoweredCraftingTableMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -14,7 +14,7 @@ public class PoweredCraftingTableScreen extends ElectricBlockScreen<PoweredCraft
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 // 3×3 grid (matches PoweredCraftingTableMenu#addMachineSlots layout x=30,y=17).
 		for (int y = 0; y < 3; y++) {
 			for (int x = 0; x < 3; x++) {
