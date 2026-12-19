@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/orange"
+      "ingredient": "minecraft:orange_dye"
     }
   ],
   "outputs": [
