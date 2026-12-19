@@ -17,9 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.items.IItemHandler;
 
 public class BasicMachineBlockEntity extends ElectricBlockEntity {
 	public final UpgradeInventory upgradeInventory;
@@ -28,7 +26,7 @@ public class BasicMachineBlockEntity extends ElectricBlockEntity {
 	public double energyUse;
 	public double progressSpeed;
 	protected double itemTransferEfficiency;
-	private BlockCapabilityCache<ResourceHandler<ItemResource>, Direction>[] itemEjectCaches;
+	private BlockCapabilityCache<IItemHandler, Direction>[] itemEjectCaches;
 
 	public BasicMachineBlockEntity(ElectricBlockInstance type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -84,15 +82,16 @@ public class BasicMachineBlockEntity extends ElectricBlockEntity {
 
 			for (Direction dir : FTBICUtils.DIRECTIONS) {
 				if (outputItems[i].isEmpty()) break;
-				ResourceHandler<ItemResource> handler = itemEjectCache(serverLevel, dir).getCapability();
+				IItemHandler handler = itemEjectCache(serverLevel, dir).getCapability();
 				if (handler == null) continue;
 
 				ItemStack stack = outputItems[i];
-				ItemResource resource = ItemResource.of(stack);
-				int inserted;
-				try (Transaction txn = Transaction.openRoot()) {
-					inserted = handler.insert(resource, stack.getCount(), txn);
-					if (inserted > 0) txn.commit();
+				int inserted = 0;
+				ItemStack remaining = stack.copy();
+				for (int targetSlot = 0; targetSlot < handler.getSlots() && !remaining.isEmpty(); targetSlot++) {
+					ItemStack after = handler.insertItem(targetSlot, remaining, false);
+					inserted += remaining.getCount() - after.getCount();
+					remaining = after;
 				}
 				if (inserted > 0) {
 					stack.shrink(inserted);
@@ -104,13 +103,13 @@ public class BasicMachineBlockEntity extends ElectricBlockEntity {
 	}
 
 	@SuppressWarnings("unchecked")
-	private BlockCapabilityCache<ResourceHandler<ItemResource>, Direction> itemEjectCache(ServerLevel serverLevel, Direction dir) {
+	private BlockCapabilityCache<IItemHandler, Direction> itemEjectCache(ServerLevel serverLevel, Direction dir) {
 		if (itemEjectCaches == null) {
 			itemEjectCaches = new BlockCapabilityCache[FTBICUtils.DIRECTIONS.length];
 		}
-		BlockCapabilityCache<ResourceHandler<ItemResource>, Direction> c = itemEjectCaches[dir.ordinal()];
+		BlockCapabilityCache<IItemHandler, Direction> c = itemEjectCaches[dir.ordinal()];
 		if (c == null) {
-			c = BlockCapabilityCache.create(Capabilities.Item.BLOCK, serverLevel,
+			c = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, serverLevel,
 					worldPosition.relative(dir), dir.getOpposite());
 			itemEjectCaches[dir.ordinal()] = c;
 		}
