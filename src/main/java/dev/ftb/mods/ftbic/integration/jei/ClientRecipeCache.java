@@ -6,15 +6,16 @@ import dev.ftb.mods.ftbic.recipe.FTBICRecipes;
 import dev.ftb.mods.ftbic.recipe.MachineRecipe;
 import dev.ftb.mods.ftbic.util.IngredientWithCount;
 import dev.ftb.mods.ftbic.util.StackWithChance;
-import mezz.jei.api.recipe.types.IRecipeHolderType;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.RecipeType as MinecraftRecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.client.Minecraft;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,7 +24,9 @@ import java.util.Map;
 
 public final class ClientRecipeCache {
 	private static IJeiRuntime runtime;
-	private static final Map<RecipeType<?>, List<RecipeHolder<?>>> CACHE = new HashMap<>();
+	private static final Map<RecipeType<?>, List<?>> CACHE = new HashMap<>();
+	private static final RecipeType<MachineRecipe> FTBIC_SMELTING =
+			RecipeType.create(FTBIC.MOD_ID, "smelting", MachineRecipe.class);
 
 	public static synchronized void setRuntime(IJeiRuntime jeiRuntime) {
 		runtime = jeiRuntime;
@@ -37,33 +40,34 @@ public final class ClientRecipeCache {
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public static synchronized void applySyncedRecipes(List<RecipeHolder<?>> recipes) {
 		CACHE.clear();
-		RecipeType<?> ftbicSmelting = FTBICRecipes.SMELTING.TYPE.get();
 		double baseTicks = FTBICConfig.MACHINES.MACHINE_RECIPE_BASE_TICKS.get();
-		for (RecipeHolder<?> h : recipes) {
-			if (h.value() instanceof SmeltingRecipe sr) {
-				ItemStack result = sr.assemble(new SingleRecipeInput(ItemStack.EMPTY));
+		for (RecipeHolder<?> holder : recipes) {
+			Recipe<?> recipe = holder.value();
+			if (recipe instanceof SmeltingRecipe smelting) {
+				var level = Minecraft.getInstance().level;
+				if (level == null || smelting.getIngredients().isEmpty()) continue;
+				ItemStack result = smelting.getResultItem(level.registryAccess());
 				if (result.isEmpty()) continue;
-				ItemStackTemplate template = new ItemStackTemplate(
-						result.typeHolder(), result.getCount(), result.getComponentsPatch());
-				MachineRecipe mr = new MachineRecipe(
+				MachineRecipe machineRecipe = new MachineRecipe(
 						FTBICRecipes.SMELTING,
-						List.of(new IngredientWithCount(sr.input(), 1)),
+						List.of(new IngredientWithCount(smelting.getIngredients().get(0), 1)),
 						List.of(),
-						List.of(new StackWithChance(template, 1D)),
+						List.of(new StackWithChance(result, 1D)),
 						List.of(),
-						sr.cookingTime() / baseTicks,
+						smelting.getCookingTime() / baseTicks,
 						false);
-				CACHE.computeIfAbsent(ftbicSmelting, k -> new ArrayList<>()).add(new RecipeHolder(h.id(), mr));
+				CACHE.computeIfAbsent(FTBIC_SMELTING, key -> new ArrayList<>()).add(machineRecipe);
 			} else {
-				RecipeType<?> t = h.value().getType();
-				CACHE.computeIfAbsent(t, k -> new ArrayList<>()).add(h);
+				RecipeType<?> jeiType = toJeiType(recipe.getType());
+				if (jeiType != null) {
+					CACHE.computeIfAbsent(jeiType, key -> new ArrayList<>()).add(recipe);
+				}
 			}
 		}
 		pushToJei();
 	}
 
-	@SuppressWarnings({"unchecked", "rawtypes"})
-	public static synchronized void showRecipesForType(RecipeType<?> vanillaType) {
+	public static synchronized void showRecipesForType(net.minecraft.world.item.crafting.RecipeType<?> vanillaType) {
 		showRecipesForTypes(List.of(vanillaType));
 	}
 
@@ -72,35 +76,40 @@ public final class ClientRecipeCache {
 		runtime.getIngredientFilter().setFilterText(text);
 	}
 
-	@SuppressWarnings({"unchecked", "rawtypes"})
-	public static synchronized void showRecipesForTypes(List<RecipeType<?>> vanillaTypes) {
-		if (runtime == null) {
-			return;
+	public static synchronized void showRecipesForTypes(List<net.minecraft.world.item.crafting.RecipeType<?>> vanillaTypes) {
+		if (runtime == null) return;
+		List<RecipeType<?>> jeiTypes = new ArrayList<>();
+		for (net.minecraft.world.item.crafting.RecipeType<?> type : vanillaTypes) {
+			RecipeType<?> mapped = toJeiType(type);
+			if (mapped != null) jeiTypes.add(mapped);
 		}
-		List<IRecipeType<?>> jeiTypes = new ArrayList<>();
-		for (RecipeType<?> t : vanillaTypes) {
-			jeiTypes.add((IRecipeType) IRecipeHolderType.create((RecipeType) t));
-		}
-		runtime.getRecipesGui().showTypes(jeiTypes);
+		if (!jeiTypes.isEmpty()) runtime.getRecipesGui().showTypes(jeiTypes);
 	}
 
+	private static RecipeType<?> toJeiType(net.minecraft.world.item.crafting.RecipeType<?> type) {
+		var id = BuiltInRegistries.RECIPE_TYPE.getKey(type);
+		if (id == null || !id.getNamespace().equals("minecraft")) return null;
+		return switch (id.getPath()) {
+			case "crafting" -> RecipeTypes.CRAFTING;
+			case "smelting" -> RecipeTypes.SMELTING;
+			case "blasting" -> RecipeTypes.BLASTING;
+			case "smoking" -> RecipeTypes.SMOKING;
+			case "campfire_cooking" -> RecipeTypes.CAMPFIRE_COOKING;
+			case "stonecutting" -> RecipeTypes.STONECUTTING;
+			case "smithing" -> RecipeTypes.SMITHING;
+			default -> null;
+		};
+	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static synchronized void pushToJei() {
-		if (runtime == null) {
-			return;
-		}
-
-		for (Map.Entry<RecipeType<?>, List<RecipeHolder<?>>> entry : CACHE.entrySet()) {
-			RecipeType<?> vanillaType = entry.getKey();
-			List<RecipeHolder<?>> holders = entry.getValue();
-			if (holders.isEmpty()) continue;
-
-			IRecipeHolderType<?> jeiType = IRecipeHolderType.create((RecipeType) vanillaType);
+		if (runtime == null) return;
+		for (Map.Entry<RecipeType<?>, List<?>> entry : CACHE.entrySet()) {
+			if (entry.getValue().isEmpty()) continue;
 			try {
-				runtime.getRecipeManager().addRecipes((IRecipeType) jeiType, (List) holders);
+				runtime.getRecipeManager().addRecipes((RecipeType) entry.getKey(), (List) entry.getValue());
 			} catch (Throwable t) {
-				FTBIC.LOGGER.warn("ClientRecipeCache.pushToJei: failed for {}: {}", vanillaType, t.toString());
+				FTBIC.LOGGER.warn("ClientRecipeCache.pushToJei: failed for {}: {}", entry.getKey(), t.toString());
 			}
 		}
 	}
