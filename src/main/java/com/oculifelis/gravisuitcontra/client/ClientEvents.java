@@ -19,6 +19,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class ClientEvents {
     private static final int KEY_G = 71;
     private static final int KEY_M = 77;
+    private static boolean lastJump;
     public static final KeyMapping FLIGHT_KEY = new KeyMapping("key.gravisuitcontra.flight", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_G, "key.categories.gameplay");
     public static final KeyMapping MODE_KEY = new KeyMapping("key.gravisuitcontra.mode", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_M, "key.categories.gameplay");
 
@@ -36,7 +37,12 @@ public final class ClientEvents {
         LocalPlayer player = mc.player;
         if (player == null || mc.isPaused()) return;
         while (FLIGHT_KEY.consumeClick()) PacketDistributor.sendToServer(new KeyPayload(KeyPayload.FLIGHT));
-        while (MODE_KEY.consumeClick()) ClientPacketDistributor.sendToServer(new KeyPayload(KeyPayload.MODE));
-        JetpackLogic.tick(player, player.input.jumping, true);
+        while (MODE_KEY.consumeClick()) PacketDistributor.sendToServer(new KeyPayload(KeyPayload.MODE));
+        boolean jump = player.input.jumping;
+        if (jump != lastJump) {
+            lastJump = jump;
+            PacketDistributor.sendToServer(new KeyPayload(jump ? KeyPayload.JUMP_START : KeyPayload.JUMP_STOP));
+        }
+        JetpackLogic.tick(player, jump, true);
     }
 }

@@ -63,11 +63,11 @@ public final class ModItems {
             new GearStats.Mode(VajraItem.SILK, 0, 1F, 1F, 0)), 0D, 0);
 
     public static final DeferredItem<GravitationChestplateItem> GRAVITATION_CHESTPLATE = energy(item("gravitation_chestplate",
-            id -> new GravitationChestplateItem(chest(id, "gravitation").enchantable(15).rarity(Rarity.EPIC).fireResistant(), GRAVITATION_STATS)));
+            id -> new GravitationChestplateItem(chest(id, "gravitation").rarity(Rarity.EPIC).fireResistant(), GRAVITATION_STATS)));
     public static final DeferredItem<JetpackItem> ADVANCED_JETPACK = energy(item("advanced_jetpack",
             id -> new JetpackItem(chest(id, "advanced_jetpack").rarity(Rarity.UNCOMMON), JETPACK_STATS)));
     public static final DeferredItem<AdvancedCarbonChestplateItem> ADVANCED_CARBON_CHESTPLATE = energy(item("advanced_carbon_chestplate",
-            id -> new AdvancedCarbonChestplateItem(chest(id, "advanced_carbon").enchantable(10).rarity(Rarity.RARE), CARBON_JETPACK_STATS)));
+            id -> new AdvancedCarbonChestplateItem(chest(id, "advanced_carbon").rarity(Rarity.RARE), CARBON_JETPACK_STATS)));
     public static final DeferredItem<ChestEnergyItem> ADVANCED_LAPPACK = energy(item("advanced_lappack",
             id -> new ChestEnergyItem(chest(id, "advanced_lappack").rarity(Rarity.UNCOMMON), ADVANCED_LAPPACK_STATS)));
     public static final DeferredItem<ChestEnergyItem> ULTIMATE_LAPPACK = energy(item("ultimate_lappack",
@@ -75,11 +75,11 @@ public final class ModItems {
     public static final DeferredItem<ChestEnergyItem> EPIC_LAPPACK = energy(item("epic_lappack",
             id -> new ChestEnergyItem(chest(id, "epic_lappack").rarity(Rarity.EPIC).fireResistant(), EPIC_LAPPACK_STATS)));
     public static final DeferredItem<DrillItem> ADVANCED_DRILL = energy(item("advanced_drill",
-            id -> new DrillItem(props(id).enchantable(10).rarity(Rarity.UNCOMMON), EnergyTier.HV, DRILL_STATS, 7D, -2.8D)));
+            id -> new DrillItem(props(id).rarity(Rarity.UNCOMMON), EnergyTier.HV, DRILL_STATS, 7D, -2.8D)));
     public static final DeferredItem<ChainsawItem> ADVANCED_CHAINSAW = energy(item("advanced_chainsaw",
-            id -> new ChainsawItem(props(id).enchantable(10).rarity(Rarity.UNCOMMON), EnergyTier.HV, CHAINSAW_STATS, 11D, -2.6D)));
+            id -> new ChainsawItem(props(id).rarity(Rarity.UNCOMMON), EnergyTier.HV, CHAINSAW_STATS, 11D, -2.6D)));
     public static final DeferredItem<VajraItem> VAJRA = energy(item("vajra",
-            id -> new VajraItem(props(id).enchantable(15).rarity(Rarity.EPIC).fireResistant(), EnergyTier.EV, VAJRA_STATS, 3D, -2.4D)));
+            id -> new VajraItem(props(id).rarity(Rarity.EPIC).fireResistant(), EnergyTier.EV, VAJRA_STATS, 3D, -2.4D)));
 
     public static final DeferredItem<Item> SUPERCONDUCTOR_COVER = part("superconductor_cover");
     public static final DeferredItem<Item> SUPERCONDUCTOR = part("superconductor");

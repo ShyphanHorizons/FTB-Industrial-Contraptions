@@ -14,6 +14,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public record KeyPayload(byte key) implements CustomPacketPayload {
     public static final byte FLIGHT = 0;
     public static final byte MODE = 1;
+    public static final byte JUMP_START = 2;
+    public static final byte JUMP_STOP = 3;
     public static final Type<KeyPayload> TYPE = new Type<>(GraviSuitContra.id("key"));
     public static final StreamCodec<ByteBuf, KeyPayload> STREAM_CODEC =
             StreamCodec.composite(ByteBufCodecs.BYTE, KeyPayload::key, KeyPayload::new);

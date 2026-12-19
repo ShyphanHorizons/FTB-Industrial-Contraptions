@@ -1,9 +1,99 @@
 {
   "variants": {
-    "dark=false": {
+    "dark=false,color=white": {
       "model": "ftbic:block/electric/light/mv_solar_panel"
     },
-    "dark=true": {
+    "dark=false,color=orange": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=magenta": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=light_blue": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=yellow": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=lime": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=pink": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=gray": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=light_gray": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=cyan": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=purple": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=blue": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=brown": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=green": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=red": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=false,color=black": {
+      "model": "ftbic:block/electric/light/mv_solar_panel"
+    },
+    "dark=true,color=white": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=orange": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=magenta": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=light_blue": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=yellow": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=lime": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=pink": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=gray": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=light_gray": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=cyan": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=purple": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=blue": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=brown": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=green": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=red": {
+      "model": "ftbic:block/electric/dark/mv_solar_panel"
+    },
+    "dark=true,color=black": {
       "model": "ftbic:block/electric/dark/mv_solar_panel"
     }
   }

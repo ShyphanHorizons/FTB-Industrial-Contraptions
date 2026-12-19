@@ -1,6 +1,51 @@
 {
   "variants": {
-    "": {
+    "color=white": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=orange": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=magenta": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=light_blue": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=yellow": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=lime": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=pink": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=gray": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=light_gray": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=cyan": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=purple": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=blue": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=brown": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=green": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=red": {
+      "model": "ftbic:block/nuclear_reactor_chamber"
+    },
+    "color=black": {
       "model": "ftbic:block/nuclear_reactor_chamber"
     }
   }

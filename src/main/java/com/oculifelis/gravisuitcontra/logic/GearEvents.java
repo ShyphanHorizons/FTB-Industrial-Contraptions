@@ -189,7 +189,7 @@ public final class GearEvents {
         GearStats.Shield shield = GearStats.of(chest).shield().orElse(null);
         if (shield == null || !wearsShieldSet(sp) || g.getEnergy(chest) < shield.idleCost()) {
             chest.set(ModComponents.SHIELD.get(), false);
-            sp.sendOverlayMessage(Component.translatable("message.gravisuitcontra.shield_down"));
+            sp.displayClientMessage(Component.translatable("message.gravisuitcontra.shield_down"), true);
             return;
         }
         g.setEnergy(chest, g.getEnergy(chest) - shield.idleCost());
@@ -234,30 +234,30 @@ public final class GearEvents {
         ItemStack chest = sp.getItemBySlot(EquipmentSlot.CHEST);
         if (key == 0) {
             if (chest.getItem() instanceof GravitationChestplateItem) {
-                sp.sendOverlayMessage(Component.translatable("message.gravisuitcontra.flight", onOff(toggle(chest, ModComponents.FLIGHT.get()))));
+                sp.displayClientMessage(Component.translatable("message.gravisuitcontra.flight", onOff(toggle(chest, ModComponents.FLIGHT.get()))), true);
             } else if (chest.getItem() instanceof JetpackGear) {
-                sp.sendOverlayMessage(Component.translatable("message.gravisuitcontra.hover", onOff(toggle(chest, ModComponents.HOVER.get()))));
+                sp.displayClientMessage(Component.translatable("message.gravisuitcontra.hover", onOff(toggle(chest, ModComponents.HOVER.get()))), true);
             }
         } else if (key == 1) {
             ItemStack held = sp.getMainHandItem();
             if (held.getItem() instanceof ElectricToolItem tool) {
                 GearStats.Mode mode = tool.cycleMode(held);
-                sp.sendOverlayMessage(Component.translatable("message.gravisuitcontra.mode", ElectricToolItem.modeName(mode)));
+                sp.displayClientMessage(Component.translatable("message.gravisuitcontra.mode", ElectricToolItem.modeName(mode)), true);
             } else if (chest.getItem() instanceof GravitationChestplateItem g) {
                 boolean on = chest.getOrDefault(ModComponents.SHIELD.get(), false);
                 if (!on) {
                     if (!wearsShieldSet(sp)) {
-                        sp.sendOverlayMessage(Component.translatable("message.gravisuitcontra.shield_needs_set"));
+                        sp.displayClientMessage(Component.translatable("message.gravisuitcontra.shield_needs_set"), true);
                         return;
                     }
                     GearStats.Shield shield = GearStats.of(chest).shield().orElse(null);
                     if (!sp.isCreative() && !sp.isSpectator() && (shield == null || g.getEnergy(chest) < shield.idleCost())) {
-                        sp.sendOverlayMessage(Component.translatable("message.gravisuitcontra.shield_down"));
+                        sp.displayClientMessage(Component.translatable("message.gravisuitcontra.shield_down"), true);
                         return;
                     }
                 }
                 chest.set(ModComponents.SHIELD.get(), !on);
-                sp.sendOverlayMessage(Component.translatable("message.gravisuitcontra.shield", onOff(!on)));
+                sp.displayClientMessage(Component.translatable("message.gravisuitcontra.shield", onOff(!on)), true);
             }
         }
     }

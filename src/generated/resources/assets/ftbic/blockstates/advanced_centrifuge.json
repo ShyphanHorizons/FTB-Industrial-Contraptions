@@ -1,62 +1,962 @@
 {
   "variants": {
-    "active=false,dark=false,facing=east": {
+    "active=false,dark=false,facing=east,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_off",
       "y": 90
     },
-    "active=false,dark=false,facing=north": {
+    "active=false,dark=false,facing=east,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=east,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=false,facing=north,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_off"
     },
-    "active=false,dark=false,facing=south": {
+    "active=false,dark=false,facing=north,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=north,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off"
+    },
+    "active=false,dark=false,facing=south,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_off",
       "y": 180
     },
-    "active=false,dark=false,facing=west": {
+    "active=false,dark=false,facing=south,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=south,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=false,facing=west,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_off",
       "y": 270
     },
-    "active=false,dark=true,facing=east": {
+    "active=false,dark=false,facing=west,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=false,facing=west,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=east,color=white": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
       "y": 90
     },
-    "active=false,dark=true,facing=north": {
+    "active=false,dark=true,facing=east,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=east,color=black": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 90
+    },
+    "active=false,dark=true,facing=north,color=white": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
     },
-    "active=false,dark=true,facing=south": {
+    "active=false,dark=true,facing=north,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=north,color=black": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off"
+    },
+    "active=false,dark=true,facing=south,color=white": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
       "y": 180
     },
-    "active=false,dark=true,facing=west": {
+    "active=false,dark=true,facing=south,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=south,color=black": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 180
+    },
+    "active=false,dark=true,facing=west,color=white": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
       "y": 270
     },
-    "active=true,dark=false,facing=east": {
+    "active=false,dark=true,facing=west,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=false,dark=true,facing=west,color=black": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_off",
+      "y": 270
+    },
+    "active=true,dark=false,facing=east,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_on",
       "y": 90
     },
-    "active=true,dark=false,facing=north": {
+    "active=true,dark=false,facing=east,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=east,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=false,facing=north,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_on"
     },
-    "active=true,dark=false,facing=south": {
+    "active=true,dark=false,facing=north,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=north,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on"
+    },
+    "active=true,dark=false,facing=south,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_on",
       "y": 180
     },
-    "active=true,dark=false,facing=west": {
+    "active=true,dark=false,facing=south,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=south,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=false,facing=west,color=white": {
       "model": "ftbic:block/electric/light/advanced_centrifuge_on",
       "y": 270
     },
-    "active=true,dark=true,facing=east": {
+    "active=true,dark=false,facing=west,color=orange": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=magenta": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=light_blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=yellow": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=lime": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=pink": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=light_gray": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=cyan": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=purple": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=blue": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=brown": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=green": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=red": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=false,facing=west,color=black": {
+      "model": "ftbic:block/electric/light/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=east,color=white": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
       "y": 90
     },
-    "active=true,dark=true,facing=north": {
+    "active=true,dark=true,facing=east,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=east,color=black": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 90
+    },
+    "active=true,dark=true,facing=north,color=white": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
     },
-    "active=true,dark=true,facing=south": {
+    "active=true,dark=true,facing=north,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=north,color=black": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on"
+    },
+    "active=true,dark=true,facing=south,color=white": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
       "y": 180
     },
-    "active=true,dark=true,facing=west": {
+    "active=true,dark=true,facing=south,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=south,color=black": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 180
+    },
+    "active=true,dark=true,facing=west,color=white": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=orange": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=magenta": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=light_blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=yellow": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=lime": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=pink": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=light_gray": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=cyan": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=purple": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=blue": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=brown": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=green": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=red": {
+      "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
+      "y": 270
+    },
+    "active=true,dark=true,facing=west,color=black": {
       "model": "ftbic:block/electric/dark/advanced_centrifuge_on",
       "y": 270
     }

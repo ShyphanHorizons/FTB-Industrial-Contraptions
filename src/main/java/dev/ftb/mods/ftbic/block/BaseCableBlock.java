@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -19,7 +20,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class BaseCableBlock extends Block implements SimpleWaterloggedBlock {
+public class BaseCableBlock extends Block implements SimpleWaterloggedBlock, SprayPaintable {
 	public static final BooleanProperty[] CONNECTION = new BooleanProperty[6];
 
 	static {
@@ -54,6 +55,7 @@ public class BaseCableBlock extends Block implements SimpleWaterloggedBlock {
 
 		registerDefaultState(getStateDefinition().any()
 				.setValue(BlockStateProperties.WATERLOGGED, false)
+				.setValue(SprayPaintable.COLOR, DyeColor.WHITE)
 				.setValue(CONNECTION[0], false)
 				.setValue(CONNECTION[1], false)
 				.setValue(CONNECTION[2], false)
@@ -77,7 +79,7 @@ public class BaseCableBlock extends Block implements SimpleWaterloggedBlock {
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(BlockStateProperties.WATERLOGGED, CONNECTION[0], CONNECTION[1], CONNECTION[2], CONNECTION[3], CONNECTION[4], CONNECTION[5]);
+		builder.add(BlockStateProperties.WATERLOGGED, SprayPaintable.COLOR, CONNECTION[0], CONNECTION[1], CONNECTION[2], CONNECTION[3], CONNECTION[4], CONNECTION[5]);
 	}
 
 	@Override

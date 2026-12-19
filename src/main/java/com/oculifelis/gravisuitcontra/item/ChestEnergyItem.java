@@ -6,18 +6,17 @@ import dev.ftb.mods.ftbic.util.EnergyItemHandler;
 import dev.ftb.mods.ftbic.item.EnergyArmorItem;
 import dev.ftb.mods.ftbic.item.FTBICArmorMaterials;
 import dev.ftb.mods.ftbic.util.EnergyArmorMaterial;
-import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 /** A worn energy pack with no armor value (jetpack, lappacks). */
 public class ChestEnergyItem extends EnergyArmorItem implements EnergyItemHandler, GearStats.HasGearStats {
     private final GearStats defaults;
 
     public ChestEnergyItem(Properties props, GearStats defaults) {
-        super(props.stacksTo(1));
+        super(props.stacksTo(1), EnergyArmorMaterial.CARBON, FTBICArmorMaterials.CARBON);
         this.defaults = defaults;
     }
 
@@ -58,10 +57,9 @@ public class ChestEnergyItem extends EnergyArmorItem implements EnergyItemHandle
 
     @Override
     @SuppressWarnings("deprecation")
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-                                Consumer<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, display, tooltip, flag);
-        GearTooltips.energy(this, stack, tooltip);
-        GearTooltips.transfer(stack, tooltip);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        GearTooltips.energy(this, stack, tooltip::add);
+        GearTooltips.transfer(stack, tooltip::add);
     }
 }

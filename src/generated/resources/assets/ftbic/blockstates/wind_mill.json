@@ -1,32 +1,482 @@
 {
   "variants": {
-    "dark=false,facing=east": {
+    "dark=false,facing=east,color=white": {
       "model": "ftbic:block/electric/light/wind_mill",
       "y": 90
     },
-    "dark=false,facing=north": {
+    "dark=false,facing=east,color=orange": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=magenta": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=light_blue": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=yellow": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=lime": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=pink": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=gray": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=light_gray": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=cyan": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=purple": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=blue": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=brown": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=green": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=red": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=east,color=black": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 90
+    },
+    "dark=false,facing=north,color=white": {
       "model": "ftbic:block/electric/light/wind_mill"
     },
-    "dark=false,facing=south": {
+    "dark=false,facing=north,color=orange": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=magenta": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=light_blue": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=yellow": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=lime": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=pink": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=gray": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=light_gray": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=cyan": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=purple": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=blue": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=brown": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=green": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=red": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=north,color=black": {
+      "model": "ftbic:block/electric/light/wind_mill"
+    },
+    "dark=false,facing=south,color=white": {
       "model": "ftbic:block/electric/light/wind_mill",
       "y": 180
     },
-    "dark=false,facing=west": {
+    "dark=false,facing=south,color=orange": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=magenta": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=light_blue": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=yellow": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=lime": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=pink": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=gray": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=light_gray": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=cyan": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=purple": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=blue": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=brown": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=green": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=red": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=south,color=black": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 180
+    },
+    "dark=false,facing=west,color=white": {
       "model": "ftbic:block/electric/light/wind_mill",
       "y": 270
     },
-    "dark=true,facing=east": {
+    "dark=false,facing=west,color=orange": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=magenta": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=light_blue": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=yellow": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=lime": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=pink": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=gray": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=light_gray": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=cyan": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=purple": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=blue": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=brown": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=green": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=red": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=false,facing=west,color=black": {
+      "model": "ftbic:block/electric/light/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=east,color=white": {
       "model": "ftbic:block/electric/dark/wind_mill",
       "y": 90
     },
-    "dark=true,facing=north": {
+    "dark=true,facing=east,color=orange": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=magenta": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=light_blue": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=yellow": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=lime": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=pink": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=gray": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=light_gray": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=cyan": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=purple": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=blue": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=brown": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=green": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=red": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=east,color=black": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 90
+    },
+    "dark=true,facing=north,color=white": {
       "model": "ftbic:block/electric/dark/wind_mill"
     },
-    "dark=true,facing=south": {
+    "dark=true,facing=north,color=orange": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=magenta": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=light_blue": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=yellow": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=lime": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=pink": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=gray": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=light_gray": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=cyan": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=purple": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=blue": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=brown": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=green": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=red": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=north,color=black": {
+      "model": "ftbic:block/electric/dark/wind_mill"
+    },
+    "dark=true,facing=south,color=white": {
       "model": "ftbic:block/electric/dark/wind_mill",
       "y": 180
     },
-    "dark=true,facing=west": {
+    "dark=true,facing=south,color=orange": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=magenta": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=light_blue": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=yellow": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=lime": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=pink": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=gray": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=light_gray": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=cyan": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=purple": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=blue": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=brown": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=green": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=red": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=south,color=black": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 180
+    },
+    "dark=true,facing=west,color=white": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=orange": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=magenta": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=light_blue": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=yellow": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=lime": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=pink": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=gray": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=light_gray": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=cyan": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=purple": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=blue": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=brown": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=green": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=red": {
+      "model": "ftbic:block/electric/dark/wind_mill",
+      "y": 270
+    },
+    "dark=true,facing=west,color=black": {
       "model": "ftbic:block/electric/dark/wind_mill",
       "y": 270
     }

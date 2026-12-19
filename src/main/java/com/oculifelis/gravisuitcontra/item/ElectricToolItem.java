@@ -8,7 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -18,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import java.util.List;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -31,7 +32,7 @@ public abstract class ElectricToolItem extends ElectricItem implements GearStats
     private final ItemAttributeModifiers poweredModifiers;
 
     protected ElectricToolItem(Properties props, EnergyTier tier, GearStats defaults, double attackDamage, double attackSpeed) {
-        super(props, tier, () -> 0D);
+        super(props, tier, 0D);
         this.defaults = defaults;
         this.poweredModifiers = ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, attackDamage, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
@@ -138,26 +139,26 @@ public abstract class ElectricToolItem extends ElectricItem implements GearStats
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!player.isSecondaryUseActive()) return InteractionResult.PASS;
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isSecondaryUseActive()) return InteractionResultHolder.pass(stack);
         if (!level.isClientSide()) {
             GearStats.Mode mode = cycleMode(player.getItemInHand(hand));
-            player.sendOverlayMessage(Component.translatable("message.gravisuitcontra.mode", modeName(mode)));
+            player.displayClientMessage(Component.translatable("message.gravisuitcontra.mode", modeName(mode)), true);
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     @Override
     @SuppressWarnings("deprecation")
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-                                Consumer<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, display, tooltip, flag);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
         if (GearStats.of(stack).modes().size() > 1) {
             tooltip.add(Component.translatable("tooltip.gravisuitcontra.mode", modeName(mode(stack)))
                     .withStyle(ChatFormatting.AQUA));
         }
         if (GearStats.of(stack).xpFactor() > 0D) {
-            tooltip.accept(Component.translatable("tooltip.gravisuitcontra.level", level(stack),
+            tooltip.add(Component.translatable("tooltip.gravisuitcontra.level", level(stack),
                             stack.getOrDefault(ModComponents.XP.get(), 0))
                     .withStyle(ChatFormatting.DARK_GRAY));
         }

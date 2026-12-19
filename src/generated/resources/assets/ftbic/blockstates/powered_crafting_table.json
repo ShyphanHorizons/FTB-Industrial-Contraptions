@@ -1,9 +1,99 @@
 {
   "variants": {
-    "dark=false": {
+    "dark=false,color=white": {
       "model": "ftbic:block/electric/light/powered_crafting_table"
     },
-    "dark=true": {
+    "dark=false,color=orange": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=magenta": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=light_blue": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=yellow": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=lime": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=pink": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=gray": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=light_gray": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=cyan": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=purple": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=blue": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=brown": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=green": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=red": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=false,color=black": {
+      "model": "ftbic:block/electric/light/powered_crafting_table"
+    },
+    "dark=true,color=white": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=orange": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=magenta": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=light_blue": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=yellow": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=lime": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=pink": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=gray": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=light_gray": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=cyan": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=purple": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=blue": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=brown": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=green": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=red": {
+      "model": "ftbic:block/electric/dark/powered_crafting_table"
+    },
+    "dark=true,color=black": {
       "model": "ftbic:block/electric/dark/powered_crafting_table"
     }
   }

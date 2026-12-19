@@ -6,6 +6,7 @@ import dev.ftb.mods.ftbic.item.EnergyArmorItem;
 import dev.ftb.mods.ftbic.util.EnergyArmorMaterial;
 import dev.ftb.mods.ftbic.item.FTBICArmorMaterials;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
@@ -33,9 +34,8 @@ public class GravitationChestplateItem extends EnergyArmorItem implements GearSt
 
     @Override
     @SuppressWarnings("deprecation")
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-                                Consumer<Component> tooltip, TooltipFlag flag) {
-        super.appendHoverText(stack, context, display, tooltip, flag);
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
         GearTooltips.transfer(stack, tooltip::add);
         GearTooltips.toggle("tooltip.gravisuitcontra.flight", stack.getOrDefault(ModComponents.FLIGHT.get(), false), tooltip::add);
         GearTooltips.toggle("tooltip.gravisuitcontra.shield", stack.getOrDefault(ModComponents.SHIELD.get(), false), tooltip::add);

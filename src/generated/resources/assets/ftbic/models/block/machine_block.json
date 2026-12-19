@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "ftbic:block/tinted_cube_bottom_top",
   "textures": {
     "bottom": "ftbic:block/electric/light/basic_bottom",
     "side": "ftbic:block/electric/light/basic_side",

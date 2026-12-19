@@ -70,3 +70,35 @@ type = "required"
 versionRange = "[1,)"
 ordering = "AFTER"
 side = "BOTH"
+
+
+# Bundled source port of FTB Industrial Colorations (MIT).
+[[mods]]
+modId = "ftbicolor"
+version = "1.2.0"
+displayName = "FTB Industrial Colorations"
+authors = "WoXayZ"
+description = '''
+Adds 16-color spray painting for FTB Industrial Contraptions machines, cables and casing blocks.
+'''
+
+[[dependencies.ftbicolor]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ftbicolor]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.ftbicolor]]
+modId = "ftbic"
+type = "required"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "BOTH"
