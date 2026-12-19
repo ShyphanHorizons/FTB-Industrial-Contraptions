@@ -1,6 +1,6 @@
 package dev.ftb.mods.ftbic.util;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class CraftingMaterial {
 	public final String id;
@@ -14,12 +14,12 @@ public class CraftingMaterial {
 
 	public CraftingMaterial(String s) {
 		id = s;
-		ore = ItemTagKeyWrapper.create(Identifier.fromNamespaceAndPath("c", "ores/" + id));
-		ingot = ItemTagKeyWrapper.create(Identifier.fromNamespaceAndPath("c", "ingots/" + id));
-		gem = ItemTagKeyWrapper.create(Identifier.fromNamespaceAndPath("c", "gems/" + id));
-		dust = ItemTagKeyWrapper.create(Identifier.fromNamespaceAndPath("c", "dusts/" + id));
-		plate = ItemTagKeyWrapper.create(Identifier.fromNamespaceAndPath("c", "plates/" + id));
-		gear = ItemTagKeyWrapper.create(Identifier.fromNamespaceAndPath("c", "gears/" + id));
-		rod = ItemTagKeyWrapper.create(Identifier.fromNamespaceAndPath("c", "rods/" + id));
+		ore = ItemTagKeyWrapper.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + id));
+		ingot = ItemTagKeyWrapper.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/" + id));
+		gem = ItemTagKeyWrapper.create(ResourceLocation.fromNamespaceAndPath("c", "gems/" + id));
+		dust = ItemTagKeyWrapper.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + id));
+		plate = ItemTagKeyWrapper.create(ResourceLocation.fromNamespaceAndPath("c", "plates/" + id));
+		gear = ItemTagKeyWrapper.create(ResourceLocation.fromNamespaceAndPath("c", "gears/" + id));
+		rod = ItemTagKeyWrapper.create(ResourceLocation.fromNamespaceAndPath("c", "rods/" + id));
 	}
 }
