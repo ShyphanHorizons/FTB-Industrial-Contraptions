@@ -43,7 +43,7 @@ public final class CapabilityRegistrar {
 			BlockEntityType<ElectricBlockEntity> type =
 					(BlockEntityType<ElectricBlockEntity>) (Object) instance.blockEntity.get();
 			if (instance != FTBICElectricBlocks.TELEPORTER) {
-				event.registerBlockEntity(Capabilities.Item.BLOCK, type,
+				event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type,
 						(be, side) -> new ElectricBlockResourceHandler(be));
 			}
 
@@ -53,7 +53,7 @@ public final class CapabilityRegistrar {
 				if (canInsert || canExtract) {
 					final boolean ci = canInsert;
 					final boolean ce = canExtract;
-					event.registerBlockEntity(Capabilities.Energy.BLOCK, type,
+					event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type,
 							(be, side) -> new ElectricBlockEnergyHandler(be, ci, ce));
 				}
 				continue;
@@ -80,7 +80,7 @@ public final class CapabilityRegistrar {
 		BlockEntityType<GeothermalGeneratorBlockEntity> geoType =
 				(BlockEntityType<GeothermalGeneratorBlockEntity>)
 						(Object) FTBICElectricBlocks.GEOTHERMAL_GENERATOR.blockEntity.get();
-		event.registerBlockEntity(Capabilities.Fluid.BLOCK, geoType,
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, geoType,
 				(be, side) -> new GeothermalTankHandler(be));
 
 		@SuppressWarnings("unchecked")
@@ -99,7 +99,7 @@ public final class CapabilityRegistrar {
 		event.registerBlockEntity(Capabilities.Fluid.BLOCK, teleType,
 				(be, side) -> new TeleporterFluidPassthroughHandler(be));
 
-		event.registerItem(Capabilities.Fluid.ITEM,
+		event.registerItem(Capabilities.FluidHandler.ITEM,
 				(stack, access) -> new FluidCellHandler(access),
 				FTBICItems.FLUID_CELL.get());
 
