@@ -34,7 +34,7 @@ public class BasicGeneratorFuelCategory extends AbstractRecipeCategory<BasicGene
 	public void setRecipe(IRecipeLayoutBuilder builder, BasicGeneratorFuelRecipe recipe, IFocusGroup focuses) {
 		builder.addInputSlot(4, 4)
 				.setStandardSlotBackground()
-				.add(recipe.ingredient());
+				.addIngredients(recipe.ingredient());
 	}
 
 	@Override
