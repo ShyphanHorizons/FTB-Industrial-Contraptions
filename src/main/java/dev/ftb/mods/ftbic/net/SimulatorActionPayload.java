@@ -11,7 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -32,7 +32,7 @@ public record SimulatorActionPayload(byte action, int intA, int intB, String str
 	public static final byte IMPORT = 10;
 
 	public static final int MAX_IMPORT_JSON_BYTES = 8192;
-	public static final TagKey<Item> COMPONENT_TAG = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "reactor_component"));
+	public static final TagKey<Item> COMPONENT_TAG = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "reactor_component"));
 
 	public static final Type<SimulatorActionPayload> TYPE = new Type<>(FTBIC.id("simulator_action"));
 
