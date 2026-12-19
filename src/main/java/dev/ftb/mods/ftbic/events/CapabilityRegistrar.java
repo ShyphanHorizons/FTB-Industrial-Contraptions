@@ -60,11 +60,11 @@ public final class CapabilityRegistrar {
 			}
 
 			switch (instance.feCapMode) {
-				case EXTRACT_ONLY -> event.registerBlockEntity(Capabilities.Energy.BLOCK, type,
+				case EXTRACT_ONLY -> event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type,
 						(be, side) -> new ElectricBlockEnergyHandler(be, false, true));
-				case INSERT_AND_EXTRACT -> event.registerBlockEntity(Capabilities.Energy.BLOCK, type,
+				case INSERT_AND_EXTRACT -> event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type,
 						(be, side) -> new ElectricBlockEnergyHandler(be, true, true));
-				case INSERT_ONLY -> event.registerBlockEntity(Capabilities.Energy.BLOCK, type,
+				case INSERT_ONLY -> event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, type,
 						(be, side) -> {
 							if (!(be instanceof EnergyRectifierBlockEntity rec)) return null;
 							Direction inputFace = be.getBlockState().getValue(BlockStateProperties.FACING);
@@ -87,27 +87,27 @@ public final class CapabilityRegistrar {
 		BlockEntityType<PumpBlockEntity> pumpType =
 				(BlockEntityType<PumpBlockEntity>)
 						(Object) FTBICElectricBlocks.PUMP.blockEntity.get();
-		event.registerBlockEntity(Capabilities.Fluid.BLOCK, pumpType,
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, pumpType,
 				(be, side) -> new PumpTankHandler(be));
 
 		@SuppressWarnings("unchecked")
 		BlockEntityType<TeleporterBlockEntity> teleType =
 				(BlockEntityType<TeleporterBlockEntity>)
 						(Object) FTBICElectricBlocks.TELEPORTER.blockEntity.get();
-		event.registerBlockEntity(Capabilities.Item.BLOCK, teleType,
+		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, teleType,
 				(be, side) -> new TeleporterItemPassthroughHandler(be));
-		event.registerBlockEntity(Capabilities.Fluid.BLOCK, teleType,
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, teleType,
 				(be, side) -> new TeleporterFluidPassthroughHandler(be));
 
 		event.registerItem(Capabilities.FluidHandler.ITEM,
 				(stack, access) -> new FluidCellHandler(access),
 				FTBICItems.FLUID_CELL.get());
 
-		event.registerBlock(Capabilities.Item.BLOCK,
-				(level, pos, state, be, side) -> forwardChamber(Capabilities.Item.BLOCK, level, pos),
+		event.registerBlock(Capabilities.ItemHandler.BLOCK,
+				(level, pos, state, be, side) -> forwardChamber(Capabilities.ItemHandler.BLOCK, level, pos),
 				FTBICBlocks.NUCLEAR_REACTOR_CHAMBER.get());
-		event.registerBlock(Capabilities.Energy.BLOCK,
-				(level, pos, state, be, side) -> forwardChamber(Capabilities.Energy.BLOCK, level, pos),
+		event.registerBlock(Capabilities.EnergyStorage.BLOCK,
+				(level, pos, state, be, side) -> forwardChamber(Capabilities.EnergyStorage.BLOCK, level, pos),
 				FTBICBlocks.NUCLEAR_REACTOR_CHAMBER.get());
 	}
 
