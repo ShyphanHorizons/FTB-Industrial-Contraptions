@@ -251,13 +251,13 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
-// Convert the shorthand ingredient strings emitted by the 26.1 data generator
-// to the object form expected by Minecraft/NeoForge 1.21.1. This runs on the
-// processed resource copy, leaving the checked-in source JSON untouched.
+// Convert shorthand ingredient strings in every bundled recipe namespace
+// to the object form expected by Minecraft/NeoForge 1.21.1. This covers FTBIC,
+// FTB Industrial Colorations and GraviSuit Contra, and only edits processed copies.
 tasks.named('processResources', ProcessResources).configure {
     doLast {
-        def recipeRoot = destinationDir.toPath().resolve('data/ftbic/recipe')
-        if (java.nio.file.Files.isDirectory(recipeRoot)) {
+        def dataRoot = destinationDir.toPath().resolve('data')
+        if (java.nio.file.Files.isDirectory(dataRoot)) {
             def convertIngredient = { value ->
                 if (value instanceof String) {
                     value.startsWith('#') ? [tag: value.substring(1)] : [item: value]
@@ -293,7 +293,7 @@ tasks.named('processResources', ProcessResources).configure {
 
             def parser = new groovy.json.JsonSlurper()
             def serializer = groovy.json.JsonOutput
-            fileTree(recipeRoot.toFile()).matching { include '**/*.json' }.files.each { recipeFile ->
+            fileTree(dataRoot.toFile()).matching { include '**/recipe/**/*.json' }.files.each { recipeFile ->
                 def data = parser.parse(recipeFile, 'UTF-8')
                 def converted = convertNode(data)
                 recipeFile.setText(serializer.prettyPrint(serializer.toJson(converted)) + System.lineSeparator(), 'UTF-8')
@@ -429,6 +429,19 @@ tasks.register('verifyBackportResources') {
         def machine = parser.parse(new File(outputRoot, 'data/ftbic/recipe/compressing/carbon_plate.json'), 'UTF-8')
         if (!(machine.inputs[0].ingredient instanceof Map) || machine.inputs[0].ingredient.item != 'ftbic:carbon_fiber_mesh') {
             throw new GradleException('Machine recipe ingredient was not converted to the 1.21.1 item ingredient format')
+        }
+
+        def gravisuit = parser.parse(new File(outputRoot, 'data/gravisuitcontra/recipe/advanced_chainsaw.json'), 'UTF-8')
+        if (!(gravisuit.key.I instanceof Map) || gravisuit.key.I.item != 'ftbic:iridium_plate') {
+            throw new GradleException('GraviSuit shaped-recipe ingredients were not converted to the 1.21.1 format')
+        }
+
+        def colorations = parser.parse(new File(outputRoot, 'data/ftbicolor/recipe/canning/red_spray_can.json'), 'UTF-8')
+        if (!(colorations.inputs[1].ingredient instanceof Map) || colorations.inputs[1].ingredient.tag != 'c:dyes/red') {
+            throw new GradleException('Colorations dye ingredient was not converted to the 1.21.1 tag ingredient format')
+        }
+        if (!(colorations.inputs[0].ingredient instanceof Map) || colorations.inputs[0].ingredient['neoforge:ingredient_type'] != 'ftbic:fluid_cell') {
+            throw new GradleException('Colorations fluid-cell ingredient was unexpectedly changed')
         }
 
         def itemModelCount = fileTree(new File(outputRoot, 'assets/ftbic/models/item')) { include '**/*.json' }.files.size()
