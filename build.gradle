@@ -75,6 +75,70 @@ tasks.register('prepareFtbicolorResourcePack') {
     }
 }
 
+
+// The upstream add-on's four simple casing blocks use their own colour-selected
+// blocks in later releases. This 1.21.1 branch keeps the original FTBIC blocks,
+// so provide equivalent colour-selected blockstate/model overrides for those
+// existing blocks. These models deliberately use the normal FTBIC casing
+// textures and preserve the original top/side/bottom layout.
+tasks.named('prepareFtbicolorResourcePack').configure {
+    doLast {
+        def packRoot = new File(ftbicolorGeneratedResources.get().asFile, 'ftbicolor_override')
+        def assetsRoot = new File(packRoot, 'assets/ftbic')
+        def dyeColors = [
+            'white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray',
+            'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'
+        ]
+        def jsonOutput = groovy.json.JsonOutput
+
+        def writePackJson = { String relativePath, Object value ->
+            def output = new File(assetsRoot, relativePath)
+            output.parentFile.mkdirs()
+            output.setText(jsonOutput.prettyPrint(jsonOutput.toJson(value)) + System.lineSeparator(), 'UTF-8')
+        }
+
+        def makeVariants = { String modelPrefix ->
+            [variants: dyeColors.collectEntries { dye ->
+                [("color=${dye}"): [model: "ftbic:block/coloration/${modelPrefix}/${dye}"]]
+            }]
+        }
+
+        def electricTextureColor = { String dye ->
+            dye == 'white' ? 'light' : dye == 'black' ? 'dark' : dye
+        }
+
+        ['machine_block', 'advanced_machine_block'].each { blockName ->
+            def variantPrefix = blockName
+            writePackJson("blockstates/${blockName}.json", makeVariants(variantPrefix))
+            dyeColors.each { dye ->
+                def textureColor = electricTextureColor(dye)
+                def texturePrefix = blockName == 'machine_block' ? 'basic' : 'advanced'
+                def model = [
+                    parent: 'minecraft:block/cube_bottom_top',
+                    textures: [
+                        bottom: "ftbic:block/electric/${textureColor}/${texturePrefix}_bottom",
+                        side: "ftbic:block/electric/${textureColor}/${texturePrefix}_side",
+                        top: "ftbic:block/electric/${textureColor}/${texturePrefix}_top"
+                    ]
+                ]
+                writePackJson("models/block/coloration/${variantPrefix}/${dye}.json", model)
+            }
+        }
+
+        ['reinforced_stone', 'reinforced_glass'].each { blockName ->
+            writePackJson("blockstates/${blockName}.json", makeVariants(blockName))
+            dyeColors.each { dye ->
+                def texture = "ftbic:block/reinforced/${dye}/${blockName}"
+                def model = [
+                    parent: 'minecraft:block/cube_all',
+                    textures: [all: texture]
+                ]
+                writePackJson("models/block/coloration/${blockName}/${dye}.json", model)
+            }
+        }
+    }
+}
+
 sourceSets.main.resources {
     srcDir ftbicolorGeneratedResources
 }
