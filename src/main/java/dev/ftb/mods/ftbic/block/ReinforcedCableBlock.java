@@ -2,6 +2,8 @@ package dev.ftb.mods.ftbic.block;
 
 import dev.ftb.mods.ftbic.util.EnergyTier;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ReinforcedCableBlock extends CableBlock {
@@ -15,7 +17,7 @@ public class ReinforcedCableBlock extends CableBlock {
 	}
 
 	@Override
-	protected boolean propagatesSkylightDown(BlockState state) {
+	protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
 		return false;
 	}
 }
