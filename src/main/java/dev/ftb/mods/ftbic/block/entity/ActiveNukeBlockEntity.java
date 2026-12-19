@@ -2,14 +2,13 @@ package dev.ftb.mods.ftbic.block.entity;
 
 import dev.ftb.mods.ftbic.util.NuclearFallout;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.UUIDUtil;
 import net.minecraft.util.Util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 import java.util.UUID;
 
@@ -52,26 +51,22 @@ public class ActiveNukeBlockEntity extends BlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		output.putBoolean("Armed", armed);
-		output.putInt("FuseTicks", fuseTicks);
-		output.putDouble("Radius", radius);
-		if (!Util.NIL_UUID.equals(ownerId)) {
-			output.store("OwnerId", UUIDUtil.CODEC, ownerId);
-		}
-		if (!ownerName.isEmpty()) {
-			output.putString("OwnerName", ownerName);
-		}
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putBoolean("Armed", armed);
+		tag.putInt("FuseTicks", fuseTicks);
+		tag.putDouble("Radius", radius);
+		if (!Util.NIL_UUID.equals(ownerId)) tag.putUUID("OwnerId", ownerId);
+		if (!ownerName.isEmpty()) tag.putString("OwnerName", ownerName);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		armed = input.getBooleanOr("Armed", false);
-		fuseTicks = input.getIntOr("FuseTicks", 0);
-		radius = input.getDoubleOr("Radius", 0D);
-		ownerId = input.read("OwnerId", UUIDUtil.CODEC).orElse(Util.NIL_UUID);
-		ownerName = input.getStringOr("OwnerName", "");
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		armed = tag.getBoolean("Armed");
+		fuseTicks = tag.getInt("FuseTicks");
+		radius = tag.getDouble("Radius");
+		ownerId = tag.hasUUID("OwnerId") ? tag.getUUID("OwnerId") : Util.NIL_UUID;
+		ownerName = tag.getString("OwnerName");
 	}
 }
