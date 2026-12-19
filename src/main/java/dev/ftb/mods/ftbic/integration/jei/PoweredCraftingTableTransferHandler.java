@@ -12,6 +12,7 @@ import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandler<PoweredCraftingTableMenu, CraftingRecipe> {
+public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandler<PoweredCraftingTableMenu, RecipeHolder<CraftingRecipe>> {
 	private final IRecipeTransferHandlerHelper helper;
 
 	public PoweredCraftingTableTransferHandler(IRecipeTransferHandlerHelper helper) {
@@ -40,32 +41,34 @@ public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandl
 	}
 
 	@Override
-	public RecipeType<CraftingRecipe> getRecipeType() {
+	public RecipeType<RecipeHolder<CraftingRecipe>> getRecipeType() {
 		return RecipeTypes.CRAFTING;
 	}
 
 	@Nullable
 	@Override
-	public IRecipeTransferError transferRecipe(PoweredCraftingTableMenu container, CraftingRecipe recipe,
+	public IRecipeTransferError transferRecipe(PoweredCraftingTableMenu container, RecipeHolder<CraftingRecipe> recipeHolder,
 			IRecipeSlotsView slots, Player player, boolean maxTransfer, boolean doTransfer) {
 
+		CraftingRecipe recipe = recipeHolder.value();
 		List<Optional<Ingredient>> grid = new ArrayList<>(9);
 		for (int i = 0; i < 9; i++) grid.add(Optional.empty());
 
 		if (recipe instanceof ShapedRecipe shaped) {
-			List<Optional<Ingredient>> ings = shaped.getIngredients();
+			List<Ingredient> ings = shaped.getIngredients();
 			int w = shaped.getWidth();
 			int h = shaped.getHeight();
 			if (w > 3 || h > 3) return helper.createInternalError();
 			for (int y = 0; y < h; y++) {
 				for (int x = 0; x < w; x++) {
-					grid.set(y * 3 + x, ings.get(y * w + x));
+					Ingredient ingredient = ings.get(y * w + x);
+					grid.set(y * 3 + x, ingredient.isEmpty() ? Optional.empty() : Optional.of(ingredient));
 				}
 			}
 		} else if (recipe instanceof ShapelessRecipe) {
 			List<Ingredient> ings = recipe.getIngredients();
 			if (ings.size() > 9) return helper.createInternalError();
-			for (int i = 0; i < ings.size(); i++) grid.set(i, Optional.of(ings.get(i)));
+			for (int i = 0; i < ings.size(); i++) grid.set(i, ings.get(i).isEmpty() ? Optional.empty() : Optional.of(ings.get(i)));
 		} else {
 			List<Ingredient> ings = recipe.getIngredients();
 			if (ings.size() > 9) return helper.createInternalError();
