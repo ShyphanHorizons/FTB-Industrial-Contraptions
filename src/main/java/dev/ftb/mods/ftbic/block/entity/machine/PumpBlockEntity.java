@@ -54,7 +54,7 @@ public class PumpBlockEntity extends DiggingBaseBlockEntity {
 		String fluidStr = tag.getString("Fluid");
 		if (!fluidStr.isEmpty()) {
 			ResourceLocation id = ResourceLocation.tryParse(fluidStr);
-			storedFluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.getValue(id);
+			storedFluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.get(id);
 			if (storedFluid == null) storedFluid = Fluids.EMPTY;
 		} else {
 			storedFluid = Fluids.EMPTY;
