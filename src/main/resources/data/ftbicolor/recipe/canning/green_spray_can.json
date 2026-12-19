@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/green"
+      "ingredient": "minecraft:green_dye"
     }
   ],
   "outputs": [
