@@ -26,8 +26,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -42,8 +41,8 @@ public class GeneratorBlockEntity extends ElectricBlockEntity {
 	private long currentElectricNetwork = -1L;
 	private CachedEnergyStorage[] connectedEnergyBlocks;
 	private int[] validConsumerIndices;
-	private BlockCapabilityCache<EnergyHandler, Direction>[] fePushCaches;
-	private final Map<Long, BlockCapabilityCache<EnergyHandler, Direction>> feFindCaches = new HashMap<>();
+	private BlockCapabilityCache<IEnergyStorage, Direction>[] fePushCaches;
+	private final Map<Long, BlockCapabilityCache<IEnergyStorage, Direction>> feFindCaches = new HashMap<>();
 
 	public GeneratorBlockEntity(ElectricBlockInstance type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -187,33 +186,30 @@ public class GeneratorBlockEntity extends ElectricBlockEntity {
 			BlockPos npos = worldPosition.relative(dir);
 			BlockEntity nbe = level.getBlockEntity(npos);
 			if (nbe instanceof ZapEnergyHandler) continue;
-			EnergyHandler fe = fePushCache(serverLevel, dir).getCapability();
+			IEnergyStorage fe = fePushCache(serverLevel, dir).getCapability();
 			if (fe == null) continue;
 			double zapsAvailable = Math.min(energy, maxEnergyOutputTransfer);
 			int feToOffer = ZapFEConversion.zapsToFEFloor(zapsAvailable);
 			if (feToOffer <= 0) continue;
-			try (Transaction tx = Transaction.openRoot()) {
-				int feAccepted = fe.insert(feToOffer, tx);
-				if (feAccepted > 0) {
-					double zapsConsumed = Math.min(ZapFEConversion.feToZapsCeil(feAccepted), energy);
-					energy -= zapsConsumed;
-					tx.commit();
-					active = true;
-					setChanged();
-				}
+			int feAccepted = fe.receiveEnergy(feToOffer, false);
+			if (feAccepted > 0) {
+				double zapsConsumed = Math.min(ZapFEConversion.feToZapsCeil(feAccepted), energy);
+				energy -= zapsConsumed;
+				active = true;
+				setChanged();
 			}
 			if (energy <= 0D) return;
 		}
 	}
 
 	@SuppressWarnings("unchecked")
-	private BlockCapabilityCache<EnergyHandler, Direction> fePushCache(ServerLevel serverLevel, Direction dir) {
+	private BlockCapabilityCache<IEnergyStorage, Direction> fePushCache(ServerLevel serverLevel, Direction dir) {
 		if (fePushCaches == null) {
 			fePushCaches = new BlockCapabilityCache[FTBICUtils.DIRECTIONS.length];
 		}
-		BlockCapabilityCache<EnergyHandler, Direction> c = fePushCaches[dir.ordinal()];
+		BlockCapabilityCache<IEnergyStorage, Direction> c = fePushCaches[dir.ordinal()];
 		if (c == null) {
-			c = BlockCapabilityCache.create(Capabilities.Energy.BLOCK, serverLevel,
+			c = BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, serverLevel,
 					worldPosition.relative(dir), dir.getOpposite());
 			fePushCaches[dir.ordinal()] = c;
 		}
@@ -317,7 +313,7 @@ public class GeneratorBlockEntity extends ElectricBlockEntity {
 			return;
 		}
 		long key = pos.asLong() ^ ((long) direction.ordinal() << 56);
-		BlockCapabilityCache<EnergyHandler, Direction> feCache = feFindCaches.get(key);
+		BlockCapabilityCache<IEnergyStorage, Direction> feCache = feFindCaches.get(key);
 		if (feCache == null) {
 			feCache = BlockCapabilityCache.create(Capabilities.Energy.BLOCK, serverLevel, pos, direction.getOpposite());
 			feFindCaches.put(key, feCache);
