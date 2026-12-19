@@ -22,13 +22,12 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.BlastingRecipe;
@@ -147,7 +146,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 			macerate("ores/" + m + "_to_dust", commonTag("ores/" + m), ftbmat(dust, 2));
 		}
 		for (String m : MACERATE_RAW) {
-			ItemStackTemplate dust = ftbmat(m + "_dust", 1);
+			ItemStack dust = ftbmat(m + "_dust", 1);
 			macerateRaw("raw_materials/" + m + "_to_dust", commonTag("raw_materials/" + m),
 					dust, dust, 0.35);
 		}
@@ -173,7 +172,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 		macerateChance("sticky_resin_from_log", tag(ItemTags.LOGS), 1, ftbicStack("sticky_resin", 1), 0.25D);
 	}
 
-	private void macerate(String path, Ingredient input, ItemStackTemplate result) {
+	private void macerate(String path, Ingredient input, ItemStack result) {
 		if (result == null) return;
 		MachineRecipe recipe = new MachineRecipe(
 				FTBICRecipes.MACERATING,
@@ -187,7 +186,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 				withOutputConditions(conditionsFor(input), result));
 	}
 
-	private void macerateRaw(String path, Ingredient input, ItemStackTemplate primary, ItemStackTemplate bonus, double chance) {
+	private void macerateRaw(String path, Ingredient input, ItemStack primary, ItemStack bonus, double chance) {
 		if (primary == null || bonus == null) return;
 		MachineRecipe recipe = new MachineRecipe(
 				FTBICRecipes.MACERATING,
@@ -201,7 +200,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 				withOutputConditions(conditionsFor(input), primary, bonus));
 	}
 
-	private void macerateChance(String path, Ingredient input, int inputCount, ItemStackTemplate result, double chance) {
+	private void macerateChance(String path, Ingredient input, int inputCount, ItemStack result, double chance) {
 		if (input == null || result == null) return;
 		MachineRecipe recipe = new MachineRecipe(
 				FTBICRecipes.MACERATING,
@@ -250,9 +249,9 @@ public class FTBICRecipeProvider extends RecipeProvider {
 		}
 	}
 
-	private void extrude(String path, Ingredient input, int inputCount, ItemStackTemplate result, int outputCount) {
+	private void extrude(String path, Ingredient input, int inputCount, ItemStack result, int outputCount) {
 		if (result == null) return;
-		ItemStackTemplate scaled = new ItemStackTemplate(result.item(), outputCount);
+		ItemStack scaled = new ItemStack(result.getItem(), outputCount);
 		MachineRecipe recipe = new MachineRecipe(
 				FTBICRecipes.EXTRUDING,
 				List.of(new IngredientWithCount(input, inputCount)),
@@ -265,7 +264,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 				withOutputConditions(conditionsFor(input), scaled));
 	}
 
-	private ItemStackTemplate resolveShape(String metal, String shape) {
+	private ItemStack resolveShape(String metal, String shape) {
 		if (metal.equals("enderium")) {
 			return modStack("ftbic:enderium_" + shape, 1);
 		}
@@ -275,7 +274,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 
 	private void rollingRecipes() {
 		for (String m : EXTRUDE_INGOT_METALS) {
-			ItemStackTemplate plate = resolveShape(m, "plate");
+			ItemStack plate = resolveShape(m, "plate");
 			if (plate == null) continue;
 			Ingredient input = commonTag("ingots/" + m);
 			MachineRecipe recipe = new MachineRecipe(
@@ -318,7 +317,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 		compress("rubber_from_latex", i("ftbic:latex_ball"), 2, ftbicStack("rubber", 1));
 	}
 
-	private void compress(String path, Ingredient input, int inputCount, ItemStackTemplate result) {
+	private void compress(String path, Ingredient input, int inputCount, ItemStack result) {
 		if (input == null || result == null) return;
 		MachineRecipe recipe = new MachineRecipe(
 				FTBICRecipes.COMPRESSING,
@@ -334,7 +333,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 
 
 	private void separatingRecipes() {
-		Item silicon = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("ftbmaterials", "silicon_gem"));
+		Item silicon = BuiltInRegistries.ITEM.getValue(ResourceLocation.fromNamespaceAndPath("ftbmaterials", "silicon_gem"));
 		separate("flint", commonTag("gravels"), 1, Arrays.asList(out(Items.FLINT, 1, 1D)));
 		if (silicon != null && silicon != Items.AIR) {
 			separate("silicon_from_quartz", commonTag("gems/quartz"), 1, Arrays.asList(out(silicon, 3, 1D)));
@@ -394,7 +393,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 
 	private StackWithChance out(Item item, int count, double chance) {
 		if (item == null || item == Items.AIR) return null;
-		return new StackWithChance(new ItemStackTemplate(item, count), chance);
+		return new StackWithChance(new ItemStack(item, count), chance);
 	}
 
 	private void separate(String path, Ingredient input, int inputCount, List<StackWithChance> outputs) {
@@ -410,7 +409,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 				List.of(),
 				1D,
 				false);
-		ItemStackTemplate[] templates = cleaned.stream().map(StackWithChance::template).toArray(ItemStackTemplate[]::new);
+		ItemStack[] templates = cleaned.stream().map(StackWithChance::stack).toArray(ItemStack[]::new);
 		output.accept(recipeKey("separating/" + path), recipe, null,
 				withOutputConditions(conditionsFor(input), templates));
 	}
@@ -428,7 +427,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 				List.of(),
 				1D,
 				false);
-		ItemStackTemplate[] templates = cleaned.stream().map(StackWithChance::template).toArray(ItemStackTemplate[]::new);
+		ItemStack[] templates = cleaned.stream().map(StackWithChance::stack).toArray(ItemStack[]::new);
 		Ingredient[] ingredients = inputs.stream().map(IngredientWithCount::ingredient).toArray(Ingredient[]::new);
 		output.accept(recipeKey("separating/" + path), recipe, null,
 				withOutputConditions(conditionsFor(ingredients), templates));
@@ -437,7 +436,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 
 	private void reprocessingRecipes() {
 		Ingredient input = tag(TagKey.create(Registries.ITEM, FTBIC.id("scrappable")));
-		ItemStackTemplate scrap = ftbicStack("scrap", 1);
+		ItemStack scrap = ftbicStack("scrap", 1);
 		if (scrap == null) return;
 		MachineRecipe recipe = new MachineRecipe(
 				FTBICRecipes.REPROCESSING,
@@ -475,7 +474,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 	private void canningRecipes() {
 		Item emptyCan = FTBICItems.EMPTY_CAN.item.get();
 		Ingredient emptyCanIng = Ingredient.of(emptyCan);
-		ItemStackTemplate cannedFood = new ItemStackTemplate(
+		ItemStack cannedFood = new ItemStack(
 				FTBICItems.CANNED_FOOD.get(), 1);
 
 		for (String food : CANNABLE_FOODS) {
@@ -487,16 +486,16 @@ public class FTBICRecipeProvider extends RecipeProvider {
 		// Spray paint cans — use a FluidCellIngredient (water).
 		Ingredient waterCell = fluidCell(Fluids.WATER);
 		canning("light_spray_can", waterCell, commonTag("dyes/white"),
-				new ItemStackTemplate(FTBICItems.LIGHT_SPRAY_PAINT_CAN.get(), 1));
+				new ItemStack(FTBICItems.LIGHT_SPRAY_PAINT_CAN.get(), 1));
 		canning("dark_spray_can", waterCell, commonTag("dyes/black"),
-				new ItemStackTemplate(FTBICItems.DARK_SPRAY_PAINT_CAN.get(), 1));
+				new ItemStack(FTBICItems.DARK_SPRAY_PAINT_CAN.get(), 1));
 
 		// Uranium fuel rod — water cell + uranium dust.
 		canning("uranium_fuel_rod", waterCell, commonTag("dusts/uranium"),
-				new ItemStackTemplate(FTBICItems.URANIUM_FUEL_ROD.get(), 1));
+				new ItemStack(FTBICItems.URANIUM_FUEL_ROD.get(), 1));
 	}
 
-	private void canning(String path, Ingredient a, Ingredient b, ItemStackTemplate result) {
+	private void canning(String path, Ingredient a, Ingredient b, ItemStack result) {
 		if (a == null || b == null || result == null) return;
 		MachineRecipe recipe = new MachineRecipe(
 				FTBICRecipes.CANNING,
@@ -538,173 +537,36 @@ public class FTBICRecipeProvider extends RecipeProvider {
 		cookCampfire("rubber", commonTag("slime_balls"), stack(FTBICItems.RUBBER.item.get(), 8), 0F, 600);
 	}
 
-	private void cookSmelt(String path, Ingredient input, ItemStackTemplate result, float xp, int ticks) {
+	private void cookSmelt(String path, Ingredient input, ItemStack result, float xp, int ticks) {
 		if (result == null) return;
-		Recipe<?> r = new SmeltingRecipe(cookingCommon(), cookingBook(CookingBookCategory.MISC), input, result, xp, ticks);
+		Recipe<?> r = new SmeltingRecipe("", CookingBookCategory.MISC, input, result, xp, ticks);
 		output.accept(recipeKey("smelting/" + path), r, null,
 				withOutputConditions(conditionsFor(input), result));
 	}
 
-	private void cookBlast(String path, Ingredient input, ItemStackTemplate result, float xp, int ticks) {
+	private void cookBlast(String path, Ingredient input, ItemStack result, float xp, int ticks) {
 		if (result == null) return;
-		Recipe<?> r = new BlastingRecipe(cookingCommon(), cookingBook(CookingBookCategory.MISC), input, result, xp, ticks);
+		Recipe<?> r = new BlastingRecipe("", CookingBookCategory.MISC, input, result, xp, ticks);
 		output.accept(recipeKey("blasting/" + path), r, null,
 				withOutputConditions(conditionsFor(input), result));
 	}
 
-	private void cookSmoke(String path, Ingredient input, ItemStackTemplate result, float xp, int ticks) {
+	private void cookSmoke(String path, Ingredient input, ItemStack result, float xp, int ticks) {
 		if (result == null) return;
-		Recipe<?> r = new SmokingRecipe(cookingCommon(), cookingBook(CookingBookCategory.FOOD), input, result, xp, ticks);
+		Recipe<?> r = new SmokingRecipe("", CookingBookCategory.FOOD, input, result, xp, ticks);
 		output.accept(recipeKey("smoking/" + path), r, null,
 				withOutputConditions(conditionsFor(input), result));
 	}
 
-	private void cookCampfire(String path, Ingredient input, ItemStackTemplate result, float xp, int ticks) {
+	private void cookCampfire(String path, Ingredient input, ItemStack result, float xp, int ticks) {
 		if (result == null) return;
-		Recipe<?> r = new CampfireCookingRecipe(cookingCommon(), cookingBook(CookingBookCategory.FOOD), input, result, xp, ticks);
+		Recipe<?> r = new CampfireCookingRecipe("", CookingBookCategory.FOOD, input, result, xp, ticks);
 		output.accept(recipeKey("campfire_cooking/" + path), r, null,
 				withOutputConditions(conditionsFor(input), result));
 	}
 
-	private static Recipe.CommonInfo cookingCommon() {
-		return new Recipe.CommonInfo(false);
-	}
-
-	private static AbstractCookingRecipe.CookingBookInfo cookingBook(CookingBookCategory category) {
-		return new AbstractCookingRecipe.CookingBookInfo(category, "");
-	}
-
-
-
-	private void shapedRecipes() {
-		// The bulk of shaped crafting recipes live here, transpiled from the original JSONs.
-		// See the shaped(...) helper below; 'i' takes an item id, 'commonOrTag' a tag path,
-		// 'compound' an OR of sub-ingredients, and 'ftbicStack' / 'modStack' build the output.
-		shapedBatch();
-	}
-
-	private void shapelessRecipes() {
-		shapelessBatch();
-
-		// Guide book — shapeless with a result data-component (guideme:guide_id → ftbic:guide).
-		DataComponentType<Identifier> guideIdType =
-				(DataComponentType<Identifier>) (Object)
-				BuiltInRegistries.DATA_COMPONENT_TYPE.getValue(
-						Identifier.fromNamespaceAndPath("guideme", "guide_id"));
-		Item guideItem = BuiltInRegistries.ITEM.getValue(
-				Identifier.fromNamespaceAndPath("guideme", "guide"));
-		if (guideIdType != null && guideItem != null && guideItem != Items.AIR) {
-			DataComponentPatch patch = DataComponentPatch.builder()
-					.set(guideIdType, FTBIC.id("guide"))
-					.build();
-			ItemStackTemplate result = new ItemStackTemplate(guideItem, 1, patch);
-			shapeless("guide", result, i("minecraft:book"), i("minecraft:redstone"));
-		}
-	}
-
-	protected Ingredient i(String id) {
-		Identifier rid = Identifier.parse(id);
-		Item item = BuiltInRegistries.ITEM.getValue(rid);
-		if (item == null || item == Items.AIR) return null;
-		return Ingredient.of(item);
-	}
-
-	protected Ingredient commonOrTag(String path) {
-		Identifier rid = Identifier.parse(path.contains(":") ? path : ("c:" + path));
-		return tag(TagKey.create(Registries.ITEM, rid));
-	}
-
-	protected static Ingredient compound(Ingredient... children) {
-		return CompoundIngredient.of(children);
-	}
-
-	protected static ItemStackTemplate ftbicStack(String path, int count) {
-		return modStack("ftbic:" + path, count);
-	}
-
-	protected static ItemStackTemplate modStack(String id, int count) {
-		Identifier rid = Identifier.parse(id);
-		Item item = BuiltInRegistries.ITEM.getValue(rid);
-		if (item == null || item == Items.AIR) return null;
-		return new ItemStackTemplate(item, count);
-	}
-
-	protected void shaped(String name, ItemStackTemplate result, String[] pattern, Object... pairs) {
-		if (result == null) return;
-		Map<Character, Ingredient> key = new HashMap<>();
-		List<Ingredient> allIngredients = new ArrayList<>();
-		for (int i = 0; i < pairs.length; i += 2) {
-			Character ch = (Character) pairs[i];
-			Ingredient ing = (Ingredient) pairs[i + 1];
-			if (ing == null) return;
-			key.put(ch, ing);
-			allIngredients.add(ing);
-		}
-		ShapedRecipePattern shaped = ShapedRecipePattern.of(key, pattern);
-		ShapedRecipe recipe = new ShapedRecipe(
-				new Recipe.CommonInfo(false),
-				new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, ""),
-				shaped,
-				result);
-		output.accept(recipeKey("shaped/" + name), recipe, null, conditionsFor(allIngredients.toArray(Ingredient[]::new)));
-	}
-
-	protected void shapeless(String name, ItemStackTemplate result, Ingredient... ingredients) {
-		if (result == null) return;
-		for (Ingredient ing : ingredients) {
-			if (ing == null) return;
-		}
-		ShapelessRecipe recipe = new ShapelessRecipe(
-				new Recipe.CommonInfo(false),
-				new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, ""),
-				result,
-				List.of(ingredients));
-		output.accept(recipeKey("shapeless/" + name), recipe, null, conditionsFor(ingredients));
-	}
-
-
-	private void machineRecipe(String path, MachineRecipeType type, Ingredient input, ItemStackTemplate result) {
-		MachineRecipe recipe = new MachineRecipe(
-				type,
-				List.of(new IngredientWithCount(input, 1)),
-				List.of(),
-				List.of(new StackWithChance(result, 1D)),
-				List.of(),
-				1D,
-				false);
-		output.accept(recipeKey(path), recipe, null, withOutputConditions(conditionsFor(input), result));
-	}
-
-	private static ItemStackTemplate stack(Item item, int count) {
-		return new ItemStackTemplate(item, count);
-	}
-
-	private ItemStackTemplate ftbmat(String path, int count) {
-		Identifier id = Identifier.fromNamespaceAndPath("ftbmaterials", path);
-		Item item = BuiltInRegistries.ITEM.getValue(id);
-		if (item == Items.AIR || item == null) return null;
-		return new ItemStackTemplate(item, count);
-	}
-
-	private static String oreDustName(String oreName) {
-		return switch (oreName) {
-			case "apatite", "fluorite", "monazite", "niter", "salt", "sulfur",
-				 "diamond", "emerald", "lapis_lazuli", "ruby", "sapphire", "coal", "quartz" ->
-					oreName + "_dust";
-			default -> oreName + "_dust";
-		};
-	}
-
-	protected Ingredient tag(TagKey<Item> tag) {
-		return Ingredient.of(items.getOrThrow(tag));
-	}
-
-	protected Ingredient commonTag(String path) {
-		return tag(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", path)));
-	}
-
 	private static ResourceKey<Recipe<?>> recipeKey(String path) {
-		return ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, path));
+		return ResourceKey.create(Registries.RECIPE, ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, path));
 	}
 
 	protected static ICondition[] conditionsFor(Ingredient... ingredients) {
@@ -716,11 +578,11 @@ public class FTBICRecipeProvider extends RecipeProvider {
 		return conditions.toArray(ICondition[]::new);
 	}
 
-	private static ICondition[] withOutputConditions(ICondition[] base, ItemStackTemplate... outputs) {
+	private static ICondition[] withOutputConditions(ICondition[] base, ItemStack... outputs) {
 		List<String> materials = new ArrayList<>();
-		for (ItemStackTemplate t : outputs) {
+		for (ItemStack t : outputs) {
 			if (t == null) continue;
-			Identifier id = BuiltInRegistries.ITEM.getKey(t.item().value());
+			ResourceLocation id = BuiltInRegistries.ITEM.getKey(t.getItem());
 			if (id == null || !"ftbmaterials".equals(id.getNamespace())) continue;
 			String path = id.getPath();
 			if (!materials.contains(path)) {
@@ -764,7 +626,7 @@ public class FTBICRecipeProvider extends RecipeProvider {
 	}
 
 	private static String materialFromTag(TagKey<Item> tagKey) {
-		Identifier tid = tagKey.location();
+		ResourceLocation tid = tagKey.location();
 		if (!"c".equals(tid.getNamespace())) return null;
 		String path = tid.getPath();
 		int slash = path.indexOf('/');
