@@ -10,11 +10,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -37,20 +37,22 @@ public class BasicMachineBlockEntity extends ElectricBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		upgradeInventory.serialize(output.child("Upgrades"));
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		CompoundTag upgrades = new CompoundTag();
+		upgradeInventory.serialize(upgrades, registries);
+		tag.put("Upgrades", upgrades);
 		ItemStack battery = batteryInventory.getStackInSlot(0);
-		if (!battery.isEmpty()) {
-			output.store("Battery", ItemStack.CODEC, battery);
-		}
+		if (!battery.isEmpty()) tag.put("Battery", battery.save(registries));
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		input.child("Upgrades").ifPresent(upgradeInventory::deserialize);
-		batteryInventory.loadItem(input.read("Battery", ItemStack.CODEC).orElse(ItemStack.EMPTY));
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		upgradeInventory.deserialize(tag.getCompound("Upgrades"), registries);
+		batteryInventory.loadItem(tag.contains("Battery")
+				? ItemStack.parse(registries, tag.getCompound("Battery")).orElse(ItemStack.EMPTY)
+				: ItemStack.EMPTY);
 	}
 
 	@Override
