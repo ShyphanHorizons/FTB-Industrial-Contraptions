@@ -10,7 +10,6 @@ import dev.ftb.mods.ftbic.util.StackWithChance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -118,8 +117,7 @@ public class MachineBlockEntity extends BasicMachineBlockEntity {
 
 	private MachineRecipe adaptCooking(AbstractCookingRecipe sr, ItemStack inputStack) {
 		ItemStack result = sr.assemble(new SingleRecipeInput(inputStack));
-		ItemStackTemplate template = new ItemStackTemplate(
-				result.typeHolder(), result.getCount(), result.getComponentsPatch());
+		ItemStack template = result;
 		double baseTicks = FTBICConfig.MACHINES.MACHINE_RECIPE_BASE_TICKS.get();
 		return new MachineRecipe(
 				recipeType,
