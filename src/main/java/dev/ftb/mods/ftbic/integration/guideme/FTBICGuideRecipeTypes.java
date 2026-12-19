@@ -15,7 +15,6 @@ import guideme.document.block.LytParagraph;
 import guideme.document.block.LytSlotGrid;
 import guideme.document.block.recipes.LytStandardRecipeBox;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -68,15 +67,15 @@ public class FTBICGuideRecipeTypes implements RecipeTypeMappingSupplier {
 				? new LytSlotGrid(1, 1)
 				: LytSlotGrid.rowFromIngredients(inputIngredients, true);
 
-		List<ItemStackTemplate> outputTemplates = new ArrayList<>();
+		List<ItemStack> outputStacks = new ArrayList<>();
 		for (StackWithChance out : recipe.outputs) {
 			if (!out.stack().isEmpty()) {
-				outputTemplates.add(out.template());
+				outputStacks.add(out.stack());
 			}
 		}
-		LytSlotGrid outputGrid = outputTemplates.isEmpty()
+		LytSlotGrid outputGrid = outputStacks.isEmpty()
 				? new LytSlotGrid(1, 1)
-				: LytSlotGrid.rowFromStacks(outputTemplates, true);
+				: LytSlotGrid.rowFromStacks(outputStacks, true);
 
 		LytStandardRecipeBox.Builder builder = LytStandardRecipeBox.<MachineRecipe>builder()
 				.icon(machine.item.get())
