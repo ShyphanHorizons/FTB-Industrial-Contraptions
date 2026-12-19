@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/light_gray"
+      "ingredient": "minecraft:light_gray_dye"
     }
   ],
   "outputs": [
