@@ -14,8 +14,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class GeothermalGeneratorBlockEntity extends GeneratorBlockEntity {
@@ -35,15 +35,15 @@ public class GeothermalGeneratorBlockEntity extends GeneratorBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		if (fluidAmount > 0) output.putInt("FluidAmount", fluidAmount);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		if (fluidAmount > 0) tag.putInt("FluidAmount", fluidAmount);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		fluidAmount = input.getIntOr("FluidAmount", 0);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		fluidAmount = Math.max(0, tag.getInt("FluidAmount"));
 	}
 
 	@Override
