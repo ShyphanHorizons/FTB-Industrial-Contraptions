@@ -4,14 +4,14 @@ import dev.ftb.mods.ftbic.FTBIC;
 import guideme.Guide;
 import guideme.GuideItemSettings;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 import java.util.Optional;
 
 public class FTBICGuide {
 
-	public static final Identifier GUIDE_ID = FTBIC.id("guide");
+	public static final ResourceLocation GUIDE_ID = FTBIC.id("guide");
 
 	private static Guide guide;
 
