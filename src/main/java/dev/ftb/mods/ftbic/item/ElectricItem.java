@@ -9,9 +9,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.List;
 
-import java.util.function.Consumer;
 
 public class ElectricItem extends Item implements EnergyItemHandler {
 	public final EnergyTier tier;
@@ -47,19 +46,18 @@ public class ElectricItem extends Item implements EnergyItemHandler {
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-			Consumer<Component> tooltip, TooltipFlag flag) {
-		super.appendHoverText(stack, context, display, tooltip, flag);
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, context, tooltip, flag);
 		if (isCreativeEnergyItem()) {
-			tooltip.accept(Component.translatable("item.ftbic.tooltip.creative_energy")
+			tooltip.add(Component.translatable("item.ftbic.tooltip.creative_energy")
 					.withStyle(ChatFormatting.LIGHT_PURPLE));
 		} else {
 			double energy = getEnergy(stack);
 			double cap = getEnergyCapacity(stack);
-			tooltip.accept(Component.translatable("item.ftbic.tooltip.energy",
+			tooltip.add(Component.translatable("item.ftbic.tooltip.energy",
 							EnergyItemHandler.formatEnergy(energy), EnergyItemHandler.formatEnergy(cap))
 					.withStyle(ChatFormatting.GRAY));
-			tooltip.accept(Component.translatable("item.ftbic.tooltip.tier", tier.name)
+			tooltip.add(Component.translatable("item.ftbic.tooltip.tier", tier.name)
 					.withStyle(ChatFormatting.DARK_GRAY));
 		}
 	}
