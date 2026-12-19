@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "I": "ftbic:iridium_plate",
+    "I": "ftbic:iridium_alloy",
     "M": "gravisuitcontra:magnetron",
     "C": "ftbic:iridium_circuit",
     "S": "gravisuitcontra:superconductor"
