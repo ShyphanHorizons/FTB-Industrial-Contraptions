@@ -18,27 +18,25 @@ import dev.ftb.mods.ftbic.util.ReactorDesign;
 import dev.ftb.mods.ftbic.util.ReactorPresetLibrary;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulatorMenu> {
-	public static final Identifier TEXTURE = FTBIC.id("textures/gui/nuclear_reactor.png");
+	public static final ResourceLocation TEXTURE = FTBIC.id("textures/gui/nuclear_reactor.png");
 	public static final TagKey<Item> COMPONENT_TAG = TagKey.create(Registries.ITEM, FTBIC.id("reactor_component"));
 
 	private static final int MAIN_W = 224;
@@ -103,7 +101,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	}
 
 	@Override
-	protected Identifier getScreenTexture() {
+	protected ResourceLocation getScreenTexture() {
 		return TEXTURE;
 	}
 
@@ -161,7 +159,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	}
 
 	@Override
-	protected void drawBase(GuiGraphicsExtractor g) {
+	protected void drawBase(GuiGraphics g) {
 		int x0 = leftPos;
 		int y0 = topPos;
 		int x1 = leftPos + imageWidth;
@@ -171,7 +169,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		int gridLeft = leftPos + GRID_LEFT - 1;
 		int overlayColor = 0xFF8B8B8B;
 
@@ -219,7 +217,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void textCenter(GuiGraphicsExtractor g, String label, int centerX, int y, int color) {
+	private void textCenter(GuiGraphics g, String label, int centerX, int y, int color) {
 		int w = font.width(label);
 		g.text(font, Component.literal(label), centerX - w / 2, y, color, false);
 	}
@@ -299,7 +297,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		return String.format("%.2f", v);
 	}
 
-	private void maybeDrawContextTooltip(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void maybeDrawContextTooltip(GuiGraphics g, int mouseX, int mouseY) {
 		int stY = topPos + ROW_STEPPERS_Y;
 		int chX = leftPos + 8;
 		int waX = leftPos + 8 + STEPPER_W + 4;
@@ -372,7 +370,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		return -1;
 	}
 
-	private void drawPicker(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawPicker(GuiGraphics g, int mouseX, int mouseY) {
 		int py = topPos + PICKER_Y;
 		int gridCenterX = leftPos + PICKER_INNER_X + (PICKER_COLS * PICKER_SLOT) / 2;
 
@@ -410,7 +408,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void drawPresetSection(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawPresetSection(GuiGraphics g, int mouseX, int mouseY) {
 		int x = leftPos + PICKER_X;
 		int y = topPos + getPresetTopY();
 		int w = getPresetPanelWidth();
@@ -447,7 +445,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		drawRemoveIcon(g, iconX + (PRESET_ICON_W + PRESET_ICON_GAP) * 2, iconRowY, mouseX, mouseY, canRemove);
 	}
 
-	private void drawSaveRow(GuiGraphicsExtractor g, int x, int y, int w, int mouseX, int mouseY) {
+	private void drawSaveRow(GuiGraphics g, int x, int y, int w, int mouseX, int mouseY) {
 		int boxY = y + 14;
 		saveNameBox.setVisible(true);
 		saveNameBox.setEditable(true);
@@ -465,7 +463,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void drawDropdownOverlay(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawDropdownOverlay(GuiGraphics g, int mouseX, int mouseY) {
 		int x = leftPos + PICKER_X;
 		int y = topPos + getPresetTopY();
 		int w = getPresetPanelWidth();
@@ -520,14 +518,14 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		return s + ellipsis;
 	}
 
-	private void drawIconButton(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY, boolean enabled) {
+	private void drawIconButton(GuiGraphics g, int x, int y, int mouseX, int mouseY, boolean enabled) {
 		boolean hover = enabled && isIn(mouseX, mouseY, x, y, PRESET_ICON_W, PRESET_ICON_W);
 		g.fill(x, y, x + PRESET_ICON_W, y + PRESET_ICON_W, 0xFF333333);
 		int fill = !enabled ? 0xFF8B8B8B : (hover ? 0xFFBCE0FF : 0xFFE0E0E0);
 		g.fill(x + 1, y + 1, x + PRESET_ICON_W - 1, y + PRESET_ICON_W - 1, fill);
 	}
 
-	private void drawLoadIcon(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY, boolean enabled) {
+	private void drawLoadIcon(GuiGraphics g, int x, int y, int mouseX, int mouseY, boolean enabled) {
 		drawIconButton(g, x, y, mouseX, mouseY, enabled);
 		int color = enabled ? 0xFF000000 : 0xFF555555;
 		int cx = x + PRESET_ICON_W / 2;
@@ -538,7 +536,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		g.fill(x + 4, y + 12, x + PRESET_ICON_W - 4, y + 13, color);
 	}
 
-	private void drawSaveIcon(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY, boolean enabled) {
+	private void drawSaveIcon(GuiGraphics g, int x, int y, int mouseX, int mouseY, boolean enabled) {
 		drawIconButton(g, x, y, mouseX, mouseY, enabled);
 		int color = enabled ? 0xFF000000 : 0xFF555555;
 		g.fill(x + 3, y + 3, x + PRESET_ICON_W - 3, y + PRESET_ICON_W - 3, color);
@@ -548,7 +546,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		g.fill(x + 5, y + 9, x + PRESET_ICON_W - 5, y + PRESET_ICON_W - 4, inner);
 	}
 
-	private void drawRemoveIcon(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY, boolean enabled) {
+	private void drawRemoveIcon(GuiGraphics g, int x, int y, int mouseX, int mouseY, boolean enabled) {
 		drawIconButton(g, x, y, mouseX, mouseY, enabled);
 		int color = enabled ? 0xFFAA0000 : 0xFF555555;
 		for (int i = 0; i < 8; i++) {
@@ -557,7 +555,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void drawConfirmIcon(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY) {
+	private void drawConfirmIcon(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
 		drawIconButton(g, x, y, mouseX, mouseY, true);
 		int color = 0xFF005500;
 		for (int i = 0; i < 3; i++) {
@@ -568,7 +566,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void drawCancelIcon(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY) {
+	private void drawCancelIcon(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
 		drawIconButton(g, x, y, mouseX, mouseY, true);
 		int color = 0xFFAA0000;
 		for (int i = 0; i < 8; i++) {
@@ -577,7 +575,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void maybeDrawPresetTooltip(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void maybeDrawPresetTooltip(GuiGraphics g, int mouseX, int mouseY) {
 		int x = leftPos + PICKER_X;
 		int y = topPos + getPresetTopY();
 		int w = getPresetPanelWidth();
@@ -611,7 +609,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void drawSpeedRow(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawSpeedRow(GuiGraphics g, int mouseX, int mouseY) {
 		int y = topPos + ROW_SPEED_Y;
 		for (int i = 0; i < 4; i++) {
 			int x = leftPos + CONTROL_BTN_START_X + i * (CONTROL_BTN_W + CONTROL_BTN_GAP);
@@ -627,7 +625,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void drawControlRow(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawControlRow(GuiGraphics g, int mouseX, int mouseY) {
 		int y = topPos + ROW_CONTROL_Y;
 		String[] labels = {"Start", "Pause", "Restart", "Clear"};
 		boolean running = menu.isRunning();
@@ -645,7 +643,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		}
 	}
 
-	private void drawStepperRow(GuiGraphicsExtractor g, int x, int y, int w, String label, int mouseX, int mouseY) {
+	private void drawStepperRow(GuiGraphics g, int x, int y, int w, String label, int mouseX, int mouseY) {
 		boolean hoverMinus = isIn(mouseX, mouseY, x, y, STEPPER_BTN_W, BUTTON_H);
 		boolean hoverPlus = isIn(mouseX, mouseY, x + w - STEPPER_BTN_W, y, STEPPER_BTN_W, BUTTON_H);
 		g.fill(x, y, x + STEPPER_BTN_W, y + BUTTON_H, 0xFF333333);
@@ -663,7 +661,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		textCenter(g, "+", x + w - STEPPER_BTN_W / 2, y + 3, 0xFF000000);
 	}
 
-	private void drawVerdictRow(GuiGraphicsExtractor g) {
+	private void drawVerdictRow(GuiGraphics g) {
 		int y = topPos + ROW_VERDICT_Y;
 		byte verdict = menu.getVerdict();
 		String verdictStr;
@@ -679,7 +677,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		g.text(font, Component.literal(verdictStr), leftPos + 10, y, verdictColor, false);
 	}
 
-	private void drawStatsRow(GuiGraphicsExtractor g) {
+	private void drawStatsRow(GuiGraphics g) {
 		int y = topPos + ROW_STATS_Y;
 		long total = menu.getTotalEnergy();
 		int perTick = menu.getLastEnergy();
@@ -688,7 +686,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		g.text(font, Component.literal(stats), leftPos + 10, y, 0xFF404040, false);
 	}
 
-	private void drawBottomRow(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawBottomRow(GuiGraphics g, int mouseX, int mouseY) {
 		int y = topPos + ROW_BUTTONS_Y;
 		int startX = leftPos + BOTTOM_BTN_START_X;
 		drawTextButton(g, startX, y, BOTTOM_BTN_W, "Analyze", mouseX, mouseY);
@@ -696,7 +694,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		drawTextButton(g, startX + (BOTTOM_BTN_W + BOTTOM_BTN_GAP) * 2, y, BOTTOM_BTN_W, "Export", mouseX, mouseY);
 	}
 
-	private void drawTextButton(GuiGraphicsExtractor g, int x, int y, int w, String label, int mouseX, int mouseY) {
+	private void drawTextButton(GuiGraphics g, int x, int y, int w, String label, int mouseX, int mouseY) {
 		boolean hover = isIn(mouseX, mouseY, x, y, w, BUTTON_H);
 		g.fill(x, y, x + w, y + BUTTON_H, 0xFF333333);
 		g.fill(x + 1, y + 1, x + w - 1, y + BUTTON_H - 1, hover ? 0xFFBCE0FF : 0xFFE0E0E0);
@@ -725,7 +723,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
 		int mx = (int) event.x();
 		int my = (int) event.y();
 		int button = event.button();
@@ -759,7 +757,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 			if (!menu.isEditLocked()) {
 				int gridSlot = gridSlotAt(mx, my);
 				if (gridSlot >= 0) {
-					ClientPacketDistributor.sendToServer(SimulatorActionPayload.clearSlot(gridSlot));
+					PacketDistributor.sendToServer(SimulatorActionPayload.clearSlot(gridSlot));
 					return true;
 				}
 			}
@@ -769,7 +767,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		for (int i = 0; i < 4; i++) {
 			int x = leftPos + CONTROL_BTN_START_X + i * (CONTROL_BTN_W + CONTROL_BTN_GAP);
 			if (isIn(mx, my, x, speedY, CONTROL_BTN_W, BUTTON_H)) {
-				ClientPacketDistributor.sendToServer(SimulatorActionPayload.setSpeed(i));
+				PacketDistributor.sendToServer(SimulatorActionPayload.setSpeed(i));
 				return true;
 			}
 		}
@@ -779,7 +777,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		for (int i = 0; i < 4; i++) {
 			int x = leftPos + CONTROL_BTN_START_X + i * (CONTROL_BTN_W + CONTROL_BTN_GAP);
 			if (isIn(mx, my, x, ctlY, CONTROL_BTN_W, BUTTON_H)) {
-				ClientPacketDistributor.sendToServer(SimulatorActionPayload.simple(actions[i]));
+				PacketDistributor.sendToServer(SimulatorActionPayload.simple(actions[i]));
 				return true;
 			}
 		}
@@ -787,16 +785,16 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		int chX = leftPos + 8;
 		int waX = chX + STEPPER_W + 4;
 		int stY = topPos + ROW_STEPPERS_Y;
-		if (isIn(mx, my, chX, stY, STEPPER_BTN_W, BUTTON_H)) { ClientPacketDistributor.sendToServer(SimulatorActionPayload.setChambers(menu.getChambers() - 1)); return true; }
-		if (isIn(mx, my, chX + STEPPER_W - STEPPER_BTN_W, stY, STEPPER_BTN_W, BUTTON_H)) { ClientPacketDistributor.sendToServer(SimulatorActionPayload.setChambers(menu.getChambers() + 1)); return true; }
-		if (isIn(mx, my, waX, stY, STEPPER_BTN_W, BUTTON_H)) { ClientPacketDistributor.sendToServer(SimulatorActionPayload.setWater(menu.getWaterThousandths() - 100)); return true; }
-		if (isIn(mx, my, waX + STEPPER_W - STEPPER_BTN_W, stY, STEPPER_BTN_W, BUTTON_H)) { ClientPacketDistributor.sendToServer(SimulatorActionPayload.setWater(menu.getWaterThousandths() + 100)); return true; }
+		if (isIn(mx, my, chX, stY, STEPPER_BTN_W, BUTTON_H)) { PacketDistributor.sendToServer(SimulatorActionPayload.setChambers(menu.getChambers() - 1)); return true; }
+		if (isIn(mx, my, chX + STEPPER_W - STEPPER_BTN_W, stY, STEPPER_BTN_W, BUTTON_H)) { PacketDistributor.sendToServer(SimulatorActionPayload.setChambers(menu.getChambers() + 1)); return true; }
+		if (isIn(mx, my, waX, stY, STEPPER_BTN_W, BUTTON_H)) { PacketDistributor.sendToServer(SimulatorActionPayload.setWater(menu.getWaterThousandths() - 100)); return true; }
+		if (isIn(mx, my, waX + STEPPER_W - STEPPER_BTN_W, stY, STEPPER_BTN_W, BUTTON_H)) { PacketDistributor.sendToServer(SimulatorActionPayload.setWater(menu.getWaterThousandths() + 100)); return true; }
 
 		int btnY = topPos + ROW_BUTTONS_Y;
 		int startX = leftPos + BOTTOM_BTN_START_X;
 		int gap = BOTTOM_BTN_GAP;
 		if (isIn(mx, my, startX, btnY, BOTTOM_BTN_W, BUTTON_H)) {
-			ClientPacketDistributor.sendToServer(SimulatorActionPayload.simple(SimulatorActionPayload.ANALYZE));
+			PacketDistributor.sendToServer(SimulatorActionPayload.simple(SimulatorActionPayload.ANALYZE));
 			return true;
 		}
 		if (isIn(mx, my, startX + BOTTOM_BTN_W + gap, btnY, BOTTOM_BTN_W, BUTTON_H)) {
@@ -804,7 +802,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 			if (clip != null && !clip.isEmpty()) {
 				try {
 					ReactorDesign.fromJson(clip);
-					ClientPacketDistributor.sendToServer(SimulatorActionPayload.importDesign(clip));
+					PacketDistributor.sendToServer(SimulatorActionPayload.importDesign(clip));
 				} catch (IllegalArgumentException ex) {
 					sendLocalMessage("Clipboard is not a valid reactor design.", ChatFormatting.RED);
 				}
@@ -820,11 +818,11 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 			return true;
 		}
 
-		return super.mouseClicked(event, doubleClick);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 
 	@Override
-	public boolean mouseReleased(MouseButtonEvent event) {
+	public boolean mouseReleased(double mouseX, double mouseY, int button) {
 		int mx = (int) event.x();
 		int my = (int) event.y();
 		if (event.button() == 0 && !pending.isEmpty()) {
@@ -833,12 +831,12 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 			if (!menu.isEditLocked()) {
 				int gridSlot = gridSlotAt(mx, my);
 				if (gridSlot >= 0 && drop.getItem() instanceof ReactorItem) {
-					ClientPacketDistributor.sendToServer(SimulatorActionPayload.setSlot(gridSlot, drop));
+					PacketDistributor.sendToServer(SimulatorActionPayload.setSlot(gridSlot, drop));
 				}
 			}
 			return true;
 		}
-		return super.mouseReleased(event);
+		return super.mouseReleased(mouseX, mouseY, button);
 	}
 
 	private boolean handlePresetClick(int mx, int my, int button) {
@@ -897,7 +895,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		if (presets.isEmpty()) return;
 		ReactorPresetLibrary.Preset p = presets.get(selectedPreset);
 		String json = p.design().toJson();
-		ClientPacketDistributor.sendToServer(SimulatorActionPayload.importDesign(json));
+		PacketDistributor.sendToServer(SimulatorActionPayload.importDesign(json));
 	}
 
 	private void enterSaveMode() {
@@ -966,7 +964,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	}
 
 	@Override
-	public boolean keyPressed(KeyEvent event) {
+	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
 		if (saveMode && saveNameBox != null && saveNameBox.isFocused()) {
 			int key = event.key();
 			if (key == InputConstants.KEY_RETURN) {
@@ -981,6 +979,6 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 				return true;
 			}
 		}
-		return super.keyPressed(event);
+		return super.keyPressed(keyCode, scanCode, modifiers);
 	}
 }
