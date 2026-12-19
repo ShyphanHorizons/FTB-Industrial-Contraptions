@@ -14,14 +14,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
@@ -206,7 +206,7 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 		linkedName = "";
 		String dim = input.getStringOr("LinkedDimension", "");
 		if (!dim.isEmpty()) {
-			Identifier id = Identifier.tryParse(dim);
+			ResourceLocation id = ResourceLocation.tryParse(dim);
 			if (id != null) {
 				linkedPos = new BlockPos(
 						input.getIntOr("LinkedX", 0),
@@ -249,7 +249,7 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 
 	private static void saveTank(ValueOutput output, String fluidKey, String amountKey, Fluid f, int amount) {
 		if (amount <= 0 || f == Fluids.EMPTY) return;
-		Identifier fid = BuiltInRegistries.FLUID.getKey(f);
+		ResourceLocation fid = BuiltInRegistries.FLUID.getKey(f);
 		if (fid == null) return;
 		output.putString(fluidKey, fid.toString());
 		output.putInt(amountKey, amount);
@@ -258,7 +258,7 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 	private static Fluid loadFluid(ValueInput input, String key) {
 		String id = input.getStringOr(key, "");
 		if (id.isEmpty()) return Fluids.EMPTY;
-		Identifier parsed = Identifier.tryParse(id);
+		ResourceLocation parsed = ResourceLocation.tryParse(id);
 		if (parsed == null) return Fluids.EMPTY;
 		Fluid f = BuiltInRegistries.FLUID.getValue(ResourceKey.create(Registries.FLUID, parsed));
 		return f == null ? Fluids.EMPTY : f;
