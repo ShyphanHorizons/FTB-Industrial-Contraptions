@@ -448,31 +448,6 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 		return peerLevel.getBlockEntity(linkedPos) instanceof TeleporterBlockEntity t ? t : null;
 	}
 
-	public int insertIntoReceiveDirect(ItemResource resource, int amount) {
-		if (resource.isEmpty() || amount <= 0) return 0;
-		int cap = Math.min(resource.getMaxStackSize(), 64);
-		int inserted = 0;
-		for (int i = 0; i < receiveItems.length && inserted < amount; i++) {
-			ItemStack existing = receiveItems[i];
-			int want = amount - inserted;
-			if (existing.isEmpty()) {
-				int take = Math.min(want, cap);
-				receiveItems[i] = resource.toStack(take);
-				inserted += take;
-			} else if (resource.matches(existing)) {
-				int room = cap - existing.getCount();
-				if (room <= 0) continue;
-				int take = Math.min(want, room);
-				ItemStack grown = existing.copy();
-				grown.grow(take);
-				receiveItems[i] = grown;
-				inserted += take;
-			}
-		}
-		if (inserted > 0) setChanged();
-		return inserted;
-	}
-
 	public int insertIntoReceiveDirect(ItemStack stack, int amount) {
 		if (stack.isEmpty() || amount <= 0) return 0;
 		int cap = Math.min(stack.getMaxStackSize(), 64);
