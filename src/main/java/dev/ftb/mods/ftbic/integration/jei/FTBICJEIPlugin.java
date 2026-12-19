@@ -214,7 +214,7 @@ public class FTBICJEIPlugin implements IModPlugin {
 			var ing = in.ingredient();
 			if (ing.getCustomIngredient() != null) continue;
 			var values = ing.getValues();
-			if (values == null || values.size() == 0) return false;
+			if (values == null || values.length == 0) return false;
 		}
 		return true;
 	}
