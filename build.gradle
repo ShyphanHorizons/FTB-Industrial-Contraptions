@@ -140,6 +140,9 @@ tasks.named('prepareFtbicolorResourcePack').configure {
 }
 
 sourceSets.main.resources {
+    // The 1.21.1 backport's checked-in assets, tags and recipes are generated here.
+    // Without this source directory, they are silently omitted from the built JAR.
+    srcDir 'src/generated/resources'
     srcDir ftbicolorGeneratedResources
 }
 
@@ -392,4 +395,51 @@ tasks.named('processResources', ProcessResources).configure {
             }
         }
     }
+}
+
+// Catch resource-packaging regressions before a JAR is released. These files are
+// deliberately checked after processResources so recipe ingredient shorthand has
+// already been converted to the 1.21.1 codec format.
+tasks.register('verifyBackportResources') {
+    dependsOn tasks.named('processResources')
+    doLast {
+        def outputRoot = tasks.named('processResources').get().destinationDir
+        def required = [
+            'assets/ftbic/lang/en_us.json',
+            'assets/ftbic/models/item/advanced_circuit.json',
+            'data/ftbic/tags/item/reactor_component.json',
+            'data/ftbic/tags/block/reinforced.json',
+            'data/ftbic/recipe/basic_generator_fuel/coal.json',
+            'data/ftbic/recipe/compressing/carbon_plate.json',
+            'data/ftbicolor/recipe/canning/red_spray_can.json',
+            'data/gravisuitcontra/recipe/gravitation_chestplate.json'
+        ]
+        required.each { relativePath ->
+            if (!new File(outputRoot, relativePath).isFile()) {
+                throw new GradleException("Missing required 1.21.1 packaged resource: ${relativePath}")
+            }
+        }
+
+        def parser = new groovy.json.JsonSlurper()
+        def fuel = parser.parse(new File(outputRoot, 'data/ftbic/recipe/basic_generator_fuel/coal.json'), 'UTF-8')
+        if (!(fuel.ingredient instanceof Map) || fuel.ingredient.tag != 'minecraft:coals') {
+            throw new GradleException('Basic Generator fuel ingredient was not converted to the 1.21.1 tag ingredient format')
+        }
+
+        def machine = parser.parse(new File(outputRoot, 'data/ftbic/recipe/compressing/carbon_plate.json'), 'UTF-8')
+        if (!(machine.inputs[0].ingredient instanceof Map) || machine.inputs[0].ingredient.item != 'ftbic:carbon_fiber_mesh') {
+            throw new GradleException('Machine recipe ingredient was not converted to the 1.21.1 item ingredient format')
+        }
+
+        def itemModelCount = fileTree(new File(outputRoot, 'assets/ftbic/models/item')) { include '**/*.json' }.files.size()
+        def recipeCount = fileTree(new File(outputRoot, 'data/ftbic/recipe')) { include '**/*.json' }.files.size()
+        if (itemModelCount < 80 || recipeCount < 100) {
+            throw new GradleException("Incomplete FTBIC resources: ${itemModelCount} item models and ${recipeCount} recipes were packaged")
+        }
+        logger.lifecycle("Verified FTBIC 1.21.1 resources: ${itemModelCount} item models, ${recipeCount} recipes, English names, tags and converted ingredients")
+    }
+}
+
+tasks.named('check').configure {
+    dependsOn tasks.named('verifyBackportResources')
 }
