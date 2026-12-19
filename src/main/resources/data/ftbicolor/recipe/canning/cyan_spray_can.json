@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/cyan"
+      "ingredient": "minecraft:cyan_dye"
     }
   ],
   "outputs": [
