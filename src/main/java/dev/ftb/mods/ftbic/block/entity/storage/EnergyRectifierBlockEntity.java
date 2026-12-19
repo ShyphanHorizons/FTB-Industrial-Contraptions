@@ -7,8 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 public class EnergyRectifierBlockEntity extends GeneratorBlockEntity {
 	public long feBuffer = 0L;
@@ -63,14 +63,14 @@ public class EnergyRectifierBlockEntity extends GeneratorBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		if (feBuffer > 0L) output.putLong("FeBuffer", feBuffer);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		if (feBuffer > 0L) tag.putLong("FeBuffer", feBuffer);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		feBuffer = input.getLongOr("FeBuffer", 0L);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		feBuffer = Math.max(0L, tag.getLong("FeBuffer"));
 	}
 }
