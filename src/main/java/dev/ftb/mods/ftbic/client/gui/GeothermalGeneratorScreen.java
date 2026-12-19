@@ -1,7 +1,7 @@
 package dev.ftb.mods.ftbic.client.gui;
 
 import dev.ftb.mods.ftbic.screen.GeothermalGeneratorMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.material.Fluids;
@@ -16,7 +16,7 @@ public class GeothermalGeneratorScreen extends ElectricBlockScreen<GeothermalGen
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		drawSlot(g, leftPos + 61, topPos + 16);
 		drawSlot(g, leftPos + 61, topPos + 52);
 		int amount = Math.round(this.menu.getFluidFraction() * 8000F);
@@ -24,7 +24,7 @@ public class GeothermalGeneratorScreen extends ElectricBlockScreen<GeothermalGen
 	}
 
 	@Override
-	protected void extractOverlayTooltips(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	protected void renderOverlayTooltips(GuiGraphics g, int mouseX, int mouseY) {
 		int amount = Math.round(this.menu.getFluidFraction() * 8000F);
 		tankTooltip(g, leftPos + 97, topPos + 16, mouseX, mouseY, new FluidStack(Fluids.LAVA, amount), 8000);
 	}
