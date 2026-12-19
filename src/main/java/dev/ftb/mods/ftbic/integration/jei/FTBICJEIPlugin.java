@@ -18,8 +18,7 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.recipe.IRecipeManager;
-import mezz.jei.api.recipe.types.IRecipeHolderType;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -30,10 +29,9 @@ import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -42,10 +40,10 @@ import java.util.List;
 
 @JeiPlugin
 public class FTBICJEIPlugin implements IModPlugin {
-	public static final Identifier ID = FTBIC.id("jei");
+	public static final ResourceLocation ID = FTBIC.id("jei");
 
 	@Override
-	public Identifier getPluginUid() {
+	public ResourceLocation getPluginUid() {
 		return ID;
 	}
 
@@ -203,9 +201,9 @@ public class FTBICJEIPlugin implements IModPlugin {
 	}
 
 	private static void hideEmptyFor(IRecipeManager jeiRm, MachineRecipeType type) {
-		IRecipeHolderType<MachineRecipe> holderType = catalystType(type);
-		List<RecipeHolder<MachineRecipe>> toHide = jeiRm.createRecipeLookup(holderType).get()
-				.filter(h -> !hasResolvableInputs(h.value()))
+		RecipeType<MachineRecipe> holderType = catalystType(type);
+		List<MachineRecipe> toHide = jeiRm.createRecipeLookup(holderType).get()
+				.filter(recipe -> !hasResolvableInputs(recipe))
 				.toList();
 		if (!toHide.isEmpty()) {
 			jeiRm.hideRecipes(holderType, toHide);
@@ -236,34 +234,32 @@ public class FTBICJEIPlugin implements IModPlugin {
 
 	@Override
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration r) {
-		r.addCraftingStation(catalystType(FTBICRecipes.SMELTING), FTBICElectricBlocks.POWERED_FURNACE.block.get(), FTBICElectricBlocks.ADVANCED_POWERED_FURNACE.block.get());
-		r.addCraftingStation(catalystType(FTBICRecipes.MACERATING), FTBICElectricBlocks.MACERATOR.block.get(), FTBICElectricBlocks.ADVANCED_MACERATOR.block.get());
-		r.addCraftingStation(catalystType(FTBICRecipes.SEPARATING), FTBICElectricBlocks.CENTRIFUGE.block.get(), FTBICElectricBlocks.ADVANCED_CENTRIFUGE.block.get());
-		r.addCraftingStation(catalystType(FTBICRecipes.COMPRESSING), FTBICElectricBlocks.COMPRESSOR.block.get(), FTBICElectricBlocks.ADVANCED_COMPRESSOR.block.get());
-		r.addCraftingStation(catalystType(FTBICRecipes.REPROCESSING), FTBICElectricBlocks.REPROCESSOR.block.get());
-		r.addCraftingStation(catalystType(FTBICRecipes.CANNING), FTBICElectricBlocks.CANNING_MACHINE.block.get());
-		r.addCraftingStation(catalystType(FTBICRecipes.ROLLING), FTBICElectricBlocks.ROLLER.block.get());
-		r.addCraftingStation(catalystType(FTBICRecipes.EXTRUDING), FTBICElectricBlocks.EXTRUDER.block.get());
-		r.addCraftingStation(RecipeTypes.CRAFTING, FTBICElectricBlocks.POWERED_CRAFTING_TABLE.block.get());
-		r.addCraftingStation(RecipeTypes.SMELTING, FTBICBlocks.IRON_FURNACE.get());
-		r.addCraftingStation(basicGeneratorFuelType(), FTBICElectricBlocks.BASIC_GENERATOR.block.get());
-		r.addCraftingStation(GeothermalFuelCategory.TYPE, FTBICElectricBlocks.GEOTHERMAL_GENERATOR.block.get());
-		r.addCraftingStation(antimatterBoostType(), FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.SMELTING), FTBICElectricBlocks.POWERED_FURNACE.block.get(), FTBICElectricBlocks.ADVANCED_POWERED_FURNACE.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.MACERATING), FTBICElectricBlocks.MACERATOR.block.get(), FTBICElectricBlocks.ADVANCED_MACERATOR.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.SEPARATING), FTBICElectricBlocks.CENTRIFUGE.block.get(), FTBICElectricBlocks.ADVANCED_CENTRIFUGE.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.COMPRESSING), FTBICElectricBlocks.COMPRESSOR.block.get(), FTBICElectricBlocks.ADVANCED_COMPRESSOR.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.REPROCESSING), FTBICElectricBlocks.REPROCESSOR.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.CANNING), FTBICElectricBlocks.CANNING_MACHINE.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.ROLLING), FTBICElectricBlocks.ROLLER.block.get());
+		r.addRecipeCatalysts(catalystType(FTBICRecipes.EXTRUDING), FTBICElectricBlocks.EXTRUDER.block.get());
+		r.addRecipeCatalysts(RecipeTypes.CRAFTING, FTBICElectricBlocks.POWERED_CRAFTING_TABLE.block.get());
+		r.addRecipeCatalysts(RecipeTypes.SMELTING, FTBICBlocks.IRON_FURNACE.get());
+		r.addRecipeCatalysts(basicGeneratorFuelType(), FTBICElectricBlocks.BASIC_GENERATOR.block.get());
+		r.addRecipeCatalysts(GeothermalFuelCategory.TYPE, FTBICElectricBlocks.GEOTHERMAL_GENERATOR.block.get());
+		r.addRecipeCatalysts(antimatterBoostType(), FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
 	}
 
-	private static IRecipeHolderType<MachineRecipe> catalystType(MachineRecipeType machine) {
-		return IRecipeType.create(machine.TYPE.get());
-	}
-
-	@SuppressWarnings("unchecked")
-	private static IRecipeHolderType<BasicGeneratorFuelRecipe> basicGeneratorFuelType() {
-		return IRecipeType.create((RecipeType<BasicGeneratorFuelRecipe>)
-				(RecipeType<?>) FTBICRecipes.BASIC_GENERATOR_FUEL.get());
+	private static RecipeType<MachineRecipe> catalystType(MachineRecipeType machine) {
+		return RecipeType.create(FTBIC.MOD_ID, machine.id, MachineRecipe.class);
 	}
 
 	@SuppressWarnings("unchecked")
-	private static IRecipeHolderType<AntimatterBoostRecipe> antimatterBoostType() {
-		return IRecipeType.create((RecipeType<AntimatterBoostRecipe>)
-				(RecipeType<?>) FTBICRecipes.ANTIMATTER_BOOST.get());
+	private static RecipeType<BasicGeneratorFuelRecipe> basicGeneratorFuelType() {
+		return RecipeType.create(FTBIC.MOD_ID, "basic_generator_fuel", BasicGeneratorFuelRecipe.class);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static RecipeType<AntimatterBoostRecipe> antimatterBoostType() {
+		return RecipeType.create(FTBIC.MOD_ID, "antimatter_boost", AntimatterBoostRecipe.class);
 	}
 }
