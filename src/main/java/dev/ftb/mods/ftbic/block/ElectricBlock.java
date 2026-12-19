@@ -146,9 +146,12 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 	}
 
 	@Override
-	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		ElectricBlockEntity.electricNetworkUpdated(level, pos);
-		level.updateNeighbourForOutputSignal(pos, this);
+	protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+		super.onRemove(state, level, pos, newState, movedByPiston);
+		if (!state.is(newState.getBlock()) && level instanceof ServerLevel serverLevel) {
+			ElectricBlockEntity.electricNetworkUpdated(serverLevel, pos);
+			serverLevel.updateNeighbourForOutputSignal(pos, this);
+		}
 	}
 
 	@Override
