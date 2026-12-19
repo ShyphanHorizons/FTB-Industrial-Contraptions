@@ -3,8 +3,9 @@ package dev.ftb.mods.ftbic.item;
 import dev.ftb.mods.ftbic.util.EnergyArmorMaterial;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Equipable;
 
-public class DummyEnergyArmorItem extends Item {
+public class DummyEnergyArmorItem extends Item implements Equipable {
 	public final EnergyArmorMaterial material;
 	public final EquipmentSlot slot;
 
@@ -13,6 +14,9 @@ public class DummyEnergyArmorItem extends Item {
 		this.material = material;
 		this.slot = slot;
 	}
+
+	@Override
+	public EquipmentSlot getEquipmentSlot() { return slot; }
 
 	public EnergyArmorMaterial getMaterial() {
 		return material;
