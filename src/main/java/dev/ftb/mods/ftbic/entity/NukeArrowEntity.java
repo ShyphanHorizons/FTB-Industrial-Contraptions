@@ -49,7 +49,7 @@ public final class NukeArrowEntity extends AbstractArrow {
 					(float) radius, true, Level.ExplosionInteraction.BLOCK);
 			NuclearFallout.apply(server,
 					BlockPos.containing(at), radius);
-			kill(server);
+			kill();
 		}
 	}
 }
