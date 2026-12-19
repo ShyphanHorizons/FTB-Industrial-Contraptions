@@ -10,9 +10,9 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -21,8 +21,7 @@ public class GeothermalFuelCategory extends AbstractRecipeCategory<GeothermalFue
 	public static final int WIDTH = 148;
 	public static final int HEIGHT = 26;
 
-	public static final IRecipeType<Entry> TYPE = IRecipeType.create(
-			Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "geothermal_fuel"), Entry.class);
+	public static final RecipeType<Entry> TYPE = RecipeType.create(FTBIC.MOD_ID, "geothermal_fuel", Entry.class);
 
 	public GeothermalFuelCategory(IGuiHelper helper) {
 		super(TYPE,
