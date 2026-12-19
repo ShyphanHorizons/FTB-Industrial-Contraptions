@@ -2,6 +2,8 @@ package dev.ftb.mods.ftbic.integration.jei;
 
 import dev.ftb.mods.ftbic.FTBIC;
 import dev.ftb.mods.ftbic.FTBICConfig;
+import dev.ftb.mods.ftbic.recipe.AntimatterBoostRecipe;
+import dev.ftb.mods.ftbic.recipe.BasicGeneratorFuelRecipe;
 import dev.ftb.mods.ftbic.recipe.FTBICRecipes;
 import dev.ftb.mods.ftbic.recipe.MachineRecipe;
 import dev.ftb.mods.ftbic.util.IngredientWithCount;
@@ -57,7 +59,11 @@ public final class ClientRecipeCache {
 						false);
 				CACHE.computeIfAbsent(FTBIC_SMELTING, key -> new ArrayList<>()).add(machineRecipe);
 			} else {
-				RecipeType<?> jeiType = toJeiType(recipe.getType());
+				if (recipe instanceof MachineRecipe machineRecipe
+						&& (!machineRecipe.isVisibleJEI() || !hasResolvableInputs(machineRecipe))) {
+					continue;
+				}
+				RecipeType<?> jeiType = toJeiType(recipe);
 				if (jeiType != null) {
 					CACHE.computeIfAbsent(jeiType, key -> new ArrayList<>()).add(recipe);
 				}
@@ -85,9 +91,24 @@ public final class ClientRecipeCache {
 		if (!jeiTypes.isEmpty()) runtime.getRecipesGui().showTypes(jeiTypes);
 	}
 
-	private static RecipeType<?> toJeiType(net.minecraft.world.item.crafting.RecipeType<?> type) {
-		var id = BuiltInRegistries.RECIPE_TYPE.getKey(type);
-		if (id == null || !id.getNamespace().equals("minecraft")) return null;
+	private static RecipeType<?> toJeiType(Recipe<?> recipe) {
+		var id = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+		if (id == null) return null;
+
+		if (id.getNamespace().equals(FTBIC.MOD_ID)) {
+			return switch (id.getPath()) {
+				case "smelting", "macerating", "separating", "compressing",
+						"reprocessing", "canning", "rolling", "extruding" ->
+						RecipeType.create(FTBIC.MOD_ID, id.getPath(), MachineRecipe.class);
+				case "basic_generator_fuel" ->
+						RecipeType.create(FTBIC.MOD_ID, id.getPath(), BasicGeneratorFuelRecipe.class);
+				case "antimatter_boost" ->
+						RecipeType.create(FTBIC.MOD_ID, id.getPath(), AntimatterBoostRecipe.class);
+				default -> null;
+			};
+		}
+
+		if (!id.getNamespace().equals("minecraft")) return null;
 		return switch (id.getPath()) {
 			case "crafting" -> RecipeTypes.CRAFTING;
 			case "smelting" -> RecipeTypes.SMELTING;
@@ -98,6 +119,16 @@ public final class ClientRecipeCache {
 			case "smithing" -> RecipeTypes.SMITHING;
 			default -> null;
 		};
+	}
+
+	private static boolean hasResolvableInputs(MachineRecipe recipe) {
+		for (IngredientWithCount input : recipe.inputs) {
+			var ingredient = input.ingredient();
+			if (ingredient.getCustomIngredient() != null) continue;
+			var values = ingredient.getValues();
+			if (values == null || values.length == 0) return false;
+		}
+		return true;
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})

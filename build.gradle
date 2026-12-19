@@ -195,3 +195,66 @@ publishMods {
         optional("jei", "jade", "guideme")
     }
 }
+
+
+// Generate the missing BlockItem models for the checked-in 1.21.1 blockstates.
+// Blockstate models render placed blocks, but Minecraft also needs a models/item/<id>.json
+// parent for each BlockItem to render that same geometry in inventories and JEI.
+tasks.named('processResources', ProcessResources).configure {
+    doLast {
+        def blockstateRoot = destinationDir.toPath().resolve('assets/ftbic/blockstates')
+        def itemModelRoot = destinationDir.toPath().resolve('assets/ftbic/models/item')
+        if (java.nio.file.Files.isDirectory(blockstateRoot)) {
+            java.nio.file.Files.createDirectories(itemModelRoot)
+            def parser = new groovy.json.JsonSlurper()
+
+            def neutralFacing = { String key, String facing ->
+                def parts = key.tokenize(',')
+                parts.contains("facing=${facing}") &&
+                    (!parts.any { it.startsWith('active=') } || parts.contains('active=false')) &&
+                    (!parts.any { it.startsWith('dark=') } || parts.contains('dark=false'))
+            }
+
+            def findStateModel = { state ->
+                if (state.variants instanceof Map && !state.variants.isEmpty()) {
+                    def variants = state.variants
+                    def selected = variants.find { key, value -> key == '' }
+                    if (selected == null) selected = variants.find { key, value -> neutralFacing(key.toString(), 'north') }
+                    if (selected == null) selected = variants.find { key, value -> neutralFacing(key.toString(), 'south') }
+                    def candidate = selected != null ? selected.value : variants.values().iterator().next()
+                    if (candidate instanceof List) candidate = candidate.find { it instanceof Map && it.model } ?: candidate.first()
+                    return candidate instanceof Map ? candidate.model : null
+                }
+
+                if (state.multipart instanceof List) {
+                    for (def part : state.multipart) {
+                        def applied = part.apply
+                        if (applied instanceof List) {
+                            def candidate = applied.find { it instanceof Map && it.model }
+                            if (candidate != null) return candidate.model
+                        } else if (applied instanceof Map && applied.model) {
+                            return applied.model
+                        }
+                    }
+                }
+                return null
+            }
+
+            fileTree(blockstateRoot.toFile()).matching { include '*.json' }.files.each { blockstateFile ->
+                def itemModelFile = itemModelRoot.resolve(blockstateFile.name)
+                if (!java.nio.file.Files.exists(itemModelFile)) {
+                    def state = parser.parse(blockstateFile, 'UTF-8')
+                    def parentModel = findStateModel(state)
+                    if (parentModel) {
+                        def json = groovy.json.JsonOutput.prettyPrint(
+                            groovy.json.JsonOutput.toJson([parent: parentModel]))
+                        java.nio.file.Files.writeString(
+                            itemModelFile,
+                            json + System.lineSeparator(),
+                            java.nio.charset.StandardCharsets.UTF_8)
+                    }
+                }
+            }
+        }
+    }
+}
