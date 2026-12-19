@@ -6,17 +6,14 @@ import dev.ftb.mods.ftbic.FTBIC;
 import dev.ftb.mods.ftbic.block.entity.machine.DiggingBaseBlockEntity;
 import dev.ftb.mods.ftbic.block.entity.machine.PumpBlockEntity;
 import net.minecraft.client.model.geom.ModelPart;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -25,15 +22,15 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
-public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlockEntity, DiggingBeamRenderState> {
-	private static final Identifier FRAME_TEXTURE = FTBIC.id("textures/block/quarry_frame.png");
-	private static final RenderType FRAME_RENDER_TYPE = RenderTypes.entityCutout(FRAME_TEXTURE);
+public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlockEntity> {
+	private static final ResourceLocation FRAME_TEXTURE = FTBIC.id("textures/block/quarry_frame.png");
+	private static final RenderType FRAME_RENDER_TYPE = RenderType.entityCutout(FRAME_TEXTURE);
 	private static final int COLOR_QUARRY = 0xFF2020;
 	private static final int COLOR_PUMP = 0x3366FF;
 	private static final Set<Direction> ALL_FACES = EnumSet.allOf(Direction.class);
 
-	private static final Identifier MODEL_TEXTURE = FTBIC.id("textures/block/quarry_model_light.png");
-	private static final RenderType MODEL_RENDER_TYPE = RenderTypes.entityCutout(MODEL_TEXTURE);
+	private static final ResourceLocation MODEL_TEXTURE = FTBIC.id("textures/block/quarry_model_light.png");
+	private static final RenderType MODEL_RENDER_TYPE = RenderType.entityCutout(MODEL_TEXTURE);
 
 	private final ModelPart frameWE;
 	private final ModelPart frameSN;
@@ -67,14 +64,11 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 	}
 
 	@Override
-	public DiggingBeamRenderState createRenderState() {
-		return new DiggingBeamRenderState();
-	}
+	public void render(DiggingBaseBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers,
+			int packedLight, int packedOverlay) {
+		if (be.sizeX <= 0 || be.sizeZ <= 0) return;
 
-	@Override
-	public void extractRenderState(DiggingBaseBlockEntity be, DiggingBeamRenderState state, float partialTick,
-			Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay crumbling) {
-		BlockEntityRenderer.super.extractRenderState(be, state, partialTick, cameraPos, crumbling);
+		DiggingBeamRenderState state = new DiggingBeamRenderState();
 		state.paused = be.isEffectivelyPaused();
 		state.beamHeight = be.getBlockPos().getY() - (be.getLevel() == null ? 0 : be.getLevel().getMinY());
 		state.colorRGB = be instanceof PumpBlockEntity ? COLOR_PUMP : COLOR_QUARRY;
@@ -83,36 +77,36 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 		state.offsetZ = be.offsetZ;
 		state.sizeX = be.sizeX;
 		state.sizeZ = be.sizeZ;
-		state.light = 15728880;
+		state.light = packedLight;
 		state.laserX = be.laserX;
 		state.laserZ = be.laserZ;
 		state.laserY = be.laserY;
 		state.quarryY = be.getBlockPos().getY();
-	}
 
-	@Override
-	public void submit(DiggingBeamRenderState state, PoseStack pose, SubmitNodeCollector buffers, CameraRenderState camera) {
-		if (state.sizeX > 0 && state.sizeZ > 0) {
-			try {
-				renderFrame(state, pose, buffers);
-				renderGantry(state, pose, buffers);
-			} catch (Throwable t) {
-				FTBIC.LOGGER.error("renderFrame threw", t);
-			}
+		try {
+			renderFrame(state, pose, buffers);
+			renderGantry(state, pose, buffers);
+		} catch (Throwable t) {
+			FTBIC.LOGGER.error("renderFrame threw", t);
 		}
+
 		if (!state.paused && state.laserY != Integer.MIN_VALUE && state.laserY < state.quarryY) {
 			int fall = state.quarryY - state.laserY;
 			pose.pushPose();
 			pose.translate(state.laserX - 0.5D, 0.5D - fall, state.laserZ - 0.5D);
-			float animationTime = Math.floorMod(state.gameTime, 40L);
-			BeaconRenderer.submitBeaconBeam(pose, buffers, BeaconRenderer.BEAM_LOCATION,
-					1.0F, animationTime, 0, fall,
+			BeaconRenderer.renderBeaconBeam(pose, buffers, BeaconRenderer.BEAM_LOCATION,
+					partialTick, 1.0F, state.gameTime, 0, fall,
 					state.colorRGB, 0.15F, 0.20F);
 			pose.popPose();
 		}
 	}
 
-	private void renderGantry(DiggingBeamRenderState state, PoseStack pose, SubmitNodeCollector buffers) {
+	private static void drawPart(ModelPart part, PoseStack pose, MultiBufferSource buffers,
+			RenderType renderType, int light, int overlay) {
+		part.render(pose, buffers.getBuffer(renderType), light, overlay);
+	}
+
+	private void renderGantry(DiggingBeamRenderState state, PoseStack pose, MultiBufferSource buffers) {
 		int light = state.light;
 		int overlay = OverlayTexture.NO_OVERLAY;
 
@@ -124,7 +118,7 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 		for (int x = 0; x < state.sizeX - 1; x++) {
 			pose.pushPose();
 			pose.translate(state.offsetX + x + 1.0D, 0.52D, state.laserZ);
-			buffers.submitModelPart(gantryBarWE, pose, MODEL_RENDER_TYPE, light, overlay, null);
+			drawPart(gantryBarWE, pose, buffers, MODEL_RENDER_TYPE, light, overlay);
 			pose.popPose();
 		}
 
@@ -132,27 +126,27 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 			pose.pushPose();
 			pose.translate(state.laserX, 0.52D, state.offsetZ + z + 1.0D);
 			pose.mulPose(Axis.YP.rotationDegrees(90F));
-			buffers.submitModelPart(gantryBarWE, pose, MODEL_RENDER_TYPE, light, overlay, null);
+			drawPart(gantryBarWE, pose, buffers, MODEL_RENDER_TYPE, light, overlay);
 			pose.popPose();
 		}
 
-		pose.pushPose(); pose.translate(gNearX, 0.52D, state.laserZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
-		pose.pushPose(); pose.translate(gFarX, 0.52D, state.laserZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
-		pose.pushPose(); pose.translate(state.laserX, 0.52D, gNearZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
-		pose.pushPose(); pose.translate(state.laserX, 0.52D, gFarZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
+		pose.pushPose(); pose.translate(gNearX, 0.52D, state.laserZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
+		pose.pushPose(); pose.translate(gFarX, 0.52D, state.laserZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
+		pose.pushPose(); pose.translate(state.laserX, 0.52D, gNearZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
+		pose.pushPose(); pose.translate(state.laserX, 0.52D, gFarZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
 
-		pose.pushPose(); pose.translate(gNearX, 0.5D, gNearZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
-		pose.pushPose(); pose.translate(gFarX, 0.5D, gNearZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
-		pose.pushPose(); pose.translate(gNearX, 0.5D, gFarZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
-		pose.pushPose(); pose.translate(gFarX, 0.5D, gFarZ); buffers.submitModelPart(gantryBarEnd, pose, MODEL_RENDER_TYPE, light, overlay, null); pose.popPose();
+		pose.pushPose(); pose.translate(gNearX, 0.5D, gNearZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
+		pose.pushPose(); pose.translate(gFarX, 0.5D, gNearZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
+		pose.pushPose(); pose.translate(gNearX, 0.5D, gFarZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
+		pose.pushPose(); pose.translate(gFarX, 0.5D, gFarZ); drawPart(gantryBarEnd, pose, buffers, MODEL_RENDER_TYPE, light, overlay); pose.popPose();
 
 		pose.pushPose();
 		pose.translate(state.laserX, 0.52D, state.laserZ);
-		buffers.submitModelPart(gantryHead, pose, MODEL_RENDER_TYPE, light, overlay, null);
+		drawPart(gantryHead, pose, buffers, MODEL_RENDER_TYPE, light, overlay);
 		pose.popPose();
 	}
 
-	private void renderFrame(DiggingBeamRenderState state, PoseStack pose, SubmitNodeCollector buffers) {
+	private void renderFrame(DiggingBeamRenderState state, PoseStack pose, MultiBufferSource buffers) {
 		int light = state.light;
 		int overlay = OverlayTexture.NO_OVERLAY;
 
@@ -164,18 +158,18 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 		renderRectangle(state, pose, buffers, 0.5D, light, overlay, nearX, nearZ, farX, farZ);
 	}
 
-	private void renderRectangle(DiggingBeamRenderState state, PoseStack pose, SubmitNodeCollector buffers,
+	private void renderRectangle(DiggingBeamRenderState state, PoseStack pose, MultiBufferSource buffers,
 			double y, int light, int overlay, double nearX, double nearZ, double farX, double farZ) {
 		for (int x = 0; x < state.sizeX - 1; x++) {
 			double xc = state.offsetX + x + 1.0D;
 			pose.pushPose();
 			pose.translate(xc, y, nearZ);
-			buffers.submitModelPart(frameWE, pose, FRAME_RENDER_TYPE, light, overlay, null);
+			drawPart(frameWE, pose, buffers, FRAME_RENDER_TYPE, light, overlay);
 			pose.popPose();
 
 			pose.pushPose();
 			pose.translate(xc, y, farZ);
-			buffers.submitModelPart(frameWE, pose, FRAME_RENDER_TYPE, light, overlay, null);
+			drawPart(frameWE, pose, buffers, FRAME_RENDER_TYPE, light, overlay);
 			pose.popPose();
 		}
 
@@ -183,12 +177,12 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 			double zc = state.offsetZ + z + 1.0D;
 			pose.pushPose();
 			pose.translate(nearX, y, zc);
-			buffers.submitModelPart(frameSN, pose, FRAME_RENDER_TYPE, light, overlay, null);
+			drawPart(frameSN, pose, buffers, FRAME_RENDER_TYPE, light, overlay);
 			pose.popPose();
 
 			pose.pushPose();
 			pose.translate(farX, y, zc);
-			buffers.submitModelPart(frameSN, pose, FRAME_RENDER_TYPE, light, overlay, null);
+			drawPart(frameSN, pose, buffers, FRAME_RENDER_TYPE, light, overlay);
 			pose.popPose();
 		}
 
@@ -202,16 +196,16 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 		renderCornerCap(pose, buffers, cFarX, y, cFarZ, light, overlay);
 	}
 
-	private void renderCornerCap(PoseStack pose, SubmitNodeCollector buffers, double x, double y, double z,
+	private void renderCornerCap(PoseStack pose, MultiBufferSource buffers, double x, double y, double z,
 			int light, int overlay) {
 		pose.pushPose();
 		pose.translate(x, y, z);
-		buffers.submitModelPart(cornerCap, pose, FRAME_RENDER_TYPE, light, overlay, null);
+		drawPart(cornerCap, pose, buffers, FRAME_RENDER_TYPE, light, overlay);
 		pose.popPose();
 	}
 
 	@Override
-	public boolean shouldRenderOffScreen() {
+	public boolean shouldRenderOffScreen(DiggingBaseBlockEntity be) {
 		return true;
 	}
 
