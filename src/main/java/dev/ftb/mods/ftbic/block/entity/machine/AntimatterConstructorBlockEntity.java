@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 public class AntimatterConstructorBlockEntity extends ElectricBlockEntityRef {
 	public double progress = 0D;
@@ -31,17 +31,17 @@ public class AntimatterConstructorBlockEntity extends ElectricBlockEntityRef {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		if (progress > 0D) output.putDouble("Progress", progress);
-		if (boostCharge > 0D) output.putDouble("BoostCharge", boostCharge);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		if (progress > 0D) tag.putDouble("Progress", progress);
+		if (boostCharge > 0D) tag.putDouble("BoostCharge", boostCharge);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		progress = input.getDoubleOr("Progress", 0D);
-		boostCharge = input.getDoubleOr("BoostCharge", 0D);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		progress = Math.max(0D, tag.getDouble("Progress"));
+		boostCharge = Math.max(0D, tag.getDouble("BoostCharge"));
 	}
 
 	private double boostFor(ItemStack stack) {
