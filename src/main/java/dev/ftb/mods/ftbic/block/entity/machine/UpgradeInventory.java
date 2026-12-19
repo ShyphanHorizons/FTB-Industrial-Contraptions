@@ -1,14 +1,14 @@
 package dev.ftb.mods.ftbic.block.entity.machine;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.ftb.mods.ftbic.block.entity.ElectricBlockEntity;
 import dev.ftb.mods.ftbic.item.UpgradeItem;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public class UpgradeInventory {
 	public final ElectricBlockEntity entity;
@@ -58,25 +58,30 @@ public class UpgradeInventory {
 		return count;
 	}
 
-	public void serialize(ValueOutput output) {
-		ValueOutput.TypedOutputList<SlotEntry> list = output.list("Items", SlotEntry.CODEC);
+	public void serialize(CompoundTag tag, HolderLookup.Provider registries) {
+		ListTag list = new ListTag();
 		for (int i = 0; i < stacks.size(); i++) {
-			ItemStack s = stacks.get(i);
-			if (!s.isEmpty()) list.add(new SlotEntry(i, s));
+			ItemStack stack = stacks.get(i);
+			if (!stack.isEmpty()) {
+				CompoundTag entry = new CompoundTag();
+				entry.putInt("Slot", i);
+				entry.put("Stack", stack.save(registries));
+				list.add(entry);
+			}
+		}
+		tag.put("Items", list);
+	}
+
+	public void deserialize(CompoundTag tag, HolderLookup.Provider registries) {
+		for (int i = 0; i < stacks.size(); i++) stacks.set(i, ItemStack.EMPTY);
+		ListTag list = tag.getList("Items", Tag.TAG_COMPOUND);
+		for (int i = 0; i < list.size(); i++) {
+			CompoundTag entry = list.getCompound(i);
+			int slot = entry.getInt("Slot");
+			if (slot >= 0 && slot < stacks.size()) {
+				ItemStack.parse(registries, entry.getCompound("Stack")).ifPresent(stack -> stacks.set(slot, stack));
+			}
 		}
 	}
 
-	public void deserialize(ValueInput input) {
-		for (int i = 0; i < stacks.size(); i++) stacks.set(i, ItemStack.EMPTY);
-		input.listOrEmpty("Items", SlotEntry.CODEC).forEach(e -> {
-			if (e.slot >= 0 && e.slot < stacks.size()) stacks.set(e.slot, e.stack);
-		});
-	}
-
-	public record SlotEntry(int slot, ItemStack stack) {
-		public static final Codec<SlotEntry> CODEC = RecordCodecBuilder.create(i -> i.group(
-				Codec.INT.fieldOf("slot").forGetter(SlotEntry::slot),
-				ItemStack.CODEC.fieldOf("stack").forGetter(SlotEntry::stack)
-		).apply(i, SlotEntry::new));
-	}
 }
