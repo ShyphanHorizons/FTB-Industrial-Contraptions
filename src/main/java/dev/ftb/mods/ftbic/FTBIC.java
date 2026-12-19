@@ -46,6 +46,15 @@ public class FTBIC {
 		FTBICIngredientTypes.REGISTRY.register(eventBus);
 
 		container.registerConfig(ModConfig.Type.COMMON, FTBICConfig.COMMON_SPEC);
+		if (net.neoforged.fml.ModList.get().isLoaded("guideme")) {
+			try {
+				Class<?> guideClass = Class.forName("dev.ftb.mods.ftbic.integration.guideme.FTBICGuide");
+				guideClass.getMethod("init").invoke(null);
+			} catch (ReflectiveOperationException e) {
+				LOGGER.error("GuideME is installed, but the FTBIC guide could not be registered", e);
+			}
+		}
+
 		FTBICConfig.init();
 		FTBICUtils.init();
 	}
