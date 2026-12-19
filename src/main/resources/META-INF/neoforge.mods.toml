@@ -38,3 +38,35 @@ type = "optional"
 versionRange = "${guideme_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+
+# Bundled GraviSuit Contra source port (LGPL-3.0-or-later).
+[[mods]]
+modId = "gravisuitcontra"
+version = "0.1.1"
+displayName = "GraviSuit Contra"
+authors = "Oculifelis"
+description = '''
+Bundled source port of GraviSuit Contra: gravitation flight, Quantum Shield, advanced jetpacks and lappacks, and powered tools.
+'''
+
+[[dependencies.gravisuitcontra]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gravisuitcontra]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gravisuitcontra]]
+modId = "ftbic"
+type = "required"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "BOTH"
