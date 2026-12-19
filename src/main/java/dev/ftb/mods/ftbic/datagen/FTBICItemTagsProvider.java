@@ -18,8 +18,8 @@ public class FTBICItemTagsProvider extends IntrinsicHolderTagsProvider<Item> {
 	private static final TagKey<Item> SCRAPPABLE = TagKey.create(Registries.ITEM, FTBIC.id("scrappable"));
 	private static final TagKey<Item> REACTOR_COMPONENT = TagKey.create(Registries.ITEM, FTBIC.id("reactor_component"));
 
-	public FTBICItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-		super(output, Registries.ITEM, lookup, item -> item.builtInRegistryHolder().key(), FTBIC.MOD_ID);
+	public FTBICItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, net.neoforged.neoforge.common.data.ExistingFileHelper helper) {
+		super(output, Registries.ITEM, lookup, item -> item.builtInRegistryHolder().key(), FTBIC.MOD_ID, helper);
 	}
 
 	@Override
