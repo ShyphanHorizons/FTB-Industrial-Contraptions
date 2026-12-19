@@ -1,104 +1,60 @@
 package dev.ftb.mods.ftbic.util;
 
 import dev.ftb.mods.ftbic.item.FluidCellItem;
-import dev.ftb.mods.ftbic.registry.ModDataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
-public class FluidCellHandler implements ResourceHandler<FluidResource> {
-	private final ItemAccess access;
+/** Per-stack fluid capability for the reusable fluid cell item. */
+public class FluidCellHandler implements IFluidHandlerItem {
+	private final ItemStack container;
 
-	public FluidCellHandler(ItemAccess access) {
-		this.access = access;
+	public FluidCellHandler(ItemStack container) { this.container = container; }
+	@Override public ItemStack getContainer() { return container; }
+	@Override public int getTanks() { return 1; }
+
+	private FluidStack stored() { return FluidCellItem.getStored(container); }
+
+	@Override public FluidStack getFluidInTank(int tank) {
+		return tank == 0 ? stored().copy() : FluidStack.EMPTY;
+	}
+	@Override public int getTankCapacity(int tank) { return tank == 0 ? FluidCellItem.capacity() : 0; }
+	@Override public boolean isFluidValid(int tank, FluidStack stack) {
+		if (tank != 0 || stack.isEmpty()) return false;
+		FluidStack current = stored();
+		return current.isEmpty() || current.getFluid() == stack.getFluid();
 	}
 
-	private ItemStack peekStack() {
-		ItemResource res = access.getResource();
-		return res.isEmpty() ? ItemStack.EMPTY : res.toStack(1);
-	}
-
-	private FluidStack currentStored() {
-		ItemStack stack = peekStack();
-		if (stack.isEmpty()) return FluidStack.EMPTY;
-		SimpleFluidContent fs = stack.get(ModDataComponents.FLUID_CELL_CONTENT.get());
-		return fs == null ? FluidStack.EMPTY : fs.copy();
-	}
-
-	@Override
-	public int size() {
-		return 1;
-	}
-
-	@Override
-	public FluidResource getResource(int index) {
-		FluidStack stored = currentStored();
-		return stored.isEmpty() ? FluidResource.EMPTY : FluidResource.of(stored.getFluid());
-	}
-
-	@Override
-	public long getAmountAsLong(int index) {
-		return currentStored().getAmount();
-	}
-
-	@Override
-	public long getCapacityAsLong(int index, FluidResource resource) {
-		return FluidCellItem.capacity();
-	}
-
-	@Override
-	public boolean isValid(int index, FluidResource resource) {
-		FluidStack stored = currentStored();
-		return stored.isEmpty() || resource.isEmpty() || resource.getFluid() == stored.getFluid();
-	}
-
-	@Override
-	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
-		if (index != 0 || resource.isEmpty() || amount <= 0) return 0;
-		ItemResource held = access.getResource();
-		if (held.isEmpty()) return 0;
-		FluidStack stored = currentStored();
-		int cap = FluidCellItem.capacity();
-		if (!stored.isEmpty() && resource.getFluid() != stored.getFluid()) return 0;
-		int current = stored.getAmount();
-		int room = cap - current;
-		int inserted = Math.min(amount, room);
-		if (inserted <= 0) return 0;
-
-		ItemStack newStack = held.toStack(1);
-		FluidStack newFluid = new FluidStack(resource.getFluid(), current + inserted);
-		FluidCellItem.setStored(newStack, newFluid);
-		ItemResource newRes = ItemResource.of(newStack);
-
-		int exchanged = access.exchange(newRes, 1, transaction);
-		return exchanged > 0 ? inserted : 0;
-	}
-
-	@Override
-	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
-		if (index != 0 || resource.isEmpty() || amount <= 0) return 0;
-		ItemResource held = access.getResource();
-		if (held.isEmpty()) return 0;
-		FluidStack stored = currentStored();
-		if (stored.isEmpty() || resource.getFluid() != stored.getFluid()) return 0;
-		int extracted = Math.min(amount, stored.getAmount());
-		if (extracted <= 0) return 0;
-
-		ItemStack newStack = held.toStack(1);
-		int remaining = stored.getAmount() - extracted;
-		if (remaining > 0) {
-			FluidCellItem.setStored(newStack, new FluidStack(stored.getFluid(), remaining));
-		} else {
-			FluidCellItem.setStored(newStack, FluidStack.EMPTY);
+	@Override public int fill(FluidStack resource, FluidAction action) {
+		if (!isFluidValid(0, resource)) return 0;
+		FluidStack current = stored();
+		int inserted = Math.min(resource.getAmount(), Math.max(0, FluidCellItem.capacity() - current.getAmount()));
+		if (inserted > 0 && action.execute()) {
+			FluidCellItem.setStored(container, new FluidStack(resource.getFluid(), current.getAmount() + inserted));
 		}
-		ItemResource newRes = ItemResource.of(newStack);
+		return inserted;
+	}
 
-		int exchanged = access.exchange(newRes, 1, transaction);
-		return exchanged > 0 ? extracted : 0;
+	@Override public FluidStack drain(FluidStack resource, FluidAction action) {
+		if (resource.isEmpty()) return FluidStack.EMPTY;
+		FluidStack current = stored();
+		if (current.isEmpty() || current.getFluid() != resource.getFluid()) return FluidStack.EMPTY;
+		return drain(resource.getAmount(), action);
+	}
+
+	@Override public FluidStack drain(int maxDrain, FluidAction action) {
+		if (maxDrain <= 0) return FluidStack.EMPTY;
+		FluidStack current = stored();
+		if (current.isEmpty()) return FluidStack.EMPTY;
+		int extracted = Math.min(maxDrain, current.getAmount());
+		FluidStack result = new FluidStack(current.getFluid(), extracted);
+		if (action.execute()) {
+			int remaining = current.getAmount() - extracted;
+			FluidCellItem.setStored(container, remaining > 0
+					? new FluidStack(current.getFluid(), remaining)
+					: FluidStack.EMPTY);
+		}
+		return result;
 	}
 }
