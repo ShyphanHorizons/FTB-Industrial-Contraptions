@@ -22,7 +22,7 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.core.Direction;
@@ -102,7 +102,7 @@ public class FTBICModelProvider extends ModelProvider {
 				} else if (id.equals("landmark")) {
 					blockModels.registerSimpleFlatItemModel(FTBICBlocks.LANDMARK.get(), "_ns");
 				} else if (id.equals("exfluid")) {
-					blockModels.registerSimpleItemModel(item, Identifier.withDefaultNamespace("block/dead_horn_coral_block"));
+					blockModels.registerSimpleItemModel(item, ResourceLocation.withDefaultNamespace("block/dead_horn_coral_block"));
 				} else {
 					blockModels.registerSimpleItemModel(item, FTBIC.id("block/" + id));
 				}
@@ -176,8 +176,8 @@ public class FTBICModelProvider extends ModelProvider {
 		TextureMapping onMap = new TextureMapping()
 				.put(TextureSlot.SIDE, side).put(TextureSlot.FRONT, frontOn).put(TextureSlot.TOP, top);
 
-		Identifier offModel = ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(block, "_off", offMap, blockModels.modelOutput);
-		Identifier onModel = ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(block, "_on", onMap, blockModels.modelOutput);
+		ResourceLocation offModel = ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(block, "_off", offMap, blockModels.modelOutput);
+		ResourceLocation onModel = ModelTemplates.CUBE_ORIENTABLE.createWithSuffix(block, "_on", onMap, blockModels.modelOutput);
 
 		blockModels.blockStateOutput.accept(
 				MultiVariantGenerator.dispatch(block)
@@ -193,7 +193,7 @@ public class FTBICModelProvider extends ModelProvider {
 				.put(TextureSlot.TOP, new Material(FTBIC.id(top)))
 				.put(TextureSlot.SIDE, new Material(FTBIC.id(side)))
 				.put(TextureSlot.BOTTOM, new Material(FTBIC.id(bottom)));
-		Identifier modelId = ModelTemplates.CUBE_BOTTOM_TOP.create(block, mapping, blockModels.modelOutput);
+		ResourceLocation modelId = ModelTemplates.CUBE_BOTTOM_TOP.create(block, mapping, blockModels.modelOutput);
 		blockModels.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(modelId)));
 	}
 }
