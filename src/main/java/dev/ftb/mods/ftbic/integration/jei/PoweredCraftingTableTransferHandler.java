@@ -8,7 +8,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -16,14 +16,14 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandler<PoweredCraftingTableMenu, RecipeHolder<CraftingRecipe>> {
+public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandler<PoweredCraftingTableMenu, CraftingRecipe> {
 	private final IRecipeTransferHandlerHelper helper;
 
 	public PoweredCraftingTableTransferHandler(IRecipeTransferHandlerHelper helper) {
@@ -41,13 +41,13 @@ public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandl
 	}
 
 	@Override
-	public IRecipeType<RecipeHolder<CraftingRecipe>> getRecipeType() {
+	public RecipeType<CraftingRecipe> getRecipeType() {
 		return RecipeTypes.CRAFTING;
 	}
 
 	@Nullable
 	@Override
-	public IRecipeTransferError transferRecipe(PoweredCraftingTableMenu container, RecipeHolder<CraftingRecipe> holder,
+	public IRecipeTransferError transferRecipe(PoweredCraftingTableMenu container, CraftingRecipe recipe,
 			IRecipeSlotsView slots, Player player, boolean maxTransfer, boolean doTransfer) {
 		CraftingRecipe recipe = holder.value();
 
@@ -76,7 +76,7 @@ public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandl
 
 		if (!doTransfer) return null;
 
-		ClientPacketDistributor.sendToServer(new SelectCraftingRecipePayload(grid));
+		PacketDistributor.sendToServer(new SelectCraftingRecipePayload(grid));
 		return null;
 	}
 }
