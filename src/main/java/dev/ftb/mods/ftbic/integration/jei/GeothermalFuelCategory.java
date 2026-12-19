@@ -34,7 +34,7 @@ public class GeothermalFuelCategory extends AbstractRecipeCategory<GeothermalFue
 	public void setRecipe(IRecipeLayoutBuilder builder, Entry entry, IFocusGroup focuses) {
 		builder.addSlot(RecipeIngredientRole.INPUT, 4, 4)
 				.setStandardSlotBackground()
-				.add(Fluids.LAVA, 1000);
+				.addFluidStack(Fluids.LAVA, 1000);
 	}
 
 	@Override
