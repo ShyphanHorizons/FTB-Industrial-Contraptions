@@ -1,11 +1,13 @@
 package dev.ftb.mods.ftbic.util;
 
 import dev.ftb.mods.ftbic.block.entity.ElectricBlockEntity;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
-public class ElectricBlockEnergyHandler extends SnapshotJournal<Double> implements EnergyHandler {
+/**
+ * Forge/NeoForge 1.21.1 FE bridge for FTBIC's internal zap energy.
+ * The conversion and fuse-overload rules intentionally match the native network handler.
+ */
+public class ElectricBlockEnergyHandler implements IEnergyStorage {
 	private final ElectricBlockEntity be;
 	private final boolean canInsert;
 	private final boolean canExtract;
@@ -21,59 +23,55 @@ public class ElectricBlockEnergyHandler extends SnapshotJournal<Double> implemen
 	}
 
 	@Override
-	public long getAmountAsLong() {
+	public int getEnergyStored() {
 		double fe = be.getEnergy() * ZapFEConversion.rate();
-		return fe >= (double) Long.MAX_VALUE ? Long.MAX_VALUE : (long) fe;
+		return fe >= Integer.MAX_VALUE ? Integer.MAX_VALUE : Math.max(0, (int) fe);
 	}
 
 	@Override
-	public long getCapacityAsLong() {
+	public int getMaxEnergyStored() {
 		double fe = be.getEnergyCapacity() * ZapFEConversion.rate();
-		return fe >= (double) Long.MAX_VALUE ? Long.MAX_VALUE : (long) fe;
+		return fe >= Integer.MAX_VALUE ? Integer.MAX_VALUE : Math.max(0, (int) fe);
 	}
 
 	@Override
-	public int insert(int amount, TransactionContext transaction) {
-		if (!canInsert || amount <= 0 || be.isBurnt()) return 0;
+	public int receiveEnergy(int maxReceive, boolean simulate) {
+		if (!canInsert || maxReceive <= 0 || be.isBurnt()) return 0;
 		double maxInput = be.getMaxInputEnergy();
 		if (maxInput <= 0D) return 0;
-		double asZaps = ZapFEConversion.feToZapsFloor(amount);
+		double asZaps = ZapFEConversion.feToZapsFloor(maxReceive);
 		if (asZaps > maxInput && be.canBurn()) {
-			updateSnapshots(transaction);
-			be.setBurnt(true);
-			return amount;
+			if (!simulate) {
+				be.setBurnt(true);
+				be.setChanged();
+			}
+			return maxReceive;
 		}
 		double acceptable = Math.min(Math.min(asZaps, maxInput), be.getEnergyCapacity() - be.getEnergy());
 		if (acceptable <= 0D) return 0;
-		updateSnapshots(transaction);
-		be.setEnergyRaw(be.getEnergy() + acceptable);
-		return ZapFEConversion.zapsToFEFloor(acceptable);
+		int accepted = ZapFEConversion.zapsToFEFloor(acceptable);
+		if (!simulate && accepted > 0) {
+			be.setEnergyRaw(be.getEnergy() + ZapFEConversion.feToZapsFloor(accepted));
+			be.setChanged();
+		}
+		return accepted;
 	}
 
 	@Override
-	public int extract(int amount, TransactionContext transaction) {
-		if (!canExtract || amount <= 0 || be.getEnergy() <= 0D) return 0;
+	public int extractEnergy(int maxExtract, boolean simulate) {
+		if (!canExtract || maxExtract <= 0 || be.getEnergy() <= 0D) return 0;
 		double maxOutput = be.getMaxOutputEnergy();
-		double asZaps = ZapFEConversion.feToZapsFloor(amount);
+		double asZaps = ZapFEConversion.feToZapsFloor(maxExtract);
 		double extractable = Math.min(Math.min(asZaps, maxOutput), be.getEnergy());
 		if (extractable <= 0D) return 0;
-		updateSnapshots(transaction);
-		be.setEnergyRaw(be.getEnergy() - extractable);
-		return ZapFEConversion.zapsToFEFloor(extractable);
+		int extracted = ZapFEConversion.zapsToFEFloor(extractable);
+		if (!simulate && extracted > 0) {
+			be.setEnergyRaw(be.getEnergy() - ZapFEConversion.feToZapsFloor(extracted));
+			be.setChanged();
+		}
+		return extracted;
 	}
 
-	@Override
-	protected Double createSnapshot() {
-		return be.getEnergy();
-	}
-
-	@Override
-	protected void revertToSnapshot(Double snap) {
-		be.setEnergyRaw(snap);
-	}
-
-	@Override
-	protected void onRootCommit(Double originalState) {
-		be.setChanged();
-	}
+	@Override public boolean canExtract() { return canExtract; }
+	@Override public boolean canReceive() { return canInsert && !be.isBurnt(); }
 }
