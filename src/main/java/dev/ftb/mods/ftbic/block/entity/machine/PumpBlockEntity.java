@@ -7,7 +7,9 @@ import dev.ftb.mods.ftbic.screen.PumpMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -17,8 +19,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 
 public class PumpBlockEntity extends DiggingBaseBlockEntity {
 	public Fluid storedFluid = Fluids.EMPTY;
@@ -38,23 +38,23 @@ public class PumpBlockEntity extends DiggingBaseBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		if (fluidAmount > 0 && storedFluid != Fluids.EMPTY) {
-			output.putInt("FluidAmount", fluidAmount);
-			Identifier fluidId = BuiltInRegistries.FLUID.getKey(storedFluid);
-			output.putString("Fluid", fluidId.toString());
+			tag.putInt("FluidAmount", fluidAmount);
+			ResourceLocation fluidId = BuiltInRegistries.FLUID.getKey(storedFluid);
+			if (fluidId != null) tag.putString("Fluid", fluidId.toString());
 		}
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		fluidAmount = input.getIntOr("FluidAmount", 0);
-		String fluidStr = input.getStringOr("Fluid", "");
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		fluidAmount = Math.max(0, tag.getInt("FluidAmount"));
+		String fluidStr = tag.getString("Fluid");
 		if (!fluidStr.isEmpty()) {
-			Identifier id = Identifier.parse(fluidStr);
-			storedFluid = BuiltInRegistries.FLUID.getValue(ResourceKey.create(Registries.FLUID, id));
+			ResourceLocation id = ResourceLocation.tryParse(fluidStr);
+			storedFluid = id == null ? Fluids.EMPTY : BuiltInRegistries.FLUID.getValue(id);
 			if (storedFluid == null) storedFluid = Fluids.EMPTY;
 		} else {
 			storedFluid = Fluids.EMPTY;
