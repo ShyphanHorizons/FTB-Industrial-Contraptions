@@ -16,7 +16,7 @@ public final class FTBICDataGen {
 		PackOutput output = generator.getPackOutput();
 		var lookup = event.getLookupProvider();
 
-		generator.addProvider(event.includeClient(), new FTBICModelProvider(output));
+		generator.addProvider(event.includeClient(), new FTBICModelProvider(output, event.getExistingFileHelper()));
 		generator.addProvider(event.includeClient(), new FTBICLanguageProvider(output));
 		generator.addProvider(event.includeServer(), new FTBICRecipeProvider(output, lookup));
 		generator.addProvider(event.includeServer(), new FTBICBlockTagsProvider(output, lookup));
