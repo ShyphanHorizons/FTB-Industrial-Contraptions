@@ -1,74 +1,33 @@
 package dev.ftb.mods.ftbic.util;
 
-import dev.ftb.mods.ftbic.FTBICConfig;
 import dev.ftb.mods.ftbic.block.entity.generator.GeothermalGeneratorBlockEntity;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
-public class GeothermalTankHandler extends SnapshotJournal<Integer> implements ResourceHandler<FluidResource> {
+public class GeothermalTankHandler implements IFluidHandler {
 	private final GeothermalGeneratorBlockEntity be;
+	public GeothermalTankHandler(GeothermalGeneratorBlockEntity be) { this.be = be; }
 
-	public GeothermalTankHandler(GeothermalGeneratorBlockEntity be) {
-		this.be = be;
+	@Override public int getTanks() { return 1; }
+	@Override public FluidStack getFluidInTank(int tank) {
+		return tank == 0 && be.fluidAmount > 0 ? new FluidStack(Fluids.LAVA, be.fluidAmount) : FluidStack.EMPTY;
 	}
-
-	@Override
-	public int size() {
-		return 1;
+	@Override public int getTankCapacity(int tank) {
+		return tank == 0 ? be.getTankCapacity() : 0;
 	}
-
-	@Override
-	public FluidResource getResource(int index) {
-		return be.fluidAmount > 0 ? FluidResource.of(Fluids.LAVA) : FluidResource.EMPTY;
+	@Override public boolean isFluidValid(int tank, FluidStack stack) {
+		return tank == 0 && !stack.isEmpty() && stack.getFluid() == Fluids.LAVA;
 	}
-
-	@Override
-	public long getAmountAsLong(int index) {
-		return be.fluidAmount;
-	}
-
-	@Override
-	public long getCapacityAsLong(int index, FluidResource resource) {
-		return FTBICConfig.MACHINES.GEOTHERMAL_GENERATOR_TANK_SIZE.get();
-	}
-
-	@Override
-	public boolean isValid(int index, FluidResource resource) {
-		return resource.isEmpty() || resource.getFluid() == Fluids.LAVA;
-	}
-
-	@Override
-	public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
-		if (index != 0 || resource.isEmpty() || resource.getFluid() != Fluids.LAVA || amount <= 0) return 0;
-		int cap = FTBICConfig.MACHINES.GEOTHERMAL_GENERATOR_TANK_SIZE.get();
-		int room = cap - be.fluidAmount;
-		int inserted = Math.min(amount, room);
-		if (inserted <= 0) return 0;
-		updateSnapshots(transaction);
-		be.fluidAmount += inserted;
+	@Override public int fill(FluidStack resource, FluidAction action) {
+		if (!isFluidValid(0, resource)) return 0;
+		int inserted = Math.min(resource.getAmount(), Math.max(0, be.getTankCapacity() - be.fluidAmount));
+		if (inserted > 0 && action.execute()) {
+			be.fluidAmount += inserted;
+			be.setChanged();
+		}
 		return inserted;
 	}
-
-	@Override
-	public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
-		return 0;
-	}
-
-	@Override
-	protected Integer createSnapshot() {
-		return be.fluidAmount;
-	}
-
-	@Override
-	protected void revertToSnapshot(Integer snap) {
-		be.fluidAmount = snap;
-	}
-
-	@Override
-	protected void onRootCommit(Integer originalState) {
-		be.setChanged();
-	}
+	@Override public FluidStack drain(FluidStack resource, FluidAction action) { return FluidStack.EMPTY; }
+	@Override public FluidStack drain(int maxDrain, FluidAction action) { return FluidStack.EMPTY; }
 }
