@@ -62,11 +62,11 @@ public class MachineRecipeCategory extends AbstractRecipeCategory<MachineRecipe>
 			int cnt = in.count();
 			if (cnt > 1) {
 				List<ItemStack> stacks = new ArrayList<>();
-				in.ingredient().getItems().forEach(h -> {
-					ItemStack stack = new ItemStack(h);
+				for (ItemStack ingredientStack : in.ingredient().getItems()) {
+					ItemStack stack = ingredientStack.copy();
 					stack.setCount(cnt);
 					stacks.add(stack);
-				});
+				}
 				slot.addItemStacks(stacks);
 			} else {
 				slot.addIngredients(in.ingredient());
