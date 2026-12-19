@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/red"
+      "ingredient": "minecraft:red_dye"
     }
   ],
   "outputs": [
