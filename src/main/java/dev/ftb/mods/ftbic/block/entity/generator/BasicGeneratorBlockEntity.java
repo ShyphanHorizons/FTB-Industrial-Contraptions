@@ -9,13 +9,13 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
+
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 public class BasicGeneratorBlockEntity extends GeneratorBlockEntity {
 	@Override
@@ -31,17 +31,17 @@ public class BasicGeneratorBlockEntity extends GeneratorBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		output.putInt("FuelTicks", fuelTicks);
-		output.putInt("MaxFuelTicks", maxFuelTicks);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putInt("FuelTicks", fuelTicks);
+		tag.putInt("MaxFuelTicks", maxFuelTicks);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		fuelTicks = input.getIntOr("FuelTicks", 0);
-		maxFuelTicks = input.getIntOr("MaxFuelTicks", 0);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		fuelTicks = Math.max(0, tag.getInt("FuelTicks"));
+		maxFuelTicks = Math.max(0, tag.getInt("MaxFuelTicks"));
 	}
 
 	private int getFuelTicksFor(ItemStack stack) {
@@ -78,8 +78,7 @@ public class BasicGeneratorBlockEntity extends GeneratorBlockEntity {
 				fuelTicks = ticks;
 
 				@SuppressWarnings("deprecation")
-				ItemStackTemplate template = inputItems[0].getItem().getCraftingRemainder();
-				ItemStack remainder = template == null ? ItemStack.EMPTY : template.create();
+				ItemStack remainder = inputItems[0].getItem().getCraftingRemainder();
 				if (inputItems[0].getCount() == 1) {
 					inputItems[0] = remainder.isEmpty() ? ItemStack.EMPTY : remainder;
 				} else {
