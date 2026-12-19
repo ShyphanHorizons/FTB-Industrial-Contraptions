@@ -2,63 +2,55 @@ package dev.ftb.mods.ftbic.util;
 
 import dev.ftb.mods.ftbic.block.entity.machine.TeleporterBlockEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import net.neoforged.neoforge.items.IItemHandler;
 
-public class TeleporterItemPassthroughHandler implements ResourceHandler<ItemResource> {
+/** Exposes the send buffers as insert-only slots and receive buffers as extract-only slots. */
+public class TeleporterItemPassthroughHandler implements IItemHandler {
 	private final TeleporterBlockEntity teleporter;
+	public TeleporterItemPassthroughHandler(TeleporterBlockEntity teleporter) { this.teleporter = teleporter; }
 
-	public TeleporterItemPassthroughHandler(TeleporterBlockEntity teleporter) {
-		this.teleporter = teleporter;
+	@Override public int getSlots() { return teleporter.getItemSlotCount(); }
+	@Override public ItemStack getStackInSlot(int slot) { return teleporter.getSlot(slot).copy(); }
+
+	@Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+		if (!teleporter.isSendSlot(slot) || stack.isEmpty()) return stack;
+		ItemStack existing = teleporter.sendItems[slot];
+		int limit = Math.min(64, stack.getMaxStackSize());
+		if (!existing.isEmpty()) {
+			if (!ItemStack.isSameItemSameComponents(existing, stack)) return stack;
+			limit = Math.min(limit, existing.getMaxStackSize());
+		}
+		int accepted = Math.min(stack.getCount(), limit - existing.getCount());
+		if (accepted <= 0) return stack;
+		ItemStack remainder = stack.copy();
+		remainder.shrink(accepted);
+		if (!simulate) {
+			ItemStack updated = existing.isEmpty() ? stack.copyWithCount(accepted) : existing.copy();
+			if (!existing.isEmpty()) updated.grow(accepted);
+			teleporter.sendItems[slot] = updated;
+			teleporter.setChanged();
+		}
+		return remainder;
 	}
 
-	@Override
-	public int size() {
-		return teleporter.getItemSlotCount();
+	@Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+		if (!teleporter.isReceiveSlot(slot) || amount <= 0) return ItemStack.EMPTY;
+		int index = slot - TeleporterBlockEntity.SEND_SLOTS;
+		ItemStack existing = teleporter.receiveItems[index];
+		if (existing.isEmpty()) return ItemStack.EMPTY;
+		int extracted = Math.min(amount, existing.getCount());
+		ItemStack result = existing.copyWithCount(extracted);
+		if (!simulate) {
+			ItemStack remainder = existing.copy();
+			remainder.shrink(extracted);
+			teleporter.receiveItems[index] = remainder.isEmpty() ? ItemStack.EMPTY : remainder;
+			teleporter.setChanged();
+		}
+		return result;
 	}
 
-	@Override
-	public ItemResource getResource(int index) {
-		ItemStack s = teleporter.getSlot(index);
-		return s.isEmpty() ? ItemResource.EMPTY : ItemResource.of(s);
+	@Override public int getSlotLimit(int slot) {
+		return teleporter.isSendSlot(slot) || teleporter.isReceiveSlot(slot) ? 64 : 0;
 	}
-
-	@Override
-	public long getAmountAsLong(int index) {
-		return teleporter.getSlot(index).getCount();
-	}
-
-	@Override
-	public long getCapacityAsLong(int index, ItemResource resource) {
-		if (teleporter.isSendSlot(index)) return resource.isEmpty() ? 64 : Math.min(resource.getMaxStackSize(), 64);
-		return 0;
-	}
-
-	@Override
-	public boolean isValid(int index, ItemResource resource) {
-		return teleporter.isSendSlot(index);
-	}
-
-	@Override
-	public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
-		if (!teleporter.isSendSlot(index)) return 0;
-		return teleporter.insertItemAt(index, resource, amount, transaction);
-	}
-
-	@Override
-	public int insert(ItemResource resource, int amount, TransactionContext transaction) {
-		return teleporter.tryInsertItem(resource, amount, transaction);
-	}
-
-	@Override
-	public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
-		if (!teleporter.isReceiveSlot(index)) return 0;
-		return teleporter.extractItemAt(index - TeleporterBlockEntity.SEND_SLOTS, resource, amount, transaction);
-	}
-
-	@Override
-	public int extract(ItemResource resource, int amount, TransactionContext transaction) {
-		return teleporter.tryExtractItem(resource, amount, transaction);
-	}
+	@Override public boolean isItemValid(int slot, ItemStack stack) { return teleporter.isSendSlot(slot); }
 }
