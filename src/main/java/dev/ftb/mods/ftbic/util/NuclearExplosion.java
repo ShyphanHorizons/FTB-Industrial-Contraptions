@@ -55,7 +55,7 @@ public final class NuclearExplosion {
 			if (distSq > rsq) continue;
 			double dist = Math.sqrt(distSq);
 			float damage = (float) Math.max(1D, 200D * (1D - dist / radius));
-			e.hurtServer(level, src, damage);
+			e.hurt(src, damage);
 		}
 
 		NuclearFallout.apply(level, center, radius);
