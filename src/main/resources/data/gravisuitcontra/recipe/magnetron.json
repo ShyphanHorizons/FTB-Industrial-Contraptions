@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "P": "ftbic:iron_plate",
+    "P": "minecraft:iron_ingot",
     "C": "ftbic:copper_coil",
     "S": "gravisuitcontra:superconductor"
   },
