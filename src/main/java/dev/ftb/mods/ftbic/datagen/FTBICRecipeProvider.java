@@ -103,8 +103,8 @@ public class FTBICRecipeProvider extends RecipeProvider {
 		blastingRecipes();
 		smokingRecipes();
 		campfireRecipes();
-		shapedRecipes();
-		shapelessRecipes();
+		shapedBatch();
+		shapelessBatch();
 	}
 
 
@@ -514,6 +514,10 @@ public class FTBICRecipeProvider extends RecipeProvider {
 
 	private static Ingredient fluidCell(Fluid fluid) {
 		return new Ingredient(new FluidCellIngredient(fluid));
+	}
+
+	private static Ingredient tag(TagKey<Item> tag) {
+		return Ingredient.of(tag);
 	}
 
 
