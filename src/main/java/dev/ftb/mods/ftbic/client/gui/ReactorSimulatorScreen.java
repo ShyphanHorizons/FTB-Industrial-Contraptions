@@ -724,8 +724,8 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		int button = event.button();
 
 		if (dropdownOpen) {
@@ -823,8 +823,8 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 
 	@Override
 	public boolean mouseReleased(double mouseX, double mouseY, int button) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		if (event.button() == 0 && !pending.isEmpty()) {
 			ItemStack drop = pending;
 			pending = ItemStack.EMPTY;
@@ -966,7 +966,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	@Override
 	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
 		if (saveMode && saveNameBox != null && saveNameBox.isFocused()) {
-			int key = event.key();
+			int key = keyCode;
 			if (key == InputConstants.KEY_RETURN) {
 				tryConfirmSave();
 				return true;
@@ -975,7 +975,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 				exitSaveMode();
 				return true;
 			}
-			if (saveNameBox.keyPressed(event) || saveNameBox.canConsumeInput()) {
+			if (saveNameBox.keyPressed(keyCode, scanCode, modifiers) || saveNameBox.canConsumeInput()) {
 				return true;
 			}
 		}
