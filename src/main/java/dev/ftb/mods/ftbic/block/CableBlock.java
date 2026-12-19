@@ -65,7 +65,7 @@ public class CableBlock extends BaseCableBlock {
 				return true;
 			}
 			if (world instanceof Level lvl && !lvl.isClientSide()
-					&& lvl.getCapability(Capabilities.Energy.BLOCK, pos, face) != null) {
+					&& lvl.getCapability(Capabilities.EnergyStorage.BLOCK, pos, face) != null) {
 				return true;
 			}
 		}
