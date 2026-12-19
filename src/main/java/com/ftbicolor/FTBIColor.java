@@ -10,6 +10,8 @@ import dev.ftb.mods.ftbic.registry.ModCreativeTabs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
@@ -107,12 +109,19 @@ public final class FTBIColor {
     }
 
     public static boolean consumeVanillaCan(UseOnContext context, boolean dark) {
-        return paint(context, dark ? DyeColor.BLACK : DyeColor.WHITE);
+        return paintWithCan(context, dark ? DyeColor.BLACK : DyeColor.WHITE) != InteractionResult.PASS;
     }
 
     public static InteractionResult paintWithCan(UseOnContext context, DyeColor color) {
         if (!paint(context, color)) return InteractionResult.PASS;
-        return context.getLevel().isClientSide() ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
+        if (context.getLevel().isClientSide()) {
+            float pitch = 2.6F + (context.getLevel().getRandom().nextFloat()
+                    - context.getLevel().getRandom().nextFloat()) * 0.8F;
+            context.getLevel().playSound(context.getPlayer(), context.getClickedPos(),
+                    SoundEvents.REDSTONE_TORCH_BURNOUT, SoundSource.BLOCKS, 0.5F, pitch);
+            return InteractionResult.SUCCESS;
+        }
+        return InteractionResult.CONSUME;
     }
 
     public static boolean paint(UseOnContext context, DyeColor color) {
@@ -146,7 +155,8 @@ public final class FTBIColor {
             BlockState target = state.setValue(COLOR, color);
             if (target.hasProperty(PAINTED)) target = target.setValue(PAINTED, true);
             if (target.hasProperty(SprayPaintable.DARK)) target = target.setValue(SprayPaintable.DARK, color == DyeColor.BLACK);
-            if (target != state) level.setBlock(pos, target, 3);
+            if (target == state) return false;
+            level.setBlock(pos, target, 3);
             return true;
         }
 
