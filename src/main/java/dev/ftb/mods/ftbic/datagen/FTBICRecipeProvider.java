@@ -81,12 +81,15 @@ public class FTBICRecipeProvider extends RecipeProvider {
 			"titanium", "tungsten", "uranium", "zinc",
 	};
 
-	public FTBICRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-		super(registries, output);
+	private RecipeOutput output;
+
+	public FTBICRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+		super(output, registries);
 	}
 
 	@Override
-	protected void buildRecipes() {
+	protected void buildRecipes(RecipeOutput output) {
+		this.output = output;
 		basicGeneratorFuels();
 		maceratingRecipes();
 		extrudingRecipes();
@@ -791,19 +794,4 @@ public class FTBICRecipeProvider extends RecipeProvider {
 	}
 
 
-	public static final class Runner extends RecipeProvider.Runner {
-		public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-			super(output, registries);
-		}
-
-		@Override
-		protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-			return new FTBICRecipeProvider(registries, output);
-		}
-
-		@Override
-		public String getName() {
-			return "FTBIC Recipes";
-		}
-	}
 }
