@@ -67,7 +67,7 @@ public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandl
 			if (ings.size() > 9) return helper.createInternalError();
 			for (int i = 0; i < ings.size(); i++) grid.set(i, Optional.of(ings.get(i)));
 		} else {
-			List<Ingredient> ings = recipe.placementInfo().ingredients();
+			List<Ingredient> ings = recipe.getIngredients();
 			if (ings.size() > 9) return helper.createInternalError();
 			for (int i = 0; i < ings.size(); i++) grid.set(i, Optional.of(ings.get(i)));
 		}
