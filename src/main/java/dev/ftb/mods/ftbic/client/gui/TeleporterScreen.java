@@ -8,17 +8,14 @@ import dev.ftb.mods.ftbic.net.SelectTeleporterPayload;
 import dev.ftb.mods.ftbic.screen.TeleporterMenu;
 import dev.ftb.mods.ftbic.util.TeleporterEntry;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -96,7 +93,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 		String base = name + " (" + pos.getX() + "," + pos.getY() + "," + pos.getZ() + ")";
 		ResourceKey<Level> self = myDim();
 		if (self != null && dim != null && dim != self) {
-			base += " [" + dim.identifier().getPath() + "]";
+			base += " [" + dim.location().getPath() + "]";
 		}
 		return base;
 	}
@@ -106,7 +103,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 		if (be == null) return;
 		String newName = nameBox == null ? be.name : nameBox.getValue();
 		be.name = newName;
-		ClientPacketDistributor.sendToServer(new ConfigureTeleporterPayload(newName, be.isPublic, unlink));
+		PacketDistributor.sendToServer(new ConfigureTeleporterPayload(newName, be.isPublic, unlink));
 		lastSentName = newName;
 	}
 
@@ -126,9 +123,9 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 	}
 
 	@Override
-	public boolean keyPressed(KeyEvent event) {
+	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
 		if (nameBox != null && nameBox.isFocused()) {
-			int key = event.key();
+			int key = keyCode;
 			if (key == InputConstants.KEY_RETURN) {
 				if (!nameBox.getValue().equals(lastSentName)) {
 					sendConfig(false);
@@ -140,32 +137,32 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 				setFocused(null);
 				return true;
 			}
-			if (nameBox.keyPressed(event) || nameBox.canConsumeInput()) {
+			if (nameBox.keyPressed(keyCode, scanCode, modifiers) || nameBox.canConsumeInput()) {
 				return true;
 			}
 		}
-		return super.keyPressed(event);
+		return super.keyPressed(keyCode, scanCode, modifiers);
 	}
 
 	@Override
-	protected void drawBase(GuiGraphicsExtractor g) {
-		g.blit(RenderPipelines.GUI_TEXTURED, BASE_TEXTURE, leftPos, topPos, 0F, 0F, imageWidth, 70, 256, 256);
+	protected void drawBase(GuiGraphics g) {
+		g.blit(BASE_TEXTURE, leftPos, topPos, 0F, 0F, imageWidth, 70, 256, 256);
 		int filled = 0;
 		while (filled < EXTRA) {
 			int h = Math.min(4, EXTRA - filled);
-			g.blit(RenderPipelines.GUI_TEXTURED, BASE_TEXTURE, leftPos, topPos + 70 + filled, 0F, 30F, imageWidth, h, 256, 256);
+			g.blit(BASE_TEXTURE, leftPos, topPos + 70 + filled, 0F, 30F, imageWidth, h, 256, 256);
 			filled += h;
 		}
-		g.blit(RenderPipelines.GUI_TEXTURED, BASE_TEXTURE, leftPos, topPos + 70 + EXTRA, 0F, 70F, imageWidth, 96, 256, 256);
+		g.blit(BASE_TEXTURE, leftPos, topPos + 70 + EXTRA, 0F, 70F, imageWidth, 96, 256, 256);
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		TeleporterBlockEntity be = teleporter();
 
 		drawSmallRedstoneButton(g, leftPos + PUBLIC_BTN_X, topPos + PUBLIC_BTN_Y, mouseX, mouseY,
 				be != null && be.isPublic);
-		g.text(font, Component.literal(be != null && be.isPublic ? "Public" : "Private"),
+		g.drawString(font, Component.literal(be != null && be.isPublic ? "Public" : "Private"),
 				leftPos + PUBLIC_BTN_X + 11, topPos + PUBLIC_BTN_Y + 1, 0xFF404040, false);
 
 		boolean hasLink = be != null && be.linkedPos != null && be.linkedDimension != null;
@@ -177,7 +174,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 		} else {
 			statusLabel = truncate("Not linked. Click below.", statusMax);
 		}
-		g.text(font, Component.literal(statusLabel), leftPos + 8, topPos + DEST_Y, 0xFF404040, false);
+		g.drawString(font, Component.literal(statusLabel), leftPos + 8, topPos + DEST_Y, 0xFF404040, false);
 
 		if (hasLink) {
 			drawSmallQuestionButton(g, leftPos + UNLINK_BTN_X, topPos + UNLINK_BTN_Y, mouseX, mouseY);
@@ -191,18 +188,18 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 			drawDropdownOverlay(g, mouseX, mouseY);
 		}
 
-		extractCustomTooltips(g, mouseX, mouseY);
+
 	}
 
-	private void drawClearButton(GuiGraphicsExtractor g, int x, int y, int w, String label, int mouseX, int mouseY) {
+	private void drawClearButton(GuiGraphics g, int x, int y, int w, String label, int mouseX, int mouseY) {
 		boolean hovered = isIn(mouseX, mouseY, x, y, w, CLEAR_BTN_H);
 		g.fill(x, y, x + w, y + CLEAR_BTN_H, 0xFF555555);
 		g.fill(x + 1, y + 1, x + w - 1, y + CLEAR_BTN_H - 1, hovered ? 0xFFDDEEFF : 0xFFEEEEEE);
 		int textX = x + (w - font.width(label)) / 2;
-		g.text(font, Component.literal(label), textX, y + 2, 0xFF202020, false);
+		g.drawString(font, Component.literal(label), textX, y + 2, 0xFF202020, false);
 	}
 
-	private void drawDropdownButton(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawDropdownButton(GuiGraphics g, int mouseX, int mouseY) {
 		int x = leftPos + DROPDOWN_X, y = topPos + DROPDOWN_Y;
 		g.fill(x, y, x + DROPDOWN_W, y + DROPDOWN_H, 0xFF555555);
 		g.fill(x + 1, y + 1, x + DROPDOWN_W - 1, y + DROPDOWN_H - 1, 0xFFEEEEEE);
@@ -213,11 +210,11 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 		String arrow = dropdownOpen ? "▲" : "▼";
 		String label = entries().isEmpty() ? "No teleporters available" : "Choose destination";
 		String text = truncate(label, DROPDOWN_W - 20);
-		g.text(font, Component.literal(text), x + 4, y + 2, 0xFF202020, false);
-		g.text(font, Component.literal(arrow), x + DROPDOWN_W - 10, y + 2, 0xFF202020, false);
+		g.drawString(font, Component.literal(text), x + 4, y + 2, 0xFF202020, false);
+		g.drawString(font, Component.literal(arrow), x + DROPDOWN_W - 10, y + 2, 0xFF202020, false);
 	}
 
-	private void drawDropdownOverlay(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	private void drawDropdownOverlay(GuiGraphics g, int mouseX, int mouseY) {
 		int x = leftPos + DROPDOWN_X, y = topPos + OVERLAY_Y;
 		int w = DROPDOWN_W;
 		int h = OVERLAY_H;
@@ -230,7 +227,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 		int rowWidth = needsScrollbar ? w - SCROLLBAR_W - 2 : w - 2;
 
 		if (entries.isEmpty()) {
-			g.text(font, Component.literal("No teleporters found").withStyle(ChatFormatting.DARK_GRAY),
+			g.drawString(font, Component.literal("No teleporters found").withStyle(ChatFormatting.DARK_GRAY),
 					x + 3, y + 3, 0xFF606060, false);
 		}
 
@@ -245,7 +242,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 				g.fill(x + 1, rowY, x + 1 + rowWidth, rowY + OVERLAY_ROW_H, 0xFFB8D6FF);
 			}
 			String label = truncate("▸ " + formatEntry(e.name(), e.pos(), e.dimension()), rowWidth - 4);
-			g.text(font, Component.literal(label), x + 4, rowY + 2, 0xFF202020, false);
+			g.drawString(font, Component.literal(label), x + 4, rowY + 2, 0xFF202020, false);
 		}
 
 		if (needsScrollbar) {
@@ -260,22 +257,28 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 		}
 	}
 
-	private void extractCustomTooltips(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	@Override
+	protected void renderOverlayTooltips(GuiGraphics g, int mouseX, int mouseY) {
+		super.renderOverlayTooltips(g, mouseX, mouseY);
+		renderCustomTooltips(g, mouseX, mouseY);
+	}
+
+	private void renderCustomTooltips(GuiGraphics g, int mouseX, int mouseY) {
 		TeleporterBlockEntity be = teleporter();
 		if (isIn(mouseX, mouseY, leftPos + PUBLIC_BTN_X, topPos + PUBLIC_BTN_Y, 9, 10)) {
 			Component tip = be != null && be.isPublic
 					? Component.literal("Public. Anyone can link to this teleporter. Click to make private.")
 					: Component.literal("Private. Only you can link to this teleporter. Click to make public.");
-			g.setTooltipForNextFrame(tip, mouseX, mouseY);
+			g.renderTooltip(this.font, tip, mouseX, mouseY);
 			return;
 		}
 		boolean hasLink = be != null && be.linkedPos != null && be.linkedDimension != null;
 		if (hasLink && isIn(mouseX, mouseY, leftPos + UNLINK_BTN_X, topPos + UNLINK_BTN_Y, 9, 10)) {
-			g.setTooltipForNextFrame(Component.literal("Unlink destination"), mouseX, mouseY);
+			g.renderTooltip(this.font, Component.literal("Unlink destination"), mouseX, mouseY);
 			return;
 		}
 		if (isIn(mouseX, mouseY, leftPos + NAME_X, topPos + NAME_Y, NAME_W, NAME_H)) {
-			g.setTooltipForNextFrame(Component.literal("Give this teleporter a name so you can find it in other teleporters' lists."), mouseX, mouseY);
+			g.renderTooltip(this.font, Component.literal("Give this teleporter a name so you can find it in other teleporters' lists."), mouseX, mouseY);
 			return;
 		}
 		if (dropdownOpen) {
@@ -291,7 +294,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 				if (isIn(mouseX, mouseY, x + 1, rowY, rowWidth, OVERLAY_ROW_H)) {
 					TeleporterEntry e = entries.get(idx);
 					String cost = FTBICUtils.formatEnergy(e.energyUse()).getString();
-					g.setTooltipForNextFrame(Component.literal(formatEntry(e.name(), e.pos(), e.dimension())
+					g.renderTooltip(this.font, Component.literal(formatEntry(e.name(), e.pos(), e.dimension())
 							+ "\nCost: " + cost + " per jump\nClick to link"), mouseX, mouseY);
 					break;
 				}
@@ -300,9 +303,9 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		TeleporterBlockEntity be = teleporter();
 
 		if (dropdownOpen) {
@@ -321,7 +324,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 						if (nameBox != null && !nameBox.getValue().equals(lastSentName)) {
 							sendConfig(false);
 						}
-						ClientPacketDistributor.sendToServer(new SelectTeleporterPayload(e.dimension(), e.pos()));
+						PacketDistributor.sendToServer(new SelectTeleporterPayload(e.dimension(), e.pos()));
 						dropdownOpen = false;
 						return true;
 					}
@@ -338,11 +341,11 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 		}
 
 		if (isIn(mx, my, leftPos + CLEAR_ITEMS_BTN_X, topPos + CLEAR_BTN_Y, CLEAR_ITEMS_BTN_W, CLEAR_BTN_H)) {
-			ClientPacketDistributor.sendToServer(new ClearTeleporterPayload(true, false));
+			PacketDistributor.sendToServer(new ClearTeleporterPayload(true, false));
 			return true;
 		}
 		if (isIn(mx, my, leftPos + CLEAR_FLUIDS_BTN_X, topPos + CLEAR_BTN_Y, CLEAR_FLUIDS_BTN_W, CLEAR_BTN_H)) {
-			ClientPacketDistributor.sendToServer(new ClearTeleporterPayload(false, true));
+			PacketDistributor.sendToServer(new ClearTeleporterPayload(false, true));
 			return true;
 		}
 
@@ -360,7 +363,7 @@ public class TeleporterScreen extends ElectricBlockScreen<TeleporterMenu> {
 			return true;
 		}
 
-		return super.mouseClicked(event, dragging);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 
 	@Override
