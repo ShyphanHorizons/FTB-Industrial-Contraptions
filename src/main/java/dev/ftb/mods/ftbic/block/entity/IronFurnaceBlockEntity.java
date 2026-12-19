@@ -9,7 +9,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class IronFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
@@ -28,8 +27,8 @@ public class IronFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
 	}
 
 	@Override
-	protected int getBurnDuration(FuelValues fuelValues, ItemStack stack) {
-		int base = super.getBurnDuration(fuelValues, stack);
+	protected int getBurnDuration(ItemStack stack) {
+		int base = super.getBurnDuration(stack);
 		return Math.round(base * (float) FTBICConfig.MACHINES.IRON_FURNACE_ITEMS_PER_COAL.get() / 8F);
 	}
 }
