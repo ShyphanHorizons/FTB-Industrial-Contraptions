@@ -72,7 +72,7 @@ public record ReactorDesign(int version, int chambers, double water, List<Design
 			int col = slot.slot() % NuclearReactor.MAX_COLUMNS;
 			int row = slot.slot() / NuclearReactor.MAX_COLUMNS;
 			if (row >= NuclearReactor.ROWS || col >= activeColumns) continue;
-			Item item = BuiltInRegistries.ITEM.getValue(ResourceKey.create(Registries.ITEM, slot.id()));
+			Item item = BuiltInRegistries.ITEM.get(slot.id());
 			if (item == null) continue;
 			inventory[slot.slot()] = new ItemStack(item);
 		}
