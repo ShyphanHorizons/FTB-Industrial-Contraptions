@@ -18,11 +18,11 @@ public record SelectTeleporterPayload(ResourceKey<Level> dimension, BlockPos pos
 
 	public static final StreamCodec<FriendlyByteBuf, SelectTeleporterPayload> STREAM_CODEC = StreamCodec.of(
 			(buf, pl) -> {
-				buf.writeIdentifier(pl.dimension.identifier());
+				buf.writeResourceLocation(pl.dimension.location());
 				buf.writeBlockPos(pl.pos);
 			},
 			buf -> new SelectTeleporterPayload(
-					ResourceKey.create(Registries.DIMENSION, buf.readIdentifier()),
+					ResourceKey.create(Registries.DIMENSION, buf.readResourceLocation()),
 					buf.readBlockPos())
 	);
 
