@@ -260,5 +260,6 @@
   "recipe.ftbic.reconstructing": "Reconstructing",
   "recipe.ftbic.reprocessing": "Reprocessing",
   "recipe.ftbic.rolling": "Rolling",
-  "recipe.ftbic.separating": "Separating"
+  "recipe.ftbic.separating": "Separating",
+  "item.ftbic.superconducting_cable": "Superconducting Cable"
 }
