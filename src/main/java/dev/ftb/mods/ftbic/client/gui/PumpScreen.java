@@ -2,8 +2,7 @@ package dev.ftb.mods.ftbic.client.gui;
 
 import dev.ftb.mods.ftbic.screen.PumpMenu;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.world.entity.player.Inventory;
@@ -20,7 +19,7 @@ public class PumpScreen extends ElectricBlockScreen<PumpMenu> {
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		drawSlot(g, leftPos + 52, topPos + 16);
 		drawSlot(g, leftPos + 52, topPos + 52);
 		for (int i = 0; i < 4; i++) {
@@ -40,8 +39,8 @@ public class PumpScreen extends ElectricBlockScreen<PumpMenu> {
 	}
 
 	@Override
-	protected void extractOverlayTooltips(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-		super.extractOverlayTooltips(g, mouseX, mouseY);
+	protected void renderOverlayTooltips(GuiGraphics g, int mouseX, int mouseY) {
+		super.renderOverlayTooltips(g, mouseX, mouseY);
 		Fluid fluid = switch (this.menu.getFluidKind()) {
 			case 1 -> Fluids.WATER;
 			case 2 -> Fluids.LAVA;
@@ -50,21 +49,21 @@ public class PumpScreen extends ElectricBlockScreen<PumpMenu> {
 		FluidStack stored = fluid == Fluids.EMPTY ? FluidStack.EMPTY : new FluidStack(fluid, this.menu.getFluidAmount());
 		tankTooltip(g, leftPos + 79, topPos + 16, mouseX, mouseY, stored, 128_000);
 		if (isIn(mouseX, mouseY, leftPos + 106, topPos + 17, 9, 10)) {
-			g.setTooltipForNextFrame(
+			g.renderTooltip(this.font, 
 					Component.literal(this.menu.isPaused() ? "Paused. Click to resume." : "Running. Click to pause."),
 					mouseX, mouseY);
 		}
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		if (isIn(mx, my, leftPos + 106, topPos + 17, 9, 10)) {
 			Minecraft.getInstance().player.connection.send(
 					new ServerboundContainerButtonClickPacket(menu.containerId, 0));
 			return true;
 		}
-		return super.mouseClicked(event, dragging);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 }
