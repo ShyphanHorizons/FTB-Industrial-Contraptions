@@ -11,7 +11,7 @@ import dev.ftb.mods.ftbic.item.ElectricBlockItem;
 import dev.ftb.mods.ftbic.item.FTBICItems;
 import net.minecraft.data.models.BlockModelGenerators;
 import net.minecraft.data.models.ItemModelGenerators;
-import net.minecraft.data.models.MultiVariant;
+import net.minecraft.client.renderer.block.model.MultiVariant;
 import net.minecraft.data.models.ModelProvider;
 import net.minecraft.data.models.blockstates.MultiPartGenerator;
 import net.minecraft.data.models.blockstates.MultiVariantGenerator;
