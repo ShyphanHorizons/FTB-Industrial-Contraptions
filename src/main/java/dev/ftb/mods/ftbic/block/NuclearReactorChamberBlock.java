@@ -13,7 +13,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
@@ -24,7 +23,7 @@ public class NuclearReactorChamberBlock extends Block {
 
 	@Override
 	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor,
-			@Nullable Orientation orientation, boolean movedByPiston) {
+			boolean movedByPiston) {
 		super.neighborChanged(state, level, pos, neighbor, orientation, movedByPiston);
 		if (!level.isClientSide()) {
 			level.invalidateCapabilities(pos);
