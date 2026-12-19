@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/pink"
+      "ingredient": "minecraft:pink_dye"
     }
   ],
   "outputs": [
