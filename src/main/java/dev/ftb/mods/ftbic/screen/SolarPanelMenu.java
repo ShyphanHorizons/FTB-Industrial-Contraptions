@@ -22,7 +22,7 @@ public class SolarPanelMenu extends ElectricBlockMenu {
 	public void broadcastChanges() {
 		super.broadcastChanges();
 		if (blockEntity != null && blockEntity.getLevel() != null) {
-			boolean sunny = blockEntity.getLevel().isBrightOutside()
+			boolean sunny = blockEntity.getLevel().getSkyDarken() < 4
 					&& blockEntity.getLevel().canSeeSky(blockEntity.getBlockPos().above());
 			sunBar.set(sunny ? 14 : 0);
 		}
