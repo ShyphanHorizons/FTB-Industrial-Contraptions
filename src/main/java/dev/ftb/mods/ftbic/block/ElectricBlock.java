@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -150,17 +151,17 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 	}
 
 	@Override
-	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, boolean movedByPiston) {
-		super.neighborChanged(state, level, pos, block, movedByPiston);
+	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean movedByPiston) {
+		super.neighborChanged(state, level, pos, block, fromPos, movedByPiston);
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ElectricBlockEntity be) {
 			be.neighborChanged(pos, block);
 		}
 	}
 
 	@Override
-	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (!(level.getBlockEntity(pos) instanceof ElectricBlockEntity be)) {
-			return InteractionResult.TRY_WITH_EMPTY_HAND;
+			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		}
 		if (be.isBurnt() && stack.is(FTBICItems.FUSE.item.get())) {
 			be.setBurnt(false);
@@ -169,7 +170,7 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 			if (!level.isClientSide() && !player.isCreative()) {
 				stack.shrink(1);
 			}
-			return InteractionResult.SUCCESS;
+			return ItemInteractionResult.SUCCESS;
 		}
 		if (be.isBurnt()) {
 			if (!level.isClientSide()) {
@@ -198,7 +199,7 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 	}
 
 	@Override
-	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+	protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ElectricBlockEntity be) {
 			return be.getRedstoneOutputSignalEnergyStorage();
 		}
