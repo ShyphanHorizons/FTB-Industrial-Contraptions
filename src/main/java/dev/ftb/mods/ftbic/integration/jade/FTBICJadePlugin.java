@@ -153,8 +153,8 @@ public class FTBICJadePlugin implements IWailaPlugin {
 				return;
 			}
 			if (data.contains("ftbic_energy_capacity")) {
-				double energy = data.getDoubleOr("ftbic_energy", 0D);
-				double capacity = data.getDoubleOr("ftbic_energy_capacity", 0D);
+				double energy = data.getDouble("ftbic_energy");
+				double capacity = data.getDouble("ftbic_energy_capacity");
 				if (capacity > 0D) {
 					tooltip.add(Component.literal("")
 							.append(FTBICUtils.formatEnergy(energy).withStyle(ChatFormatting.GRAY))
@@ -164,8 +164,8 @@ public class FTBICJadePlugin implements IWailaPlugin {
 				}
 			}
 			if (data.contains("ftbic_progress") && data.contains("ftbic_max_progress")) {
-				int prog = data.getIntOr("ftbic_progress", 0);
-				int max = data.getIntOr("ftbic_max_progress", 0);
+				int prog = data.getInt("ftbic_progress");
+				int max = data.getInt("ftbic_max_progress");
 				if (max > 0 && prog > 0) {
 					int pct = Math.min(100, Math.round(100F * prog / (float) max));
 					tooltip.add(Component.translatable("ftbic.jade.progress", pct)
@@ -173,10 +173,10 @@ public class FTBICJadePlugin implements IWailaPlugin {
 				}
 			}
 			if (data.contains("ftbic_reactor_max_heat")) {
-				int heat = data.getIntOr("ftbic_reactor_heat", 0);
-				int maxHeat = data.getIntOr("ftbic_reactor_max_heat", 1);
-				double out = data.getDoubleOr("ftbic_reactor_output", 0D);
-				boolean paused = data.getBooleanOr("ftbic_reactor_paused", false);
+				int heat = data.getInt("ftbic_reactor_heat");
+				int maxHeat = data.getInt("ftbic_reactor_max_heat");
+				double out = data.getDouble("ftbic_reactor_output");
+				boolean paused = data.getBoolean("ftbic_reactor_paused");
 				int pct = Math.min(100, Math.round(100F * heat / (float) maxHeat));
 				ChatFormatting heatColor = pct >= 75 ? ChatFormatting.RED
 						: pct >= 50 ? ChatFormatting.GOLD
@@ -188,13 +188,13 @@ public class FTBICJadePlugin implements IWailaPlugin {
 						.withStyle(paused ? ChatFormatting.GRAY : ChatFormatting.AQUA));
 			}
 			if (data.contains("ftbic_tele_tank_capacity")) {
-				int sendItems = data.getIntOr("ftbic_tele_send_items", 0);
-				int receiveItems = data.getIntOr("ftbic_tele_receive_items", 0);
-				int sendFluid = data.getIntOr("ftbic_tele_send_fluid_amount", 0);
-				int receiveFluid = data.getIntOr("ftbic_tele_receive_fluid_amount", 0);
-				int tankCap = data.getIntOr("ftbic_tele_tank_capacity", 1);
-				String sendFluidId = data.getStringOr("ftbic_tele_send_fluid", "");
-				String receiveFluidId = data.getStringOr("ftbic_tele_receive_fluid", "");
+				int sendItems = data.getInt("ftbic_tele_send_items");
+				int receiveItems = data.getInt("ftbic_tele_receive_items");
+				int sendFluid = data.getInt("ftbic_tele_send_fluid_amount");
+				int receiveFluid = data.getInt("ftbic_tele_receive_fluid_amount");
+				int tankCap = data.getInt("ftbic_tele_tank_capacity");
+				String sendFluidId = data.getString("ftbic_tele_send_fluid");
+				String receiveFluidId = data.getString("ftbic_tele_receive_fluid");
 				tooltip.add(Component.translatable("ftbic.jade.tele_power").withStyle(ChatFormatting.GOLD));
 				tooltip.add(Component.translatable("ftbic.jade.tele_send_items", sendItems).withStyle(ChatFormatting.AQUA));
 				tooltip.add(Component.translatable("ftbic.jade.tele_receive_items", receiveItems).withStyle(ChatFormatting.GREEN));
@@ -212,9 +212,9 @@ public class FTBICJadePlugin implements IWailaPlugin {
 				}
 			}
 			if (data.contains("ftbic_fluid_capacity")) {
-				int fluid = data.getIntOr("ftbic_fluid", 0);
-				int fluidCap = data.getIntOr("ftbic_fluid_capacity", 0);
-				String fluidName = data.getStringOr("ftbic_fluid_name", "");
+				int fluid = data.getInt("ftbic_fluid");
+				int fluidCap = data.getInt("ftbic_fluid_capacity");
+				String fluidName = data.getString("ftbic_fluid_name");
 				if (fluidCap > 0) {
 					ChatFormatting color = switch (fluidName) {
 						case "water" -> ChatFormatting.BLUE;
