@@ -85,7 +85,7 @@ public class FluidCellItem extends Item {
 				}
 			}
 		}
-		return InteractionResult.PASS;
+		return InteractionResultHolder.pass(stack);
 	}
 
 	@Override

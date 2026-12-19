@@ -100,7 +100,7 @@ public final class CapabilityRegistrar {
 				(be, side) -> new TeleporterFluidPassthroughHandler(be));
 
 		event.registerItem(Capabilities.FluidHandler.ITEM,
-				(stack, access) -> new FluidCellHandler(access),
+				(stack, access) -> new FluidCellHandler(stack),
 				FTBICItems.FLUID_CELL.get());
 
 		event.registerBlock(Capabilities.ItemHandler.BLOCK,

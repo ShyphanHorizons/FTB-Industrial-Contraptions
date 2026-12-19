@@ -204,7 +204,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		if (!hovered.isEmpty() && pending.isEmpty()) {
 			List<Component> lines = new ArrayList<>(Screen.getTooltipFromItem(Minecraft.getInstance(), hovered));
 			addReactorEffectLines(hovered, lines);
-			g.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY, hovered);
+			g.renderComponentTooltip(font, lines, mouseX, mouseY);
 		} else if (pending.isEmpty()) {
 			maybeDrawContextTooltip(g, mouseX, mouseY);
 			maybeDrawPresetTooltip(g, mouseX, mouseY);
@@ -213,13 +213,13 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		if (dropdownOpen) drawDropdownOverlay(g, mouseX, mouseY);
 
 		if (!pending.isEmpty()) {
-			g.item(pending, mouseX - 8, mouseY - 8);
+			g.renderItem(pending, mouseX - 8, mouseY - 8);
 		}
 	}
 
 	private void textCenter(GuiGraphics g, String label, int centerX, int y, int color) {
 		int w = font.width(label);
-		g.text(font, Component.literal(label), centerX - w / 2, y, color, false);
+		g.drawString(font, Component.literal(label), centerX - w / 2, y, color, false);
 	}
 
 	private void addReactorEffectLines(ItemStack stack, List<Component> out) {
@@ -303,37 +303,37 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		int waX = leftPos + 8 + STEPPER_W + 4;
 		if (isIn(mouseX, mouseY, chX, stY, STEPPER_W, BUTTON_H)) {
 			int cols = 3 + menu.getChambers();
-			g.setComponentTooltipForNextFrame(font, List.of(
+			g.renderComponentTooltip(font, List.of(
 					Component.literal("Chambers").withStyle(ChatFormatting.YELLOW),
 					Component.literal("Number of Nuclear Reactor Chambers attached to the real reactor").withStyle(ChatFormatting.GRAY),
 					Component.literal("Each chamber adds one column to the grid (currently " + cols + " columns active)").withStyle(ChatFormatting.GRAY),
 					Component.literal("Chambers also expose more outer hull faces for water cooling").withStyle(ChatFormatting.DARK_GRAY)
-			), mouseX, mouseY, ItemStack.EMPTY);
+			), mouseX, mouseY);
 			return;
 		}
 		if (isIn(mouseX, mouseY, waX, stY, STEPPER_W, BUTTON_H)) {
 			double factor = menu.getWaterThousandths() / 1000D;
 			double max = FTBICConfig.NUCLEAR.WATER_COOLING_MULTIPLIER.get();
 			double mult = 1D + factor * (max - 1D);
-			g.setComponentTooltipForNextFrame(font, List.of(
+			g.renderComponentTooltip(font, List.of(
 					Component.literal("Water env factor").withStyle(ChatFormatting.YELLOW),
 					Component.literal("Fraction of outward hull faces touching water (0.00 to 1.00)").withStyle(ChatFormatting.GRAY),
 					Component.literal(String.format("Current cooling multiplier: x%.2f", mult)).withStyle(ChatFormatting.AQUA),
 					Component.literal("Applied to vent \"reactor cool\" values each cycle").withStyle(ChatFormatting.DARK_GRAY),
 					Component.literal(String.format("(1.0 at 0.00 water up to x%.2f at 1.00 water)", max)).withStyle(ChatFormatting.DARK_GRAY)
-			), mouseX, mouseY, ItemStack.EMPTY);
+			), mouseX, mouseY);
 			return;
 		}
 		if (isIn(mouseX, mouseY, leftPos + 8, topPos + ROW_STATS_Y, MAIN_W - 16, 10)
 				|| isIn(mouseX, mouseY, leftPos + 8, topPos + ROW_VERDICT_Y, MAIN_W - 16, 10)) {
-			g.setComponentTooltipForNextFrame(font, List.of(
+			g.renderComponentTooltip(font, List.of(
 					Component.literal("Simulation stats").withStyle(ChatFormatting.YELLOW),
 					Component.literal("Verdict line: stability analysis result").withStyle(ChatFormatting.GRAY),
 					Component.literal("N z/t: energy output this cycle").withStyle(ChatFormatting.GRAY),
 					Component.literal("total: cumulative energy since Start").withStyle(ChatFormatting.GRAY),
 					Component.literal("cN: cycle counter (1 cycle = 1 reactor tick)").withStyle(ChatFormatting.GRAY),
 					Component.literal("Speed controls cycles per game tick: 20x = 1/t, 1000x = 50/t").withStyle(ChatFormatting.DARK_GRAY)
-			), mouseX, mouseY, ItemStack.EMPTY);
+			), mouseX, mouseY);
 		}
 	}
 
@@ -393,7 +393,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 				drawSlot(g, sx, sy);
 				boolean hover = isIn(mouseX, mouseY, sx + 1, sy + 1, 16, 16);
 				if (hover) g.fill(sx + 1, sy + 1, sx + 17, sy + 17, 0x80FFFFFF);
-				g.item(pickerItems.get(idx), sx + 1, sy + 1);
+				g.renderItem(pickerItems.get(idx), sx + 1, sy + 1);
 			}
 		}
 
@@ -429,7 +429,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		g.fill(ddX, ddY, ddX + ddW, ddY + ddH, 0xFF333333);
 		g.fill(ddX + 1, ddY + 1, ddX + ddW - 1, ddY + ddH - 1, ddHover ? 0xFFBCE0FF : 0xFFE0E0E0);
 		String label = presets.isEmpty() ? "(none)" : truncate(presets.get(selectedPreset).name(), ddW - 14);
-		g.text(font, Component.literal(label), ddX + 4, ddY + 3, 0xFF000000, false);
+		g.drawString(font, Component.literal(label), ddX + 4, ddY + 3, 0xFF000000, false);
 		int arrowX = ddX + ddW - 8;
 		int arrowY = ddY + 5;
 		g.fill(arrowX, arrowY, arrowX + 5, arrowY + 1, 0xFF000000);
@@ -486,7 +486,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 			boolean hover = isIn(mouseX, mouseY, ddX, ry, ddW, rowH);
 			if (hover) g.fill(ddX, ry, ddX + ddW, ry + rowH, 0xFFBCE0FF);
 			int color = p.builtin() ? 0xFF1F4E80 : 0xFF000000;
-			g.text(font, Component.literal(truncate(p.name(), ddW - 8)), ddX + 3, ry + 2, color, false);
+			g.drawString(font, Component.literal(truncate(p.name(), ddW - 8)), ddX + 3, ry + 2, color, false);
 		}
 	}
 
@@ -584,19 +584,19 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		int iconsTotalW = 3 * PRESET_ICON_W + 2 * PRESET_ICON_GAP;
 		int iconX = x + (w - iconsTotalW) / 2;
 		if (isIn(mouseX, mouseY, iconX, iconRowY, PRESET_ICON_W, PRESET_ICON_W)) {
-			g.setComponentTooltipForNextFrame(font, List.of(
+			g.renderComponentTooltip(font, List.of(
 					Component.literal("Load").withStyle(ChatFormatting.YELLOW),
 					Component.literal("Apply the selected preset to this simulator").withStyle(ChatFormatting.GRAY),
 					Component.literal("Clears current layout first, then sets chambers and components").withStyle(ChatFormatting.DARK_GRAY)
-			), mouseX, mouseY, ItemStack.EMPTY);
+			), mouseX, mouseY);
 			return;
 		}
 		if (isIn(mouseX, mouseY, iconX + PRESET_ICON_W + PRESET_ICON_GAP, iconRowY, PRESET_ICON_W, PRESET_ICON_W)) {
-			g.setComponentTooltipForNextFrame(font, List.of(
+			g.renderComponentTooltip(font, List.of(
 					Component.literal("Save").withStyle(ChatFormatting.YELLOW),
 					Component.literal("Save the current layout as a new preset").withStyle(ChatFormatting.GRAY),
 					Component.literal("Stored locally in local/ftbic/reactor_layout/").withStyle(ChatFormatting.DARK_GRAY)
-			), mouseX, mouseY, ItemStack.EMPTY);
+			), mouseX, mouseY);
 			return;
 		}
 		if (isIn(mouseX, mouseY, iconX + (PRESET_ICON_W + PRESET_ICON_GAP) * 2, iconRowY, PRESET_ICON_W, PRESET_ICON_W)) {
@@ -605,7 +605,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 			lines.add(Component.literal("Remove").withStyle(ChatFormatting.YELLOW));
 			lines.add(Component.literal("Delete the selected preset file").withStyle(ChatFormatting.GRAY));
 			if (!removable) lines.add(Component.literal("Built-in presets cannot be removed").withStyle(ChatFormatting.DARK_GRAY));
-			g.setComponentTooltipForNextFrame(font, lines, mouseX, mouseY, ItemStack.EMPTY);
+			g.renderComponentTooltip(font, lines, mouseX, mouseY);
 		}
 	}
 
@@ -674,7 +674,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		} else {
 			verdictStr = "Result: not analyzed"; verdictColor = 0xFF606060;
 		}
-		g.text(font, Component.literal(verdictStr), leftPos + 10, y, verdictColor, false);
+		g.drawString(font, Component.literal(verdictStr), leftPos + 10, y, verdictColor, false);
 	}
 
 	private void drawStatsRow(GuiGraphics g) {
@@ -683,7 +683,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 		int perTick = menu.getLastEnergy();
 		long cycle = menu.getElapsedCycles();
 		String stats = perTick + " z/t  |  total " + formatShort(total) + "  |  cycle " + cycle;
-		g.text(font, Component.literal(stats), leftPos + 10, y, 0xFF404040, false);
+		g.drawString(font, Component.literal(stats), leftPos + 10, y, 0xFF404040, false);
 	}
 
 	private void drawBottomRow(GuiGraphics g, int mouseX, int mouseY) {
@@ -726,7 +726,6 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
 		int mx = (int) mouseX;
 		int my = (int) mouseY;
-		int button = event.button();
 
 		if (dropdownOpen) {
 			int row = dropdownRowAt(mx, my);
@@ -825,7 +824,7 @@ public class ReactorSimulatorScreen extends ElectricBlockScreen<ReactorSimulator
 	public boolean mouseReleased(double mouseX, double mouseY, int button) {
 		int mx = (int) mouseX;
 		int my = (int) mouseY;
-		if (event.button() == 0 && !pending.isEmpty()) {
+		if (button == 0 && !pending.isEmpty()) {
 			ItemStack drop = pending;
 			pending = ItemStack.EMPTY;
 			if (!menu.isEditLocked()) {

@@ -70,7 +70,7 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 
 		DiggingBeamRenderState state = new DiggingBeamRenderState();
 		state.paused = be.isEffectivelyPaused();
-		state.beamHeight = be.getBlockPos().getY() - (be.getLevel() == null ? 0 : be.getLevel().getMinY());
+		state.beamHeight = be.getBlockPos().getY() - (be.getLevel() == null ? 0 : be.getLevel().getMinBuildHeight());
 		state.colorRGB = be instanceof PumpBlockEntity ? COLOR_PUMP : COLOR_QUARRY;
 		state.gameTime = be.getLevel() == null ? 0L : be.getLevel().getGameTime();
 		state.offsetX = be.offsetX;
@@ -219,7 +219,7 @@ public class DiggingBeamRenderer implements BlockEntityRenderer<DiggingBaseBlock
 		int qx = be.getBlockPos().getX();
 		int qy = be.getBlockPos().getY();
 		int qz = be.getBlockPos().getZ();
-		int bottom = be.getLevel() == null ? qy - 1 : be.getLevel().getMinY();
+		int bottom = be.getLevel() == null ? qy - 1 : be.getLevel().getMinBuildHeight();
 		return new AABB(
 				qx + be.offsetX - 0.5, bottom - 0.5, qz + be.offsetZ - 0.5,
 				qx + be.offsetX + be.sizeX + 0.5, qy + 1.5, qz + be.offsetZ + be.sizeZ + 0.5);

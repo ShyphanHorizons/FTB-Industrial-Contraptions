@@ -49,7 +49,7 @@ public class AntimatterConstructorBlockEntity extends ElectricBlockEntityRef {
 		@SuppressWarnings("unchecked")
 		RecipeType<AntimatterBoostRecipe> type =
 				(RecipeType<AntimatterBoostRecipe>) (RecipeType<?>) FTBICRecipes.ANTIMATTER_BOOST.get();
-		for (RecipeHolder<AntimatterBoostRecipe> holder : server.recipeAccess().recipeMap().byType(type)) {
+		for (RecipeHolder<AntimatterBoostRecipe> holder : server.getRecipeManager().getAllRecipesFor(type)) {
 			if (holder.value().ingredient().test(stack)) {
 				return holder.value().boost();
 			}

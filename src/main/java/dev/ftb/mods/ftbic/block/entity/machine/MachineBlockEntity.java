@@ -74,7 +74,7 @@ public class MachineBlockEntity extends BasicMachineBlockEntity {
 			return null;
 		}
 		recipeDirty = false;
-		for (RecipeHolder<?> holder : server.recipeAccess().recipeMap().byType(recipeType.TYPE.get())) {
+		for (RecipeHolder<?> holder : server.getRecipeManager().getAllRecipesFor(recipeType.TYPE.get())) {
 			if (holder.value() instanceof MachineRecipe mr && recipeMatchesInputs(mr)) {
 				cachedRecipe = mr;
 				updateMaxProgress();
@@ -82,9 +82,9 @@ public class MachineBlockEntity extends BasicMachineBlockEntity {
 			}
 		}
 		if (recipeType == FTBICRecipes.SMELTING && inputItems.length > 0 && !inputItems[0].isEmpty()) {
-			for (RecipeHolder<SmeltingRecipe> holder : server.recipeAccess().recipeMap().byType(RecipeType.SMELTING)) {
+			for (RecipeHolder<SmeltingRecipe> holder : server.getRecipeManager().getAllRecipesFor(RecipeType.SMELTING)) {
 				SmeltingRecipe sr = holder.value();
-				if (sr.input().test(inputItems[0])) {
+				if (sr.ingredient().test(inputItems[0])) {
 					MachineRecipe synthetic = adaptCooking(sr, inputItems[0]);
 					if (canFitOutputs(synthetic)) {
 						cachedRecipe = synthetic;
@@ -116,16 +116,16 @@ public class MachineBlockEntity extends BasicMachineBlockEntity {
 	}
 
 	private MachineRecipe adaptCooking(AbstractCookingRecipe sr, ItemStack inputStack) {
-		ItemStack result = sr.assemble(new SingleRecipeInput(inputStack));
+		ItemStack result = sr.assemble(new SingleRecipeInput(inputStack), level.registryAccess());
 		ItemStack template = result;
 		double baseTicks = FTBICConfig.MACHINES.MACHINE_RECIPE_BASE_TICKS.get();
 		return new MachineRecipe(
 				recipeType,
-				List.of(new IngredientWithCount(sr.input(), 1)),
+				List.of(new IngredientWithCount(sr.ingredient(), 1)),
 				List.of(),
 				List.of(new StackWithChance(template, 1D)),
 				List.of(),
-				sr.cookingTime() / baseTicks,
+				sr.getCookingTime() / baseTicks,
 				false);
 	}
 

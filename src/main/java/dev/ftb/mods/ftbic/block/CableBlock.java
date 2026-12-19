@@ -94,7 +94,10 @@ public class CableBlock extends BaseCableBlock {
 	}
 
 	@Override
-	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		ElectricBlockEntity.electricNetworkUpdated(level, pos);
+	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+		super.onRemove(state, level, pos, newState, movedByPiston);
+		if (!state.is(newState.getBlock()) && !level.isClientSide()) {
+			ElectricBlockEntity.electricNetworkUpdated(level, pos);
+		}
 	}
 }

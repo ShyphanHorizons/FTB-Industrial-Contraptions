@@ -20,7 +20,7 @@ public final class FTBICBlockEntities {
 			BlockEntityType.BlockEntitySupplier<T> supplier, Supplier<? extends Block> block) {
 		@SuppressWarnings({"unchecked", "rawtypes"})
 		DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> holder =
-				(DeferredHolder) REGISTRY.register(id, () -> new BlockEntityType<>(supplier, Set.of(block.get())));
+				(DeferredHolder) REGISTRY.register(id, () -> BlockEntityType.Builder.of(supplier, block.get()).build(null));
 		return holder;
 	}
 

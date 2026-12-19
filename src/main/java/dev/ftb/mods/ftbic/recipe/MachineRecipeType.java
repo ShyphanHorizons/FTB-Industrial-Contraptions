@@ -38,14 +38,23 @@ public final class MachineRecipeType {
 			@Override public String toString() { return "ftbic:" + id; }
 		});
 
-		this.SERIALIZER = (DeferredHolder) serializerRegistry.register(id,
-				() -> new RecipeSerializer<>(buildMapCodec(), buildStreamCodec()));
+		this.SERIALIZER = (DeferredHolder) serializerRegistry.register(id, () -> new RecipeSerializer<MachineRecipe>() {
+			@Override
+			public MapCodec<MachineRecipe> codec() {
+				return buildMapCodec();
+			}
+
+			@Override
+			public StreamCodec<RegistryFriendlyByteBuf, MachineRecipe> streamCodec() {
+				return buildStreamCodec();
+			}
+		});
 	}
 
 	private MapCodec<MachineRecipe> buildMapCodec() {
-		return RecordCodecBuilder.mapCodec(i -> i.group(
+		return RecordCodecBuilder.<MachineRecipe>mapCodec(i -> i.group(
 				IngredientWithCount.CODEC.listOf().optionalFieldOf("inputs", List.of()).forGetter(r -> r.inputs),
-				SizedFluidIngredient.CODEC.listOf().optionalFieldOf("input_fluids", List.of()).forGetter(r -> r.inputFluids),
+				SizedFluidIngredient.FLAT_CODEC.listOf().optionalFieldOf("input_fluids", List.of()).forGetter(r -> r.inputFluids),
 				StackWithChance.CODEC.listOf().optionalFieldOf("outputs", List.of()).forGetter(r -> r.outputs),
 				FluidStack.CODEC.listOf().optionalFieldOf("output_fluids", List.of()).forGetter(r -> r.outputFluids),
 				Codec.DOUBLE.optionalFieldOf("processing_time", 1D).forGetter(r -> r.processingTime),

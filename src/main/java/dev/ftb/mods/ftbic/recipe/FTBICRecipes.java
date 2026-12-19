@@ -5,6 +5,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import com.mojang.serialization.MapCodec;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -31,7 +34,7 @@ public final class FTBICRecipes {
 
 	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<BasicGeneratorFuelRecipe>> BASIC_GENERATOR_FUEL_SERIALIZER = castSerializer(
 			SERIALIZERS.register("basic_generator_fuel",
-					() -> new RecipeSerializer<>(BasicGeneratorFuelRecipe.CODEC, BasicGeneratorFuelRecipe.STREAM_CODEC)));
+					() -> serializer(BasicGeneratorFuelRecipe.CODEC, BasicGeneratorFuelRecipe.STREAM_CODEC)));
 
 	// Antimatter constructor boost recipes.
 	public static final DeferredHolder<RecipeType<?>, RecipeType<?>> ANTIMATTER_BOOST = TYPES.register("antimatter_boost",
@@ -39,7 +42,22 @@ public final class FTBICRecipes {
 
 	public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<AntimatterBoostRecipe>> ANTIMATTER_BOOST_SERIALIZER = castSerializer(
 			SERIALIZERS.register("antimatter_boost",
-					() -> new RecipeSerializer<>(AntimatterBoostRecipe.CODEC, AntimatterBoostRecipe.STREAM_CODEC)));
+					() -> serializer(AntimatterBoostRecipe.CODEC, AntimatterBoostRecipe.STREAM_CODEC)));
+
+	private static <T extends Recipe<?>> RecipeSerializer<T> serializer(
+			MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
+		return new RecipeSerializer<>() {
+			@Override
+			public MapCodec<T> codec() {
+				return codec;
+			}
+
+			@Override
+			public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
+				return streamCodec;
+			}
+		};
+	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static <T extends Recipe<?>> DeferredHolder<RecipeSerializer<?>, RecipeSerializer<T>> castSerializer(DeferredHolder<RecipeSerializer<?>, ? extends RecipeSerializer<?>> raw) {

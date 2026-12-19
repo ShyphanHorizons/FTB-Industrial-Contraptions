@@ -105,7 +105,7 @@ public class BaseCableBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected boolean propagatesSkylightDown(BlockState state) {
+	protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
 		return !state.getValue(BlockStateProperties.WATERLOGGED);
 	}
 

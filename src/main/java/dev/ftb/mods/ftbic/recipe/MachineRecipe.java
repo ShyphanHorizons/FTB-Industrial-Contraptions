@@ -40,6 +40,16 @@ public class MachineRecipe implements Recipe<NoInput> {
 	}
 
 	@Override
+	public RecipeType<?> getType() {
+		return machineType.TYPE.get();
+	}
+
+	@Override
+	public RecipeSerializer<?> getSerializer() {
+		return machineType.SERIALIZER.get();
+	}
+
+	@Override
 	public boolean matches(NoInput input, Level level) {
 		return false;
 	}

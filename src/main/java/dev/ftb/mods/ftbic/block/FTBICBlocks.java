@@ -2,9 +2,7 @@ package dev.ftb.mods.ftbic.block;
 
 import dev.ftb.mods.ftbic.FTBIC;
 import dev.ftb.mods.ftbic.util.EnergyTier;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -18,7 +16,7 @@ public interface FTBICBlocks {
 	DeferredRegister.Blocks REGISTRY = DeferredRegister.createBlocks(FTBIC.MOD_ID);
 
 	static BlockBehaviour.Properties props(ResourceLocation name) {
-		return BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, name));
+		return BlockBehaviour.Properties.of();
 	}
 
 	DeferredBlock<RubberSheetBlock> RUBBER_SHEET = REGISTRY.register("rubber_sheet",

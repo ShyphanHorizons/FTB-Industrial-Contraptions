@@ -36,7 +36,7 @@ public class LandmarkBlock extends Block implements SimpleWaterloggedBlock {
 	private static final VoxelShape SHAPE = Shapes.box(0.4375, 0.0, 0.4375, 0.5625, 0.5, 0.5625);
 
 	public LandmarkBlock(BlockBehaviour.Properties props) {
-		super(props.strength(0.1F).sound(SoundType.WOOD).noCollision().noOcclusion().lightLevel(v -> 8));
+		super(props.strength(0.1F).sound(SoundType.WOOD).noCollission().noOcclusion().lightLevel(v -> 8));
 		registerDefaultState(getStateDefinition().any().setValue(BlockStateProperties.WATERLOGGED, false));
 	}
 
@@ -97,9 +97,11 @@ public class LandmarkBlock extends Block implements SimpleWaterloggedBlock {
 	}
 
 	@Override
-	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-		triggerNearbyResize(level, pos, null);
+	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+		super.onRemove(state, level, pos, newState, movedByPiston);
+		if (!state.is(newState.getBlock()) && !level.isClientSide()) {
+			triggerNearbyResize(level, pos, null);
+		}
 	}
 
 	private static void triggerNearbyResize(Level level, BlockPos pos, @Nullable Player player) {

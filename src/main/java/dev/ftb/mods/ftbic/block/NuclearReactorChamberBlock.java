@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -23,17 +24,19 @@ public class NuclearReactorChamberBlock extends Block {
 
 	@Override
 	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor,
-			boolean movedByPiston) {
-		super.neighborChanged(state, level, pos, neighbor, orientation, movedByPiston);
+			BlockPos neighborPos, boolean movedByPiston) {
+		super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
 		if (!level.isClientSide()) {
 			level.invalidateCapabilities(pos);
 		}
 	}
 
 	@Override
-	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		InteractionResult result = openReactor(level, pos, player);
-		return result == InteractionResult.PASS ? InteractionResult.TRY_WITH_EMPTY_HAND : result;
+		return result == InteractionResult.PASS
+				? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
+				: ItemInteractionResult.SUCCESS;
 	}
 
 	@Override

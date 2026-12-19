@@ -44,12 +44,12 @@ public class PoweredCraftingTableBlockEntity extends BasicMachineBlockEntity {
 		CraftingInput craft = CraftingInput.of(3, 3, grid);
 		@SuppressWarnings("unchecked")
 		RecipeType<CraftingRecipe> craftingType = (RecipeType<CraftingRecipe>) (RecipeType<?>) RecipeType.CRAFTING;
-		Optional<RecipeHolder<CraftingRecipe>> match = server.recipeAccess().recipeMap()
-				.getRecipesFor(craftingType, craft, level).findFirst();
+		Optional<RecipeHolder<CraftingRecipe>> match = server.getRecipeManager()
+				.getRecipesFor(craftingType, craft, level).stream().findFirst();
 		if (match.isEmpty()) return;
 
 		CraftingRecipe recipe = match.get().value();
-		ItemStack result = recipe.assemble(craft);
+		ItemStack result = recipe.assemble(craft, level.registryAccess());
 		if (result.isEmpty()) return;
 
 		if (outputItems[0].isEmpty()) {

@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -51,7 +52,7 @@ public class BasicGeneratorBlockEntity extends GeneratorBlockEntity {
 		@SuppressWarnings("unchecked")
 		RecipeType<BasicGeneratorFuelRecipe> type =
 				(RecipeType<BasicGeneratorFuelRecipe>) (RecipeType<?>) FTBICRecipes.BASIC_GENERATOR_FUEL.get();
-		for (RecipeHolder<BasicGeneratorFuelRecipe> holder : server.recipeAccess().recipeMap().byType(type)) {
+		for (RecipeHolder<BasicGeneratorFuelRecipe> holder : server.getRecipeManager().getAllRecipesFor(type)) {
 			if (holder.value().ingredient().test(stack)) {
 				return holder.value().ticks();
 			}
@@ -77,8 +78,8 @@ public class BasicGeneratorBlockEntity extends GeneratorBlockEntity {
 				maxFuelTicks = ticks;
 				fuelTicks = ticks;
 
-				@SuppressWarnings("deprecation")
-				ItemStack remainder = inputItems[0].getItem().getCraftingRemainder();
+				Item remainderItem = inputItems[0].getItem().getCraftingRemainingItem();
+				ItemStack remainder = remainderItem == null ? ItemStack.EMPTY : new ItemStack(remainderItem);
 				if (inputItems[0].getCount() == 1) {
 					inputItems[0] = remainder.isEmpty() ? ItemStack.EMPTY : remainder;
 				} else {

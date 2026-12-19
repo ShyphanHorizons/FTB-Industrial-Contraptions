@@ -69,9 +69,9 @@ public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu
 		drawSmallRedstoneButton(g, leftPos + 105, stripY, mouseX, mouseY, this.menu.allowRedstone());
 
 		String energyLabel = this.menu.isPaused() ? "Paused" : (this.menu.getEnergyOutput() + " z/t");
-		g.centeredText(font, Component.literal(energyLabel).withStyle(ChatFormatting.WHITE),
+		g.drawCenteredString(font, Component.literal(energyLabel).withStyle(ChatFormatting.WHITE),
 				leftPos + 142, topPos + 6, 0xFFFFFF);
-		g.centeredText(font, Component.literal(Math.round(this.menu.getHeatFraction() * 100F) + "%")
+		g.drawCenteredString(font, Component.literal(Math.round(this.menu.getHeatFraction() * 100F) + "%")
 				.withStyle(ChatFormatting.WHITE), leftPos + 142, stripY + 1, 0xFFFFFF);
 
 		int invX = leftPos + 8;

@@ -35,7 +35,9 @@ public class ElectricBlockScreen<T extends ElectricBlockMenu> extends AbstractCo
 	}
 
 	public ElectricBlockScreen(T menu, Inventory inventory, Component title, int width, int height) {
-		super(menu, inventory, title, width, height);
+		super(menu, inventory, title);
+		this.imageWidth = width;
+		this.imageHeight = height;
 	}
 
 	@Override
@@ -221,14 +223,7 @@ public class ElectricBlockScreen<T extends ElectricBlockMenu> extends AbstractCo
 				TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(still);
 				double frac = Math.min(1D, fluid.getAmount() / (double) capacity);
 				int h = Mth.ceil(frac * 52);
-				int rowsLeft = h;
-				int curY = y + 53;
-				while (rowsLeft > 0) {
-					int chunk = Math.min(16, rowsLeft);
-					curY -= chunk;
-					g.blitSprite(sprite, x + 1, curY, 0, 16, chunk);
-					rowsLeft -= chunk;
-				}
+				g.blit(x + 1, y + 53 - h, 0, 16, h, sprite);
 			}
 		}
 

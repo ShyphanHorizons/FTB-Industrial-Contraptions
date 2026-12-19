@@ -1050,12 +1050,7 @@ public class FTBICGameTestFunctions {
 				new GameProfile(UUID.randomUUID(), "test-fluid-cell-player"), false);
 		ServerPlayer player = new ServerPlayer(
 				helper.getLevel().getServer(), helper.getLevel(), cookie.gameProfile(), cookie.clientInformation()
-		) {
-			@Override
-			public GameType gameMode() {
-				return GameType.SURVIVAL;
-			}
-		};
+		);
 		var connection = new Connection(PacketFlow.SERVERBOUND);
 		new EmbeddedChannel(connection);
 		try {
@@ -1077,18 +1072,15 @@ public class FTBICGameTestFunctions {
 
 		ServerPlayer player = mockSurvivalPlayer(helper);
 		BlockPos absPlayer = helper.absolutePos(playerPos);
-		player.snapTo(absPlayer.getX() + 0.5, absPlayer.getY(), absPlayer.getZ() + 0.5, 0F, 90F);
+		player.moveTo(absPlayer.getX() + 0.5, absPlayer.getY(), absPlayer.getZ() + 0.5, 0F, 90F);
 
 		ItemStack cell = new ItemStack(FTBICItems.FLUID_CELL.get());
 		player.setItemInHand(InteractionHand.MAIN_HAND, cell);
 
-		InteractionResult result = cell.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-		helper.assertTrue(result.consumesAction(), "use() should consume the action for water fill");
+		var result = cell.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+		helper.assertTrue(result.getResult().consumesAction(), "use() should consume the action for water fill");
 
-		ItemStack afterDirect = player.getItemInHand(InteractionHand.MAIN_HAND);
-		ItemStack afterTransform = result instanceof InteractionResult.Success success && success.heldItemTransformedTo() != null
-				? success.heldItemTransformedTo()
-				: afterDirect;
+		ItemStack afterTransform = result.getObject();
 
 		helper.assertTrue(afterTransform.getItem() instanceof FluidCellItem,
 				"Result stack should still be a fluid cell (got " + afterTransform + ")");
@@ -1423,6 +1415,15 @@ public class FTBICGameTestFunctions {
 		LVRectifierBlockEntity after = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 		helper.assertTrue(after.feBuffer > 50L, "FE buffer should increase after accepted energy");
 		helper.succeed();
+	}
+
+	private static TeleporterBlockEntity placeTeleporter(GameTestHelper helper, BlockPos pos) {
+		helper.setBlock(pos.below(), Blocks.STONE);
+		helper.setBlock(pos, FTBICElectricBlocks.TELEPORTER.block.get());
+		TeleporterBlockEntity teleporter = getBlockEntity(helper, pos, TeleporterBlockEntity.class);
+		teleporter.energy = teleporter.energyCapacity;
+		teleporter.setChanged();
+		return teleporter;
 	}
 
 	private static void linkPeers(GameTestHelper helper, TeleporterBlockEntity a, BlockPos aRel, TeleporterBlockEntity b, BlockPos bRel) {

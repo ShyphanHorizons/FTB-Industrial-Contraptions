@@ -46,7 +46,7 @@ public final class FTBICCommands {
 	@SubscribeEvent
 	public static void register(RegisterCommandsEvent event) {
 		LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("ftbic")
-				.requires(s -> Commands.LEVEL_GAMEMASTERS.check(s.permissions()))
+				.requires(s -> s.hasPermission(2))
 				.then(Commands.literal("showcase").executes(FTBICCommands::runShowcase));
 		event.getDispatcher().register(root);
 	}
@@ -57,7 +57,9 @@ public final class FTBICCommands {
 			src.sendFailure(Component.literal("Must be run by a player."));
 			return 0;
 		}
-		ServerLevel level = player.level();
+		if (!(player.level() instanceof ServerLevel level)) {
+			return 0;
+		}
 		BlockPos centre = player.blockPosition();
 
 		Block reinforced = FTBICBlocks.REINFORCED_STONE.get();
