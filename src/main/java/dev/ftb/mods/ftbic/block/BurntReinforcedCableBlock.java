@@ -1,6 +1,7 @@
 package dev.ftb.mods.ftbic.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -11,6 +12,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 public class BurntReinforcedCableBlock extends BaseCableBlock {
 	public BurntReinforcedCableBlock(BlockBehaviour.Properties props) {
 		super(props, 0);
+		registerDefaultState(defaultBlockState()
+				.setValue(SprayPaintable.COLOR, DyeColor.BLACK)
+				.setValue(SprayPaintable.PAINTED, false));
 	}
 
 	public static BlockState getBurntReinforcedCable(BlockState state) {
