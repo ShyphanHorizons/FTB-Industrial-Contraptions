@@ -8,14 +8,11 @@ import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeHolderType;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 
-public class AntimatterBoostCategory extends AbstractRecipeCategory<RecipeHolder<AntimatterBoostRecipe>> {
+public class AntimatterBoostCategory extends AbstractRecipeCategory<AntimatterBoostRecipe> {
 	public static final int WIDTH = 110;
 	public static final int HEIGHT = 26;
 
@@ -27,20 +24,20 @@ public class AntimatterBoostCategory extends AbstractRecipeCategory<RecipeHolder
 	}
 
 	@SuppressWarnings("unchecked")
-	private static IRecipeHolderType<AntimatterBoostRecipe> jeiType() {
-		return IRecipeType.create((RecipeType<AntimatterBoostRecipe>) (RecipeType<?>) FTBICRecipes.ANTIMATTER_BOOST.get());
+	private static RecipeType<AntimatterBoostRecipe> jeiType() {
+		return RecipeType.create("ftbic", "antimatter_boost", AntimatterBoostRecipe.class);
 	}
 
 	@Override
-	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<AntimatterBoostRecipe> holder, IFocusGroup focuses) {
+	public void setRecipe(IRecipeLayoutBuilder builder, AntimatterBoostRecipe recipe, IFocusGroup focuses) {
 		builder.addInputSlot(4, 4)
 				.setStandardSlotBackground()
-				.add(holder.value().ingredient());
+				.add(recipe.ingredient());
 	}
 
 	@Override
-	public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<AntimatterBoostRecipe> holder, IFocusGroup focuses) {
-		String text = String.format("+%,.0f zaps boost", holder.value().boost());
+	public void createRecipeExtras(IRecipeExtrasBuilder builder, AntimatterBoostRecipe recipe, IFocusGroup focuses) {
+		String text = String.format("+%,.0f zaps boost", recipe.boost());
 		builder.addText(Component.literal(text), 80, 9)
 				.setPosition(26, 9)
 				.setColor(0xFF0A7F0A);
