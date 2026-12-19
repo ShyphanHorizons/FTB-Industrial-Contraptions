@@ -440,7 +440,7 @@ tasks.register('verifyBackportResources') {
         }
 
         def colorations = parser.parse(new File(outputRoot, 'data/ftbicolor/recipe/canning/red_spray_can.json'), 'UTF-8')
-        if (!(colorations.inputs[1].ingredient instanceof Map) || colorations.inputs[1].ingredient.tag != 'c:dyes/red') {
+        if (!(colorations.inputs[1].ingredient instanceof Map) || colorations.inputs[1].ingredient.item != 'minecraft:red_dye') {
             throw new GradleException('Colorations dye ingredient was not converted to the 1.21.1 tag ingredient format')
         }
         if (!(colorations.inputs[0].ingredient instanceof Map) || colorations.inputs[0].ingredient['neoforge:ingredient_type'] != 'ftbic:fluid_cell') {
