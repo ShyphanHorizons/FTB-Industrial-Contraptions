@@ -4,23 +4,17 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.ftb.mods.ftbic.item.FTBICItems;
 import dev.ftb.mods.ftbic.registry.ModDataComponents;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import dev.ftb.mods.ftbic.item.FluidCellItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
 import java.util.stream.Stream;
 
@@ -41,15 +35,10 @@ public record FluidCellIngredient(Fluid fluid) implements ICustomIngredient {
 	}
 
 	@Override
-	public Stream<Holder<Item>> items() {
-		return Stream.of(FTBICItems.FLUID_CELL.get().builtInRegistryHolder());
-	}
-
-	@Override
-	public SlotDisplay display() {
+	public Stream<ItemStack> getItems() {
 		ItemStack filled = new ItemStack(FTBICItems.FLUID_CELL.get());
 		FluidCellItem.setStored(filled, new FluidStack(fluid, FluidCellItem.capacity()));
-		return new SlotDisplay.ItemStackSlotDisplay(ItemStackTemplate.fromNonEmptyStack(filled));
+		return Stream.of(filled);
 	}
 
 	@Override
