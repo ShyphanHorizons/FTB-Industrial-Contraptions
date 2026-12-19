@@ -18,12 +18,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
@@ -58,18 +58,18 @@ public class GeneratorBlockEntity extends ElectricBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		ItemStack chargeStack = chargeBatteryInventory.getStackInSlot(0);
-		if (!chargeStack.isEmpty()) {
-			output.store("ChargeBattery", ItemStack.CODEC, chargeStack);
-		}
+		if (!chargeStack.isEmpty()) tag.put("ChargeBattery", chargeStack.save(registries));
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		chargeBatteryInventory.loadItem(input.read("ChargeBattery", ItemStack.CODEC).orElse(ItemStack.EMPTY));
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		chargeBatteryInventory.loadItem(tag.contains("ChargeBattery")
+				? ItemStack.parse(registries, tag.getCompound("ChargeBattery")).orElse(ItemStack.EMPTY)
+				: ItemStack.EMPTY);
 	}
 
 	@Override
