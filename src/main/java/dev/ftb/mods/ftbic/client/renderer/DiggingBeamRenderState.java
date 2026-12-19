@@ -1,8 +1,6 @@
 package dev.ftb.mods.ftbic.client.renderer;
 
-import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-
-public class DiggingBeamRenderState extends BlockEntityRenderState {
+public class DiggingBeamRenderState {
 	public boolean paused;
 	public float beamHeight;
 	public int colorRGB;
