@@ -10,7 +10,6 @@ import com.oculifelis.gravisuitcontra.item.JetpackGear;
 import com.oculifelis.gravisuitcontra.registry.ModComponents;
 import dev.ftb.mods.ftbic.item.BatteryItem;
 import dev.ftb.mods.ftbic.item.FTBICItems;
-import dev.ftb.mods.ftbic.util.BatterySlotHelper;
 import dev.ftb.mods.ftbic.util.EnergyItemHandler;
 import java.util.ArrayDeque;
 import java.util.Collections;
@@ -43,10 +42,12 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
 
 /** Server-side gear behaviour: flight, jetpack energy, pack charging, the Quantum Shield and area mining. */
 public final class GearEvents {
     public static final String FLIGHT_FLAG = "gravisuitcontra_flight";
+    public static final String JUMP_FLAG = "gravisuitcontra_jump";
     public static final float DEFAULT_FLY_SPEED = 0.05F;
     public static final TagKey<Item> SHIELD_HELMET = TagKey.create(Registries.ITEM, GraviSuitContra.id("shield_helmet"));
     public static final TagKey<Item> SHIELD_LEGGINGS = TagKey.create(Registries.ITEM, GraviSuitContra.id("shield_leggings"));
@@ -69,14 +70,14 @@ public final class GearEvents {
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer sp)) return;
         tickFlight(sp);
-        JetpackLogic.tick(sp, sp.getLastClientInput().jump(), sp instanceof FakePlayer);
+        JetpackLogic.tick(sp, sp.getPersistentData().getBoolean(JUMP_FLAG), sp instanceof FakePlayer);
         tickCharging(sp);
         tickShield(sp);
     }
 
     /** Gives or takes creative-style flight for the gravitation chestplate and drains energy while flying. */
     public static void tickFlight(ServerPlayer sp) {
-        boolean granted = sp.getPersistentData().getBooleanOr(FLIGHT_FLAG, false);
+        boolean granted = sp.getPersistentData().getBoolean(FLIGHT_FLAG);
         if (sp.isCreative() || sp.isSpectator()) {
             if (granted) {
                 sp.getAbilities().setFlyingSpeed(DEFAULT_FLY_SPEED);
@@ -158,7 +159,8 @@ public final class GearEvents {
             if (need <= 0D) return 0D;
             return target.insertEnergy(stack, Math.min(need, max), false);
         }
-        return BatterySlotHelper.chargeForeignItem(stack, max);
+        var energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        return energy == null ? 0D : energy.receiveEnergy((int) Math.floor(max), false);
     }
 
     public static boolean isCharger(ItemStack stack) {
@@ -231,6 +233,10 @@ public final class GearEvents {
 
     /** Key 0 toggles flight (gravitation chestplate) or hover (jetpacks). Key 1 cycles the held tool's mode, else toggles the shield. */
     public static void handleKey(ServerPlayer sp, int key) {
+        if (key == 2 || key == 3) {
+            sp.getPersistentData().putBoolean(JUMP_FLAG, key == 2);
+            return;
+        }
         ItemStack chest = sp.getItemBySlot(EquipmentSlot.CHEST);
         if (key == 0) {
             if (chest.getItem() instanceof GravitationChestplateItem) {
@@ -293,7 +299,7 @@ public final class GearEvents {
         if (hit instanceof BlockHitResult bhr && bhr.getType() == HitResult.Type.BLOCK && bhr.getBlockPos().equals(pos)) {
             return bhr.getDirection();
         }
-        return Direction.getApproximateNearest(sp.getLookAngle()).getOpposite();
+        return Direction.getNearest(sp.getLookAngle().x, sp.getLookAngle().y, sp.getLookAngle().z).getOpposite();
     }
 
     /**
