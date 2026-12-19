@@ -4,7 +4,7 @@ import dev.ftb.mods.ftbic.util.CraftingMaterial;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -401,7 +401,7 @@ public final class FTBICConfig {
 		addMaterial("redstone");
 	}
 
-	private static int getOrder(@Nullable Identifier id) {
+	private static int getOrder(@Nullable ResourceLocation id) {
 		int i = id == null ? -1 : MOD_MATERIAL_PRIORITY.indexOf(id.getNamespace());
 		return i == -1 ? MOD_MATERIAL_PRIORITY.size() : i;
 	}
