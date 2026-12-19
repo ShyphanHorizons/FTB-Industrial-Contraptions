@@ -8,19 +8,19 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 
-public record StackWithChance(ItemStackTemplate template, double chance) {
+public record StackWithChance(ItemStack stack, double chance) {
 	public static final Codec<StackWithChance> CODEC = RecordCodecBuilder.create(i -> i.group(
-			ItemStackTemplate.CODEC.fieldOf("item").forGetter(StackWithChance::template),
+			ItemStack.CODEC.fieldOf("item").forGetter(StackWithChance::stack),
 			Codec.DOUBLE.optionalFieldOf("chance", 1D).forGetter(StackWithChance::chance)
 	).apply(i, StackWithChance::new));
 
 	public static final StreamCodec<RegistryFriendlyByteBuf, StackWithChance> STREAM_CODEC = StreamCodec.composite(
-			ItemStackTemplate.STREAM_CODEC, StackWithChance::template,
+			ItemStack.STREAM_CODEC, StackWithChance::stack,
 			ByteBufCodecs.DOUBLE, StackWithChance::chance,
 			StackWithChance::new
 	);
 
 	public ItemStack stack() {
-		return template.create();
+		return stack.copy();
 	}
 }
