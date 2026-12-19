@@ -13,7 +13,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
@@ -29,8 +29,8 @@ import snownee.jade.api.config.IPluginConfig;
 
 @WailaPlugin
 public class FTBICJadePlugin implements IWailaPlugin {
-	private static final Identifier ENERGY_UID = FTBIC.id("energy");
-	private static final Identifier CABLE_TIER_UID = FTBIC.id("cable_tier");
+	private static final ResourceLocation ENERGY_UID = FTBIC.id("energy");
+	private static final ResourceLocation CABLE_TIER_UID = FTBIC.id("cable_tier");
 
 	@Override
 	public void register(IWailaCommonRegistration registration) {
@@ -47,7 +47,7 @@ public class FTBICJadePlugin implements IWailaPlugin {
 		public static final CableTierProvider INSTANCE = new CableTierProvider();
 
 		@Override
-		public Identifier getUid() {
+		public ResourceLocation getUid() {
 			return CABLE_TIER_UID;
 		}
 
@@ -64,7 +64,7 @@ public class FTBICJadePlugin implements IWailaPlugin {
 		public static final EnergyServerDataProvider INSTANCE = new EnergyServerDataProvider();
 
 		@Override
-		public Identifier getUid() {
+		public ResourceLocation getUid() {
 			return ENERGY_UID;
 		}
 
@@ -84,7 +84,7 @@ public class FTBICJadePlugin implements IWailaPlugin {
 				if (be instanceof PumpBlockEntity pump) {
 					data.putInt("ftbic_fluid", pump.fluidAmount);
 					data.putInt("ftbic_fluid_capacity", pump.getTankCapacity());
-					Identifier fluidId = pump.storedFluid == Fluids.EMPTY
+					ResourceLocation fluidId = pump.storedFluid == Fluids.EMPTY
 							? null : BuiltInRegistries.FLUID.getKey(pump.storedFluid);
 					data.putString("ftbic_fluid_name", fluidId == null ? "empty" : fluidId.getPath());
 				}
@@ -109,11 +109,11 @@ public class FTBICJadePlugin implements IWailaPlugin {
 					data.putInt("ftbic_tele_receive_fluid_amount", tele.receiveFluidAmount);
 					data.putInt("ftbic_tele_tank_capacity", TeleporterBlockEntity.TANK_CAPACITY);
 					if (tele.sendFluid != Fluids.EMPTY) {
-						Identifier fid = BuiltInRegistries.FLUID.getKey(tele.sendFluid);
+						ResourceLocation fid = BuiltInRegistries.FLUID.getKey(tele.sendFluid);
 						if (fid != null) data.putString("ftbic_tele_send_fluid", fid.toString());
 					}
 					if (tele.receiveFluid != Fluids.EMPTY) {
-						Identifier fid = BuiltInRegistries.FLUID.getKey(tele.receiveFluid);
+						ResourceLocation fid = BuiltInRegistries.FLUID.getKey(tele.receiveFluid);
 						if (fid != null) data.putString("ftbic_tele_receive_fluid", fid.toString());
 					}
 				}
@@ -141,7 +141,7 @@ public class FTBICJadePlugin implements IWailaPlugin {
 		public static final EnergyClientProvider INSTANCE = new EnergyClientProvider();
 
 		@Override
-		public Identifier getUid() {
+		public ResourceLocation getUid() {
 			return ENERGY_UID;
 		}
 
