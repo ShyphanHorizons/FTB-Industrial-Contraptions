@@ -1,7 +1,7 @@
 package dev.ftb.mods.ftbic.client.gui;
 
 import dev.ftb.mods.ftbic.screen.SolarPanelMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -14,15 +14,15 @@ public class SolarPanelScreen extends ElectricBlockScreen<SolarPanelMenu> {
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		drawSun(g, leftPos + 63, topPos + 36, this.menu.getSunBar());
 	}
 
 	@Override
-	protected void extractOverlayTooltips(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	protected void renderOverlayTooltips(GuiGraphics g, int mouseX, int mouseY) {
 		if (isIn(mouseX, mouseY, leftPos + 63, topPos + 36, 14, 14)) {
 			boolean sunny = this.menu.getSunBar() > 0;
-			g.setTooltipForNextFrame(Component.literal(sunny ? "Producing" : "No sunlight"), mouseX, mouseY);
+			g.renderTooltip(this.font, Component.literal(sunny ? "Producing" : "No sunlight"), mouseX, mouseY);
 		}
 	}
 }
