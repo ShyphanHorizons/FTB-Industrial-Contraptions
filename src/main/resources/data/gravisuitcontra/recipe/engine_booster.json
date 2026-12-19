@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "A": {
+      "item": "ftbic:advanced_alloy"
+    },
+    "C": {
+      "item": "ftbic:advanced_circuit"
+    },
+    "O": {
+      "item": "ftbic:overclocker_upgrade"
+    }
+  },
+  "pattern": [
+    "GAG",
+    "COC",
+    "GAG"
+  ],
+  "result": {
+    "id": "gravisuitcontra:engine_booster"
+  },
+  "show_notification": false
+}

@@ -58,6 +58,12 @@ neoForge {
         "${project.mod_id}" {
             sourceSet sourceSets.main
         }
+        "gravisuitcontra" {
+            sourceSet sourceSets.main
+        }
+        "ftbicolor" {
+            sourceSet sourceSets.main
+        }
     }
 }
 

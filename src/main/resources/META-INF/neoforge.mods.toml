@@ -38,3 +38,65 @@ type = "optional"
 versionRange = "${guideme_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+[[mods]]
+modId = "gravisuitcontra"
+version = "${version}"
+displayName = "GraviSuit Contra"
+authors = "Oculifelis"
+description = '''
+Endgame powered gear: Gravitation Chestplate, jetpacks, lappacks, Advanced Drill, Chainsaw and Vajra.
+Integrated into FTB Industrial Contraptions for Minecraft 1.21.1.
+'''
+
+[[dependencies.gravisuitcontra]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neoforge_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gravisuitcontra]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gravisuitcontra]]
+modId = "ftbic"
+type = "required"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mods]]
+modId = "ftbicolor"
+version = "${version}"
+displayName = "FTB Industrial Colorations"
+authors = "WoXayZ"
+description = '''
+Adds a 16-color spray-paint palette and colored industrial blocks to FTB Industrial Contraptions.
+Integrated into the 1.21.1 backport.
+'''
+
+[[dependencies.ftbicolor]]
+modId = "neoforge"
+type = "required"
+versionRange = "${neoforge_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.ftbicolor]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.ftbicolor]]
+modId = "ftbic"
+type = "required"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "BOTH"

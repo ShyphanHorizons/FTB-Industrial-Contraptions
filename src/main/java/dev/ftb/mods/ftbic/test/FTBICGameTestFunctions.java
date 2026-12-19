@@ -1797,4 +1797,49 @@ public class FTBICGameTestFunctions {
 		helper.succeed();
 	}
 
+
+
+    @GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 20)
+    public static void antimatterConstructorConsumesFiniteBoostCharge(GameTestHelper helper) {
+        helper.setBlock(CENTER.below(), Blocks.STONE);
+        helper.setBlock(CENTER, FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
+
+        AntimatterConstructorBlockEntity be =
+                helper.getBlockEntity(CENTER);
+        be.energy = 100D;
+        be.boostCharge = 10D;
+        be.progress = 0D;
+        be.setChanged();
+
+        double multiplier = FTBICConfig.MACHINES.ANTIMATTER_CONSTRUCTOR_BOOST.get();
+        be.tick();
+
+        helper.assertValueEqual(0D, be.energy, "antimatter constructor drains available energy");
+        helper.assertValueEqual(0D, be.boostCharge, "boost charge is consumed as part of the energy drain");
+        helper.assertValueEqual(90D + 10D * multiplier, be.progress,
+                "only the boosted portion receives the config multiplier");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", templateNamespace = FTBIC.MOD_ID, timeoutTicks = 20)
+    public static void antimatterConstructorStallsWhenOutputIsBlocked(GameTestHelper helper) {
+        helper.setBlock(CENTER.below(), Blocks.STONE);
+        helper.setBlock(CENTER, FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
+
+        AntimatterConstructorBlockEntity be =
+                helper.getBlockEntity(CENTER);
+        be.energy = 100D;
+        be.progress = AntimatterConstructorBlockEntity.PRODUCTION_THRESHOLD;
+        be.outputItems[0] = new ItemStack(Items.DIAMOND);
+        be.setChanged();
+
+        be.tick();
+
+        helper.assertValueEqual(100D, be.energy, "constructor must not draw power while output is blocked");
+        helper.assertValueEqual(AntimatterConstructorBlockEntity.PRODUCTION_THRESHOLD, be.progress,
+                "completed progress is retained until output space is available");
+        helper.assertTrue(be.outputItems[0].is(Items.DIAMOND), "blocked output slot must not be overwritten");
+        helper.succeed();
+    }
+
 }

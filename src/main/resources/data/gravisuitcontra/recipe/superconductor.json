@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "gravisuitcontra:superconductor_cover"
+    },
+    "G": {
+      "item": "ftbic:graphene"
+    },
+    "X": {
+      "item": "ftbic:iv_cable"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "GXG",
+    "SSS"
+  ],
+  "result": {
+    "count": 3,
+    "id": "gravisuitcontra:superconductor"
+  },
+  "show_notification": false
+}

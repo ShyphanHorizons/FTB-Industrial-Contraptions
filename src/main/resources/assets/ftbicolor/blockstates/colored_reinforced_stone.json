@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=white": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=orange": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=magenta": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=light_blue": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=yellow": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=lime": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=pink": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=gray": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=light_gray": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=cyan": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=purple": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=blue": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=brown": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=green": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=red": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    },
+    "color=black": {
+      "model": "ftbicolor:block/colored_reinforced_stone"
+    }
+  }
+}
