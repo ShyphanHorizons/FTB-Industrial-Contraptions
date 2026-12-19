@@ -14,8 +14,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 
 import java.util.Arrays;
 
@@ -316,39 +316,39 @@ public class ReactorSimulatorBlockEntity extends ElectricBlockEntityRef {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		if (running) output.putBoolean("Running", true);
-		if (paused) output.putBoolean("Paused", true);
-		if (speedIndex != 0) output.putInt("Speed", speedIndex);
-		if (chambers != 0) output.putInt("Chambers", chambers);
-		if (waterThousandths != 0) output.putInt("WaterT", waterThousandths);
-		if (totalEnergy != 0D) output.putDouble("TotalEnergy", totalEnergy);
-		if (elapsedCycles != 0L) output.putLong("ElapsedCycles", elapsedCycles);
-		if (peakHeat != 0) output.putInt("PeakHeat", peakHeat);
-		if (lastEnergyOutput != 0D) output.putDouble("LastEnergy", lastEnergyOutput);
-		if (verdict != VERDICT_UNKNOWN) output.putByte("Verdict", verdict);
-		if (unstableCycle >= 0L) output.putLong("UnstableCycle", unstableCycle);
-		if (simReactor.heat != 0) output.putInt("SimHeat", simReactor.heat);
-		if (simReactor.energyOutput != 0D) output.putDouble("SimOutput", simReactor.energyOutput);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		if (running) tag.putBoolean("Running", true);
+		if (paused) tag.putBoolean("Paused", true);
+		if (speedIndex != 0) tag.putInt("Speed", speedIndex);
+		if (chambers != 0) tag.putInt("Chambers", chambers);
+		if (waterThousandths != 0) tag.putInt("WaterT", waterThousandths);
+		if (totalEnergy != 0D) tag.putDouble("TotalEnergy", totalEnergy);
+		if (elapsedCycles != 0L) tag.putLong("ElapsedCycles", elapsedCycles);
+		if (peakHeat != 0) tag.putInt("PeakHeat", peakHeat);
+		if (lastEnergyOutput != 0D) tag.putDouble("LastEnergy", lastEnergyOutput);
+		if (verdict != VERDICT_UNKNOWN) tag.putByte("Verdict", verdict);
+		if (unstableCycle >= 0L) tag.putLong("UnstableCycle", unstableCycle);
+		if (simReactor.heat != 0) tag.putInt("SimHeat", simReactor.heat);
+		if (simReactor.energyOutput != 0D) tag.putDouble("SimOutput", simReactor.energyOutput);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		running = input.getBooleanOr("Running", false);
-		paused = input.getBooleanOr("Paused", false);
-		speedIndex = Math.max(0, Math.min(SPEED_CYCLES_PER_TICK.length - 1, input.getIntOr("Speed", 0)));
-		chambers = Math.max(0, Math.min(6, input.getIntOr("Chambers", 0)));
-		waterThousandths = Math.max(0, Math.min(1000, input.getIntOr("WaterT", 0)));
-		totalEnergy = input.getDoubleOr("TotalEnergy", 0D);
-		elapsedCycles = input.getLongOr("ElapsedCycles", 0L);
-		peakHeat = input.getIntOr("PeakHeat", 0);
-		lastEnergyOutput = input.getDoubleOr("LastEnergy", 0D);
-		verdict = input.getByteOr("Verdict", VERDICT_UNKNOWN);
-		unstableCycle = input.getLongOr("UnstableCycle", -1L);
-		simReactor.heat = input.getIntOr("SimHeat", 0);
-		simReactor.energyOutput = input.getDoubleOr("SimOutput", 0D);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		running = tag.getBoolean("Running");
+		paused = tag.getBoolean("Paused");
+		speedIndex = Math.max(0, Math.min(SPEED_CYCLES_PER_TICK.length - 1, tag.getInt("Speed")));
+		chambers = Math.max(0, Math.min(6, tag.getInt("Chambers")));
+		waterThousandths = Math.max(0, Math.min(1000, tag.getInt("WaterT")));
+		totalEnergy = tag.getDouble("TotalEnergy");
+		elapsedCycles = tag.getLong("ElapsedCycles");
+		peakHeat = tag.getInt("PeakHeat");
+		lastEnergyOutput = tag.getDouble("LastEnergy");
+		verdict = tag.contains("Verdict") ? tag.getByte("Verdict") : VERDICT_UNKNOWN;
+		unstableCycle = tag.contains("UnstableCycle") ? tag.getLong("UnstableCycle") : -1L;
+		simReactor.heat = tag.getInt("SimHeat");
+		simReactor.energyOutput = tag.getDouble("SimOutput");
 		simReactor.activeColumns = getActiveColumns();
 		simReactor.simulation = true;
 	}
