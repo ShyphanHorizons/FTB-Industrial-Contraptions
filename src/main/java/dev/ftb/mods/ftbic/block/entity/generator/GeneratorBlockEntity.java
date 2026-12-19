@@ -315,7 +315,7 @@ public class GeneratorBlockEntity extends ElectricBlockEntity {
 		long key = pos.asLong() ^ ((long) direction.ordinal() << 56);
 		BlockCapabilityCache<IEnergyStorage, Direction> feCache = feFindCaches.get(key);
 		if (feCache == null) {
-			feCache = BlockCapabilityCache.create(Capabilities.Energy.BLOCK, serverLevel, pos, direction.getOpposite());
+			feCache = BlockCapabilityCache.create(Capabilities.EnergyStorage.BLOCK, serverLevel, pos, direction.getOpposite());
 			feFindCaches.put(key, feCache);
 		}
 		if (feCache.getCapability() == null) {
