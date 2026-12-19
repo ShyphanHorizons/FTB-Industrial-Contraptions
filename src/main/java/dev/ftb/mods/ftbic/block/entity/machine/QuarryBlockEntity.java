@@ -16,8 +16,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 import java.util.List;
@@ -51,17 +51,17 @@ public class QuarryBlockEntity extends DiggingBaseBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		if (!pickaxeStack.isEmpty()) {
-			output.store("Pickaxe", ItemStack.CODEC, pickaxeStack);
-		}
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		if (!pickaxeStack.isEmpty()) tag.put("Pickaxe", pickaxeStack.save(registries));
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		pickaxeStack = input.read("Pickaxe", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		pickaxeStack = tag.contains("Pickaxe")
+				? ItemStack.parse(registries, tag.getCompound("Pickaxe")).orElse(ItemStack.EMPTY)
+				: ItemStack.EMPTY;
 		if (!pickaxeStack.isEmpty()) {
 			initProperties();
 			upgradesChanged();
