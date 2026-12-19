@@ -1,7 +1,7 @@
 package dev.ftb.mods.ftbic.client.gui;
 
 import dev.ftb.mods.ftbic.screen.BatteryBoxMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -15,7 +15,7 @@ public class BatteryBoxScreen extends ElectricBlockScreen<BatteryBoxMenu> {
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		drawSlot(g, leftPos + 52, topPos + 34);
 		drawSlot(g, leftPos + 108, topPos + 34);
 	}
