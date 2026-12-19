@@ -8,7 +8,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -62,15 +62,15 @@ public class BatteryItem extends ElectricItem {
 	}
 
 	@Override
-	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		if (batteryType.singleUse) return InteractionResult.PASS;
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
+		if (batteryType.singleUse) return InteractionResultHolder.pass(stack);
 		if (stack.has(ModDataComponents.BATTERY_ACTIVE.get())) {
 			stack.remove(ModDataComponents.BATTERY_ACTIVE.get());
 		} else {
 			stack.set(ModDataComponents.BATTERY_ACTIVE.get(), Unit.INSTANCE);
 		}
-		return InteractionResult.SUCCESS;
+		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
 	}
 
 	private static final EquipmentSlot[] CHARGE_SLOTS = {
@@ -79,7 +79,8 @@ public class BatteryItem extends ElectricItem {
 	};
 
 	@Override
-	public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, EquipmentSlot slot) {
+	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+		if (!(level instanceof ServerLevel)) return;
 		if (!(entity instanceof LivingEntity le)) return;
 		if (!stack.has(ModDataComponents.BATTERY_ACTIVE.get())) return;
 		if (getEnergy(stack) <= 0D) return;
