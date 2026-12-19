@@ -1,0 +1,65 @@
+package com.oculifelis.gravisuitcontra.item;
+
+import com.oculifelis.gravisuitcontra.data.GearStats;
+import dev.ftb.mods.ftbic.registry.ModDataComponents;
+import dev.ftb.mods.ftbic.util.EnergyItemHandler;
+import dev.ftb.mods.ftbic.item.EnergyArmorItem;
+import dev.ftb.mods.ftbic.item.FTBICArmorMaterials;
+import dev.ftb.mods.ftbic.util.EnergyArmorMaterial;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+/** A worn energy pack with no armor value (jetpack, lappacks). */
+public class ChestEnergyItem extends EnergyArmorItem implements EnergyItemHandler, GearStats.HasGearStats {
+    private final GearStats defaults;
+
+    public ChestEnergyItem(Properties props, GearStats defaults) {
+        super(props.stacksTo(1), EnergyArmorMaterial.CARBON, FTBICArmorMaterials.CARBON);
+        this.defaults = defaults;
+    }
+
+    @Override
+    public GearStats defaultStats() {
+        return defaults;
+    }
+
+    @Override
+    public double getEnergyCapacity(ItemStack stack) {
+        return GearStats.of(stack).capacity();
+    }
+
+    @Override
+    public boolean canExtractEnergy() {
+        return true;
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return stack.has(ModDataComponents.ENERGY.get());
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        return GearTooltips.barWidth(this, stack);
+    }
+
+    @Override
+    public int getBarColor(ItemStack stack) {
+        return 0xFFEE3030;
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !oldStack.is(newStack.getItem());
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        GearTooltips.energy(this, stack, tooltip::add);
+        GearTooltips.transfer(stack, tooltip::add);
+    }
+}

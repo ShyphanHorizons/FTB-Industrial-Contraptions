@@ -43,7 +43,7 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 	public ElectricBlock(ElectricBlockInstance m, BlockBehaviour.Properties props) {
 		super(props.strength(3.5F).requiresCorrectToolForDrops());
 		electricBlockInstance = m;
-		BlockState state = getStateDefinition().any().setValue(SprayPaintable.DARK, false);
+		BlockState state = getStateDefinition().any().setValue(SprayPaintable.DARK, false).setValue(SprayPaintable.COLOR, net.minecraft.world.item.DyeColor.WHITE);
 
 		if (m.facingProperty != null) {
 			state = state.setValue(m.facingProperty, Direction.SOUTH);
@@ -69,7 +69,7 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(SprayPaintable.DARK);
+		builder.add(SprayPaintable.DARK, SprayPaintable.COLOR);
 
 		if (ElectricBlockInstance.current != null) {
 			if (ElectricBlockInstance.current.facingProperty != null) {

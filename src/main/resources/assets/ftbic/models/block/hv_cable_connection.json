@@ -19,19 +19,24 @@
       "faces": {
         "down": {
           "texture": "#texture",
-          "cullface": "down"
+          "cullface": "down",
+          "tintindex": 0
         },
         "north": {
-          "texture": "#texture"
+          "texture": "#texture",
+          "tintindex": 0
         },
         "south": {
-          "texture": "#texture"
+          "texture": "#texture",
+          "tintindex": 0
         },
         "west": {
-          "texture": "#texture"
+          "texture": "#texture",
+          "tintindex": 0
         },
         "east": {
-          "texture": "#texture"
+          "texture": "#texture",
+          "tintindex": 0
         }
       }
     }

@@ -1,15 +1,195 @@
 {
   "variants": {
-    "active=false,dark=false": {
+    "active=false,dark=false,color=white": {
       "model": "ftbic:block/electric/light/charge_pad_off"
     },
-    "active=false,dark=true": {
+    "active=false,dark=false,color=orange": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=magenta": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=light_blue": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=yellow": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=lime": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=pink": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=gray": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=light_gray": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=cyan": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=purple": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=blue": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=brown": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=green": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=red": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=false,color=black": {
+      "model": "ftbic:block/electric/light/charge_pad_off"
+    },
+    "active=false,dark=true,color=white": {
       "model": "ftbic:block/electric/dark/charge_pad_off"
     },
-    "active=true,dark=false": {
+    "active=false,dark=true,color=orange": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=magenta": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=light_blue": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=yellow": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=lime": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=pink": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=gray": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=light_gray": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=cyan": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=purple": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=blue": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=brown": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=green": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=red": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=false,dark=true,color=black": {
+      "model": "ftbic:block/electric/dark/charge_pad_off"
+    },
+    "active=true,dark=false,color=white": {
       "model": "ftbic:block/electric/light/charge_pad_on"
     },
-    "active=true,dark=true": {
+    "active=true,dark=false,color=orange": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=magenta": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=light_blue": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=yellow": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=lime": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=pink": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=gray": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=light_gray": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=cyan": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=purple": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=blue": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=brown": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=green": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=red": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=false,color=black": {
+      "model": "ftbic:block/electric/light/charge_pad_on"
+    },
+    "active=true,dark=true,color=white": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=orange": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=magenta": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=light_blue": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=yellow": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=lime": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=pink": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=gray": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=light_gray": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=cyan": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=purple": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=blue": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=brown": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=green": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=red": {
+      "model": "ftbic:block/electric/dark/charge_pad_on"
+    },
+    "active=true,dark=true,color=black": {
       "model": "ftbic:block/electric/dark/charge_pad_on"
     }
   }
