@@ -14,7 +14,7 @@ import dev.ftb.mods.ftbic.sound.FTBICSounds;
 import dev.ftb.mods.ftbic.test.FTBICGameTests;
 import dev.ftb.mods.ftbic.util.FTBICIngredientTypes;
 import dev.ftb.mods.ftbic.util.FTBICUtils;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -27,8 +27,8 @@ public class FTBIC {
 	public static final String MOD_NAME = "FTB Industrial Contraptions";
 	public static final Logger LOGGER = LogUtils.getLogger();
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+	public static ResourceLocation id(String path) {
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
 
 	public FTBIC(IEventBus eventBus, ModContainer container) {
