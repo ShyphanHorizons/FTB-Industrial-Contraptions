@@ -17,7 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.List;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BucketPickup;
@@ -29,7 +29,6 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 
-import java.util.function.Consumer;
 
 public class FluidCellItem extends Item {
 	public FluidCellItem(Properties props) {
@@ -90,16 +89,15 @@ public class FluidCellItem extends Item {
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-			Consumer<Component> tooltip, TooltipFlag flag) {
-		super.appendHoverText(stack, context, display, tooltip, flag);
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, context, tooltip, flag);
 		FluidStack stored = getStored(stack);
 		if (stored.isEmpty()) {
-			tooltip.accept(Component.translatable("item.ftbic.fluid_cell.empty")
+			tooltip.add(Component.translatable("item.ftbic.fluid_cell.empty")
 					.withStyle(ChatFormatting.DARK_GRAY));
 		} else {
 			var fluidId = BuiltInRegistries.FLUID.getKey(stored.getFluid());
-			tooltip.accept(Component.translatable("item.ftbic.fluid_cell.contents",
+			tooltip.add(Component.translatable("item.ftbic.fluid_cell.contents",
 							stored.getAmount(), capacity(), fluidId == null ? "?" : fluidId.getPath())
 					.withStyle(ChatFormatting.GRAY));
 		}
