@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/brown"
+      "ingredient": "minecraft:brown_dye"
     }
   ],
   "outputs": [
