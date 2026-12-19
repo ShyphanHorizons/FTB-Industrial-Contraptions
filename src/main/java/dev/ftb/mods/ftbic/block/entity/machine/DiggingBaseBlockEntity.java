@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -20,8 +20,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
@@ -102,35 +102,35 @@ public class DiggingBaseBlockEntity extends BasicMachineBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		output.putBoolean("Paused", paused);
-		output.putLong("Tick", tick);
-		output.putByte("OffsetX", (byte) offsetX);
-		output.putByte("OffsetZ", (byte) offsetZ);
-		output.putByte("SizeX", (byte) sizeX);
-		output.putByte("SizeZ", (byte) sizeZ);
-		if (skippedBlocks > 0) output.putShort("SkippedBlocks", (short) skippedBlocks);
-		if (boundaryHighlightTicks > 0) output.putInt("BoundaryHighlight", boundaryHighlightTicks);
-		output.putFloat("LaserX", laserX);
-		output.putFloat("LaserZ", laserZ);
-		if (laserY != Integer.MIN_VALUE) output.putInt("LaserY", laserY);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putBoolean("Paused", paused);
+		tag.putLong("Tick", tick);
+		tag.putByte("OffsetX", (byte) offsetX);
+		tag.putByte("OffsetZ", (byte) offsetZ);
+		tag.putByte("SizeX", (byte) sizeX);
+		tag.putByte("SizeZ", (byte) sizeZ);
+		if (skippedBlocks > 0) tag.putShort("SkippedBlocks", (short) skippedBlocks);
+		if (boundaryHighlightTicks > 0) tag.putInt("BoundaryHighlight", boundaryHighlightTicks);
+		tag.putFloat("LaserX", laserX);
+		tag.putFloat("LaserZ", laserZ);
+		if (laserY != Integer.MIN_VALUE) tag.putInt("LaserY", laserY);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		paused = input.getBooleanOr("Paused", false);
-		tick = input.getLongOr("Tick", 0L);
-		offsetX = input.getByteOr("OffsetX", (byte) 0);
-		offsetZ = input.getByteOr("OffsetZ", (byte) 0);
-		sizeX = Mth.clamp(input.getByteOr("SizeX", (byte) 0), 0, 64);
-		sizeZ = Mth.clamp(input.getByteOr("SizeZ", (byte) 0), 0, 64);
-		skippedBlocks = input.getShortOr("SkippedBlocks", (short) 0);
-		boundaryHighlightTicks = input.getIntOr("BoundaryHighlight", 0);
-		laserX = input.getFloatOr("LaserX", 0.5F);
-		laserZ = input.getFloatOr("LaserZ", 0.5F);
-		laserY = input.getIntOr("LaserY", Integer.MIN_VALUE);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		paused = tag.getBoolean("Paused");
+		tick = tag.getLong("Tick");
+		offsetX = tag.getByte("OffsetX");
+		offsetZ = tag.getByte("OffsetZ");
+		sizeX = Mth.clamp(tag.getByte("SizeX"), 0, 64);
+		sizeZ = Mth.clamp(tag.getByte("SizeZ"), 0, 64);
+		skippedBlocks = tag.getShort("SkippedBlocks");
+		boundaryHighlightTicks = tag.getInt("BoundaryHighlight");
+		laserX = tag.contains("LaserX") ? tag.getFloat("LaserX") : 0.5F;
+		laserZ = tag.contains("LaserZ") ? tag.getFloat("LaserZ") : 0.5F;
+		laserY = tag.contains("LaserY") ? tag.getInt("LaserY") : Integer.MIN_VALUE;
 	}
 
 	public boolean isEffectivelyPaused() {
@@ -201,7 +201,7 @@ public class DiggingBaseBlockEntity extends BasicMachineBlockEntity {
 
 	private static final TagKey<Block> RELOCATION_NOT_PERMITTED =
 			TagKey.create(Registries.BLOCK,
-					Identifier.fromNamespaceAndPath("c", "relocation_not_permitted"));
+					ResourceLocation.fromNamespaceAndPath("c", "relocation_not_permitted"));
 
 	public boolean isValidBlock(BlockState state, BlockPos pos) {
 		return !state.is(RELOCATION_NOT_PERMITTED);
