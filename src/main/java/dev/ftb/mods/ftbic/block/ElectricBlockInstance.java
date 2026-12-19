@@ -3,8 +3,6 @@ package dev.ftb.mods.ftbic.block;
 import dev.ftb.mods.ftbic.block.entity.FTBICBlockEntities;
 import dev.ftb.mods.ftbic.item.FTBICItems;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -54,8 +52,7 @@ public class ElectricBlockInstance {
 		block = FTBICBlocks.REGISTRY.register(id, name -> {
 			current = this;
 			try {
-				ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, name);
-				return new ElectricBlock(this, BlockBehaviour.Properties.of().setId(key));
+				return new ElectricBlock(this, BlockBehaviour.Properties.of());
 			} finally {
 				current = null;
 			}
