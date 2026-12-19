@@ -6,18 +6,23 @@ import dev.ftb.mods.ftbic.util.EnergyItemHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Equipable;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import java.util.List;
 
 
-public class EnergyArmorItem extends Item implements EnergyItemHandler {
+public class EnergyArmorItem extends Item implements EnergyItemHandler, Equipable {
 	public final EnergyArmorMaterial material;
 
 	public EnergyArmorItem(Properties props, EnergyArmorMaterial material) {
 		super(props.stacksTo(1));
 		this.material = material;
 	}
+
+	@Override
+	public EquipmentSlot getEquipmentSlot() { return EquipmentSlot.CHEST; }
 
 	public EnergyArmorMaterial getMaterial() {
 		return material;
