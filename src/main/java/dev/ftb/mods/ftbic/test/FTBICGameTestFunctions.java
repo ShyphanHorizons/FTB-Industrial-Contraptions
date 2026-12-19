@@ -1805,7 +1805,7 @@ public class FTBICGameTestFunctions {
         helper.setBlock(CENTER, FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
 
         AntimatterConstructorBlockEntity be =
-                helper.getBlockEntity(CENTER, AntimatterConstructorBlockEntity.class);
+                helper.getBlockEntity(CENTER);
         be.energy = 100D;
         be.boostCharge = 10D;
         be.progress = 0D;
@@ -1827,7 +1827,7 @@ public class FTBICGameTestFunctions {
         helper.setBlock(CENTER, FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
 
         AntimatterConstructorBlockEntity be =
-                helper.getBlockEntity(CENTER, AntimatterConstructorBlockEntity.class);
+                helper.getBlockEntity(CENTER);
         be.energy = 100D;
         be.progress = AntimatterConstructorBlockEntity.PRODUCTION_THRESHOLD;
         be.outputItems[0] = new ItemStack(Items.DIAMOND);
