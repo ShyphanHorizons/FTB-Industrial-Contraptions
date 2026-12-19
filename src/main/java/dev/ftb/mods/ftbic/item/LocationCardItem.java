@@ -6,7 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -15,12 +15,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import java.util.List;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.function.Consumer;
 
 public class LocationCardItem extends Item {
 	public LocationCardItem(Properties props) {
@@ -57,7 +56,7 @@ public class LocationCardItem extends Item {
 		String boundDim = stack.get(ModDataComponents.BOUND_DIMENSION.get());
 
 		if (boundDim != null && player instanceof ServerPlayer sp) {
-			Identifier id = Identifier.tryParse(boundDim);
+			ResourceLocation id = ResourceLocation.tryParse(boundDim);
 			Integer bx = stack.get(ModDataComponents.BOUND_X.get());
 			Integer by = stack.get(ModDataComponents.BOUND_Y.get());
 			Integer bz = stack.get(ModDataComponents.BOUND_Z.get());
@@ -72,7 +71,7 @@ public class LocationCardItem extends Item {
 		}
 
 		String teleName = tele.name == null ? "" : tele.name;
-		bind(stack, level.dimension().identifier().toString(), pos.getX(), pos.getY(), pos.getZ(), teleName);
+		bind(stack, level.dimension().location().toString(), pos.getX(), pos.getY(), pos.getZ(), teleName);
 		player.sendSystemMessage(Component.translatable("item.ftbic.location_card.bound",
 				teleName.isEmpty() ? Component.translatable("item.ftbic.location_card.unnamed") : Component.literal(teleName))
 				.withStyle(ChatFormatting.AQUA));
@@ -81,12 +80,11 @@ public class LocationCardItem extends Item {
 
 	@Override
 	@SuppressWarnings("deprecation")
-	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-			Consumer<Component> tooltip, TooltipFlag flag) {
-		super.appendHoverText(stack, context, display, tooltip, flag);
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+		super.appendHoverText(stack, context, tooltip, flag);
 		String dim = stack.get(ModDataComponents.BOUND_DIMENSION.get());
 		if (dim == null) {
-			tooltip.accept(Component.translatable("item.ftbic.location_card.unbound")
+			tooltip.add(Component.translatable("item.ftbic.location_card.unbound")
 					.withStyle(ChatFormatting.DARK_GRAY));
 			return;
 		}
@@ -95,11 +93,11 @@ public class LocationCardItem extends Item {
 		Integer z = stack.get(ModDataComponents.BOUND_Z.get());
 		String name = stack.get(ModDataComponents.LOCATION_NAME.get());
 		if (name != null && !name.isEmpty()) {
-			tooltip.accept(Component.literal(name).withStyle(ChatFormatting.WHITE));
+			tooltip.add(Component.literal(name).withStyle(ChatFormatting.WHITE));
 		}
-		tooltip.accept(Component.literal(dim).withStyle(ChatFormatting.GRAY));
+		tooltip.add(Component.literal(dim).withStyle(ChatFormatting.GRAY));
 		if (x != null && y != null && z != null) {
-			tooltip.accept(Component.literal("[" + x + ", " + y + ", " + z + "]")
+			tooltip.add(Component.literal("[" + x + ", " + y + ", " + z + "]")
 					.withStyle(ChatFormatting.DARK_GRAY));
 		}
 	}
