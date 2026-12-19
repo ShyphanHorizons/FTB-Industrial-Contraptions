@@ -35,7 +35,7 @@ public final class NuclearFallout {
 				int x = center.getX() + dx;
 				int z = center.getZ() + dz;
 				int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1;
-				if (y < level.getMinY()) continue;
+				if (y < level.getMinBuildHeight()) continue;
 
 				BlockPos pos = new BlockPos(x, y, z);
 				BlockState state = level.getBlockState(pos);
