@@ -202,7 +202,7 @@ public final class GraviSuitGear {
         private ModItems() {}
     }
 
-    public static final class ChestEnergyItem extends ArmorItem implements EnergyItemHandler, HasGearStats {
+    public static class ChestEnergyItem extends ArmorItem implements EnergyItemHandler, HasGearStats {
         private final GearStats stats;
         public ChestEnergyItem(Item.Properties properties, GearStats stats) {
             super(FTBICArmorMaterials.CARBON, ArmorItem.Type.CHESTPLATE, properties.stacksTo(1));
@@ -283,12 +283,12 @@ public final class GraviSuitGear {
         @Override public double getEnergyCapacity(ItemStack stack) { return stats.capacity(); }
         @Override public boolean canExtractEnergy() { return true; }
         public boolean handles(BlockState state) { return false; }
-        public GearStats.Mode mode(ItemStack stack) {
+        public Mode mode(ItemStack stack) {
             int current = stack.getOrDefault(Components.MODE.get(), 0);
-            GearStats.Mode selected = stats.mode(current);
+            Mode selected = stats.mode(current);
             int level = stats.level(stack.getOrDefault(Components.XP.get(), 0));
             if (selected.level() <= level) return selected;
-            for (GearStats.Mode candidate : stats.modes()) if (candidate.level() <= level) return candidate;
+            for (Mode candidate : stats.modes()) if (candidate.level() <= level) return candidate;
             return stats.mode(0);
         }
         public int level(ItemStack stack) { return stats.level(stack.getOrDefault(Components.XP.get(), 0)); }
@@ -313,7 +313,7 @@ public final class GraviSuitGear {
         @Override public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
             if (!attacker.level().isClientSide() && !(attacker instanceof Player player && player.isCreative())) useBlock(stack);
         }
-        public GearStats.Mode cycleMode(ItemStack stack) {
+        public Mode cycleMode(ItemStack stack) {
             int current = stack.getOrDefault(Components.MODE.get(), 0);
             int level = level(stack);
             for (int step = 1; step <= Math.max(1, stats.modes().size()); step++) {
@@ -602,7 +602,7 @@ public final class GraviSuitGear {
             if (tool instanceof ChainsawItem saw && saw.treecapitator(held) && state.is(BlockTags.LOGS)) {
                 fellTree(player, event.getPos());
             } else if (tool.mode(held).radius() > 0) {
-                breakArea(player, event.getPos(), Direction.getApproximateNearest(player.getLookAngle()).getOpposite());
+                breakArea(player, event.getPos(), Direction.getNearest(player.getLookAngle().x, player.getLookAngle().y, player.getLookAngle().z).getOpposite());
             }
         }
         public static int breakArea(ServerPlayer player, BlockPos origin, Direction face) {
