@@ -2,8 +2,7 @@ package dev.ftb.mods.ftbic.client.gui;
 
 import dev.ftb.mods.ftbic.integration.jei.ClientRecipeCache;
 import dev.ftb.mods.ftbic.screen.MachineMenu;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -18,7 +17,7 @@ public class MachineScreen extends ElectricBlockScreen<MachineMenu> {
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		if (this.menu.blockEntity == null) return;
 		int inputs = this.menu.blockEntity.inputItems.length;
 		int outputs = this.menu.blockEntity.outputItems.length;
@@ -48,18 +47,18 @@ public class MachineScreen extends ElectricBlockScreen<MachineMenu> {
 	}
 
 	@Override
-	protected void extractOverlayTooltips(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-		super.extractOverlayTooltips(g, mouseX, mouseY);
+	protected void renderOverlayTooltips(GuiGraphics g, int mouseX, int mouseY) {
+		super.renderOverlayTooltips(g, mouseX, mouseY);
 		if (drawDefaultArrow && isIn(mouseX, mouseY, leftPos + 80, topPos + 34, 24, 17)) {
 			int pct = Math.round(this.menu.getProgressFraction() * 100F);
-			g.setTooltipForNextFrame(Component.literal("Progress: " + pct + "%. Click to show recipes."), mouseX, mouseY);
+			g.renderTooltip(this.font, Component.literal("Progress: " + pct + "%. Click to show recipes."), mouseX, mouseY);
 		}
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		if (drawDefaultArrow && isIn(mx, my, leftPos + 80, topPos + 34, 24, 17)) {
 			List<RecipeType<?>> types = this.menu.getJeiRecipeTypes();
 			if (!types.isEmpty()) {
@@ -67,6 +66,6 @@ public class MachineScreen extends ElectricBlockScreen<MachineMenu> {
 				return true;
 			}
 		}
-		return super.mouseClicked(event, dragging);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 }
