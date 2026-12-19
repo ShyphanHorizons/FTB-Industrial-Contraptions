@@ -261,7 +261,7 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 		if (id.isEmpty()) return Fluids.EMPTY;
 		ResourceLocation parsed = ResourceLocation.tryParse(id);
 		if (parsed == null) return Fluids.EMPTY;
-		Fluid fluid = BuiltInRegistries.FLUID.getValue(ResourceKey.create(Registries.FLUID, parsed));
+		Fluid fluid = BuiltInRegistries.FLUID.get(parsed);
 		return fluid == null ? Fluids.EMPTY : fluid;
 	}
 
@@ -295,7 +295,7 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 		player.teleportTo(linkedLevel,
 				linkedPos.getX() + 0.5D, linkedPos.getY() + 1.1D, linkedPos.getZ() + 0.5D,
 				Collections.emptySet(),
-				direction.toYRot() + 90F, 0F, true);
+				direction.toYRot() + 90F, 0F);
 		level.playSound(null, worldPosition.getX() + 0.5, worldPosition.getY() + 1.5, worldPosition.getZ() + 0.5,
 				SoundEvents.ENDERMAN_TELEPORT, SoundSource.NEUTRAL, 1F, 1F);
 		linkedLevel.playSound(null, player.getX(), player.getEyeY(), player.getZ(),
