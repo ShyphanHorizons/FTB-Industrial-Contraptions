@@ -17,7 +17,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -289,7 +289,7 @@ public final class FTBICCommands {
 			if (i != null && seen.add(i)) out.add(new ItemStack(i));
 		}
 		for (Item item : BuiltInRegistries.ITEM) {
-			Identifier id = BuiltInRegistries.ITEM.getKey(item);
+			ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
 			if (id != null && FTBIC.MOD_ID.equals(id.getNamespace()) && seen.add(item)) {
 				out.add(new ItemStack(item));
 			}
