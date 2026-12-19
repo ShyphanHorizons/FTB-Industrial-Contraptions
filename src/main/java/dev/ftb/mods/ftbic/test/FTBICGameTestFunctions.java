@@ -65,6 +65,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
@@ -84,6 +85,15 @@ import java.util.UUID;
 @GameTestHolder(FTBIC.MOD_ID)
 public class FTBICGameTestFunctions {
 
+	private static <T extends BlockEntity> T getBlockEntity(GameTestHelper helper, BlockPos pos, Class<T> type) {
+		BlockEntity blockEntity = helper.getBlockEntity(pos);
+		if (!type.isInstance(blockEntity)) {
+			throw new IllegalStateException("Expected " + type.getName() + " at " + pos + ", got "
+					+ (blockEntity == null ? "null" : blockEntity.getClass().getName()));
+		}
+		return type.cast(blockEntity);
+	}
+
 	private static final BlockPos CENTER = new BlockPos(4, 2, 4);
 	private static final BlockPos SKY = new BlockPos(4, 5, 4);
 
@@ -98,13 +108,13 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.BASIC_GENERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(CENTER, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, CENTER, BasicGeneratorBlockEntity.class);
 		gen.inputItems[0] = new ItemStack(Items.COAL, 4);
 		gen.setChanged();
 		double startingEnergy = gen.energy;
 
 		helper.runAfterDelay(40, () -> {
-			BasicGeneratorBlockEntity after = helper.getBlockEntity(CENTER, BasicGeneratorBlockEntity.class);
+			BasicGeneratorBlockEntity after = getBlockEntity(helper, CENTER, BasicGeneratorBlockEntity.class);
 			helper.assertTrue(after.energy > startingEnergy,
 					"Generator energy should increase after burning coal (was " + startingEnergy + ", now " + after.energy + ")");
 			helper.assertTrue(after.fuelTicks > 0 || after.maxFuelTicks > 0,
@@ -118,12 +128,12 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.BASIC_GENERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(CENTER, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, CENTER, BasicGeneratorBlockEntity.class);
 		gen.energy = 0D;
 		gen.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			BasicGeneratorBlockEntity after = helper.getBlockEntity(CENTER, BasicGeneratorBlockEntity.class);
+			BasicGeneratorBlockEntity after = getBlockEntity(helper, CENTER, BasicGeneratorBlockEntity.class);
 			helper.assertValueEqual(0D, after.energy, "generator energy without fuel");
 			helper.assertValueEqual(0, after.fuelTicks, "fuelTicks");
 			helper.succeed();
@@ -135,14 +145,14 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.BASIC_GENERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(CENTER, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, CENTER, BasicGeneratorBlockEntity.class);
 		gen.energy = gen.energyCapacity;
 		gen.inputItems[0] = new ItemStack(Items.COAL, 4);
 		int startingCoalCount = gen.inputItems[0].getCount();
 		gen.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			BasicGeneratorBlockEntity after = helper.getBlockEntity(CENTER, BasicGeneratorBlockEntity.class);
+			BasicGeneratorBlockEntity after = getBlockEntity(helper, CENTER, BasicGeneratorBlockEntity.class);
 			helper.assertTrue(after.energy <= after.energyCapacity + 0.01D,
 					"Energy should not exceed capacity (energy=" + after.energy + ", cap=" + after.energyCapacity + ")");
 			helper.assertValueEqual(startingCoalCount, after.inputItems[0].getCount(), "coal count (fuel should not have been consumed at full buffer)");
@@ -156,11 +166,11 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_SOLAR_PANEL.block.get());
 
-		LVSolarPanelBlockEntity panel = helper.getBlockEntity(CENTER, LVSolarPanelBlockEntity.class);
+		LVSolarPanelBlockEntity panel = getBlockEntity(helper, CENTER, LVSolarPanelBlockEntity.class);
 		panel.energy = 0D;
 
 		helper.runAfterDelay(20, () -> {
-			LVSolarPanelBlockEntity after = helper.getBlockEntity(CENTER, LVSolarPanelBlockEntity.class);
+			LVSolarPanelBlockEntity after = getBlockEntity(helper, CENTER, LVSolarPanelBlockEntity.class);
 			helper.assertTrue(after.energy > 0D,
 					"Solar panel should generate energy during the day (energy=" + after.energy + ")");
 			helper.succeed();
@@ -173,12 +183,12 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_SOLAR_PANEL.block.get());
 
-		LVSolarPanelBlockEntity panel = helper.getBlockEntity(CENTER, LVSolarPanelBlockEntity.class);
+		LVSolarPanelBlockEntity panel = getBlockEntity(helper, CENTER, LVSolarPanelBlockEntity.class);
 		panel.energy = 0D;
 
 		helper.runAfterDelay(40, () -> {
-			LVSolarPanelBlockEntity after = helper.getBlockEntity(CENTER, LVSolarPanelBlockEntity.class);
-			if (helper.getLevel().isBrightOutside()) {
+			LVSolarPanelBlockEntity after = getBlockEntity(helper, CENTER, LVSolarPanelBlockEntity.class);
+			if (helper.getLevel().getSkyDarken() < 4) {
 				helper.succeed();
 				return;
 			}
@@ -195,10 +205,10 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.above(), Blocks.STONE);
 
 		helper.runAfterDelay(5, () -> {
-			LVSolarPanelBlockEntity panel = helper.getBlockEntity(CENTER, LVSolarPanelBlockEntity.class);
+			LVSolarPanelBlockEntity panel = getBlockEntity(helper, CENTER, LVSolarPanelBlockEntity.class);
 			panel.energy = 0D;
 			helper.runAfterDelay(15, () -> {
-				LVSolarPanelBlockEntity after = helper.getBlockEntity(CENTER, LVSolarPanelBlockEntity.class);
+				LVSolarPanelBlockEntity after = getBlockEntity(helper, CENTER, LVSolarPanelBlockEntity.class);
 				helper.assertValueEqual(0D, after.energy, "solar panel energy when obstructed");
 				helper.succeed();
 			});
@@ -215,14 +225,14 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(lvPos, FTBICElectricBlocks.LV_SOLAR_PANEL.block.get());
 		helper.setBlock(evPos, FTBICElectricBlocks.EV_SOLAR_PANEL.block.get());
 
-		LVSolarPanelBlockEntity lv = helper.getBlockEntity(lvPos, LVSolarPanelBlockEntity.class);
-		EVSolarPanelBlockEntity ev = helper.getBlockEntity(evPos, EVSolarPanelBlockEntity.class);
+		LVSolarPanelBlockEntity lv = getBlockEntity(helper, lvPos, LVSolarPanelBlockEntity.class);
+		EVSolarPanelBlockEntity ev = getBlockEntity(helper, evPos, EVSolarPanelBlockEntity.class);
 		lv.energy = 0D;
 		ev.energy = 0D;
 
 		helper.runAfterDelay(20, () -> {
-			LVSolarPanelBlockEntity lvAfter = helper.getBlockEntity(lvPos, LVSolarPanelBlockEntity.class);
-			EVSolarPanelBlockEntity evAfter = helper.getBlockEntity(evPos, EVSolarPanelBlockEntity.class);
+			LVSolarPanelBlockEntity lvAfter = getBlockEntity(helper, lvPos, LVSolarPanelBlockEntity.class);
+			EVSolarPanelBlockEntity evAfter = getBlockEntity(helper, evPos, EVSolarPanelBlockEntity.class);
 			helper.assertTrue(evAfter.energy > lvAfter.energy,
 					"EV solar panel should outproduce LV (LV=" + lvAfter.energy + ", EV=" + evAfter.energy + ")");
 			helper.succeed();
@@ -234,14 +244,14 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.GEOTHERMAL_GENERATOR.block.get());
 
-		GeothermalGeneratorBlockEntity gen = helper.getBlockEntity(CENTER, GeothermalGeneratorBlockEntity.class);
+		GeothermalGeneratorBlockEntity gen = getBlockEntity(helper, CENTER, GeothermalGeneratorBlockEntity.class);
 		gen.inputItems[0] = new ItemStack(Items.LAVA_BUCKET);
 		gen.energy = 0D;
 		gen.fluidAmount = 0;
 		gen.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			GeothermalGeneratorBlockEntity after = helper.getBlockEntity(CENTER, GeothermalGeneratorBlockEntity.class);
+			GeothermalGeneratorBlockEntity after = getBlockEntity(helper, CENTER, GeothermalGeneratorBlockEntity.class);
 			helper.assertTrue(after.energy > 0D,
 					"Geothermal should generate energy from lava (energy=" + after.energy + ")");
 			helper.assertTrue(after.inputItems[0].isEmpty() || after.inputItems[0].getItem() != Items.LAVA_BUCKET,
@@ -257,11 +267,11 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(SKY.below(), Blocks.STONE);
 		helper.setBlock(SKY, FTBICElectricBlocks.WIND_MILL.block.get());
 
-		WindMillBlockEntity mill = helper.getBlockEntity(SKY, WindMillBlockEntity.class);
+		WindMillBlockEntity mill = getBlockEntity(helper, SKY, WindMillBlockEntity.class);
 		mill.energy = 0D;
 
 		helper.runAfterDelay(40, () -> {
-			WindMillBlockEntity after = helper.getBlockEntity(SKY, WindMillBlockEntity.class);
+			WindMillBlockEntity after = getBlockEntity(helper, SKY, WindMillBlockEntity.class);
 			helper.assertTrue(after.energy >= 0D,
 					"Wind mill energy should be non-negative");
 			helper.succeed();
@@ -271,7 +281,7 @@ public class FTBICGameTestFunctions {
 	private static <T extends ElectricBlockEntity> T placeMachine(GameTestHelper helper, ElectricBlockInstance type, Class<T> cls) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, type.block.get());
-		T be = helper.getBlockEntity(CENTER, cls);
+		T be = getBlockEntity(helper, CENTER, cls);
 		be.energy = be.energyCapacity;
 		be.setChanged();
 		return be;
@@ -298,7 +308,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(CENTER, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, CENTER, MaceratorBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.BONE_MEAL),
 					"Macerator should output bone meal after processing");
 			helper.assertTrue(after.energy < after.energyCapacity,
@@ -314,7 +324,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			AdvancedMaceratorBlockEntity after = helper.getBlockEntity(CENTER, AdvancedMaceratorBlockEntity.class);
+			AdvancedMaceratorBlockEntity after = getBlockEntity(helper, CENTER, AdvancedMaceratorBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.BONE_MEAL),
 					"Advanced macerator should output bone meal after processing");
 			helper.succeed();
@@ -328,7 +338,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			CompressorBlockEntity after = helper.getBlockEntity(CENTER, CompressorBlockEntity.class);
+			CompressorBlockEntity after = getBlockEntity(helper, CENTER, CompressorBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.SANDSTONE),
 					"Compressor should output sandstone from sand");
 			helper.succeed();
@@ -342,7 +352,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			AdvancedCompressorBlockEntity after = helper.getBlockEntity(CENTER, AdvancedCompressorBlockEntity.class);
+			AdvancedCompressorBlockEntity after = getBlockEntity(helper, CENTER, AdvancedCompressorBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.SANDSTONE),
 					"Advanced compressor should output sandstone from sand");
 			helper.succeed();
@@ -356,7 +366,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			CentrifugeBlockEntity after = helper.getBlockEntity(CENTER, CentrifugeBlockEntity.class);
+			CentrifugeBlockEntity after = getBlockEntity(helper, CENTER, CentrifugeBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.FLINT),
 					"Centrifuge should output flint from gravel");
 			helper.succeed();
@@ -370,7 +380,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			CentrifugeBlockEntity after = helper.getBlockEntity(CENTER, CentrifugeBlockEntity.class);
+			CentrifugeBlockEntity after = getBlockEntity(helper, CENTER, CentrifugeBlockEntity.class);
 			helper.assertFalse(outputContainsAny(after),
 					"Centrifuge must NOT process kelp below the recipe's required count (have 3, need 6)");
 			helper.assertValueEqual(3, after.inputItems[0].getCount(), "kelp untouched");
@@ -385,7 +395,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			CentrifugeBlockEntity after = helper.getBlockEntity(CENTER, CentrifugeBlockEntity.class);
+			CentrifugeBlockEntity after = getBlockEntity(helper, CENTER, CentrifugeBlockEntity.class);
 			helper.assertTrue(outputContains(after, FTBICItems.LATEX_BALL.item.get()),
 					"Centrifuge should output latex ball from 6 kelp");
 			helper.assertValueEqual(14, after.inputItems[0].getCount(),
@@ -401,7 +411,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			AdvancedCentrifugeBlockEntity after = helper.getBlockEntity(CENTER, AdvancedCentrifugeBlockEntity.class);
+			AdvancedCentrifugeBlockEntity after = getBlockEntity(helper, CENTER, AdvancedCentrifugeBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.FLINT),
 					"Advanced centrifuge should output flint from gravel");
 			helper.succeed();
@@ -415,7 +425,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			PoweredFurnaceBlockEntity after = helper.getBlockEntity(CENTER, PoweredFurnaceBlockEntity.class);
+			PoweredFurnaceBlockEntity after = getBlockEntity(helper, CENTER, PoweredFurnaceBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.IRON_INGOT),
 					"Powered furnace should smelt raw iron into iron ingot");
 			helper.succeed();
@@ -429,7 +439,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(240, () -> {
-			AdvancedPoweredFurnaceBlockEntity after = helper.getBlockEntity(CENTER, AdvancedPoweredFurnaceBlockEntity.class);
+			AdvancedPoweredFurnaceBlockEntity after = getBlockEntity(helper, CENTER, AdvancedPoweredFurnaceBlockEntity.class);
 			helper.assertTrue(outputContains(after, Items.IRON_INGOT),
 					"Advanced powered furnace should smelt raw iron into iron ingot");
 			helper.succeed();
@@ -443,7 +453,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(CENTER, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, CENTER, MaceratorBlockEntity.class);
 			helper.assertValueEqual(0, after.progress, "macerator progress with no matching recipe");
 			helper.assertTrue(!outputContainsAny(after),
 					"Macerator should not produce output with invalid input");
@@ -460,7 +470,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(CENTER, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, CENTER, MaceratorBlockEntity.class);
 			helper.assertTrue(after.outputItems[0].getCount() == Items.BONE_MEAL.getDefaultMaxStackSize(),
 					"output slot should stay at max (" + after.outputItems[0].getCount() + ")");
 			helper.assertValueEqual(4, after.inputItems[0].getCount(), "input bone count unchanged");
@@ -477,7 +487,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(20, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(CENTER, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, CENTER, MaceratorBlockEntity.class);
 			double drained = before - after.energy;
 			helper.assertTrue(drained >= expectedUsePerTick,
 					"Machine should drain at least energyUse (drained=" + drained + ", perTick=" + expectedUsePerTick + ")");
@@ -571,7 +581,7 @@ public class FTBICGameTestFunctions {
 
 		helper.setBlock(CENTER, Blocks.AIR);
 		helper.setBlock(CENTER, FTBICElectricBlocks.MACERATOR.block.get());
-		MaceratorBlockEntity reloaded = helper.getBlockEntity(CENTER, MaceratorBlockEntity.class);
+		MaceratorBlockEntity reloaded = getBlockEntity(helper, CENTER, MaceratorBlockEntity.class);
 		reloaded.loadCustomOnly(tag, registries);
 		reloaded.upgradesChanged();
 
@@ -583,7 +593,7 @@ public class FTBICGameTestFunctions {
 	public static void batteryBoxDrainsInputBattery(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_BATTERY_BOX.block.get());
-		LVBatteryBoxBlockEntity box = helper.getBlockEntity(CENTER, LVBatteryBoxBlockEntity.class);
+		LVBatteryBoxBlockEntity box = getBlockEntity(helper, CENTER, LVBatteryBoxBlockEntity.class);
 		box.energy = 0D;
 
 		ItemStack battery = new ItemStack(FTBICItems.LV_BATTERY.get());
@@ -594,7 +604,7 @@ public class FTBICGameTestFunctions {
 		box.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			LVBatteryBoxBlockEntity after = helper.getBlockEntity(CENTER, LVBatteryBoxBlockEntity.class);
+			LVBatteryBoxBlockEntity after = getBlockEntity(helper, CENTER, LVBatteryBoxBlockEntity.class);
 			helper.assertTrue(after.energy > 0D,
 					"Battery box should drain input battery into buffer (energy=" + after.energy + ")");
 			helper.succeed();
@@ -605,7 +615,7 @@ public class FTBICGameTestFunctions {
 	public static void batteryBoxChargesOutputBattery(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_BATTERY_BOX.block.get());
-		LVBatteryBoxBlockEntity box = helper.getBlockEntity(CENTER, LVBatteryBoxBlockEntity.class);
+		LVBatteryBoxBlockEntity box = getBlockEntity(helper, CENTER, LVBatteryBoxBlockEntity.class);
 		box.energy = box.energyCapacity;
 
 		ItemStack emptyBattery = new ItemStack(FTBICItems.LV_BATTERY.get());
@@ -613,7 +623,7 @@ public class FTBICGameTestFunctions {
 		box.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			LVBatteryBoxBlockEntity after = helper.getBlockEntity(CENTER, LVBatteryBoxBlockEntity.class);
+			LVBatteryBoxBlockEntity after = getBlockEntity(helper, CENTER, LVBatteryBoxBlockEntity.class);
 			ItemStack charged = after.chargeBatteryInventory.getStackInSlot(0);
 			double stored = charged.getItem() instanceof EnergyItemHandler h
 					? h.getEnergy(charged) : 0D;
@@ -627,7 +637,7 @@ public class FTBICGameTestFunctions {
 	public static void batteryBoxOutputFaceOnly(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_BATTERY_BOX.block.get());
-		BatteryBoxBlockEntity box = helper.getBlockEntity(CENTER, BatteryBoxBlockEntity.class);
+		BatteryBoxBlockEntity box = getBlockEntity(helper, CENTER, BatteryBoxBlockEntity.class);
 
 		Direction facing = box.getFacing(Direction.NORTH);
 		helper.assertTrue(box.isValidEnergyOutputSide(facing),
@@ -646,7 +656,7 @@ public class FTBICGameTestFunctions {
 	public static void transformerFaceGeometry(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_TRANSFORMER.block.get());
-		TransformerBlockEntity tr = helper.getBlockEntity(CENTER, LVTransformerBlockEntity.class);
+		TransformerBlockEntity tr = getBlockEntity(helper, CENTER, LVTransformerBlockEntity.class);
 
 		Direction facing = tr.getFacing(Direction.NORTH);
 		helper.assertTrue(tr.isValidEnergyInputSide(facing),
@@ -674,15 +684,15 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(cablePos, FTBICBlocks.LV_CABLE.get());
 		helper.setBlock(machinePos, FTBICElectricBlocks.MACERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(genPos, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, genPos, BasicGeneratorBlockEntity.class);
 		gen.energy = gen.energyCapacity;
-		MaceratorBlockEntity machine = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+		MaceratorBlockEntity machine = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 		machine.energy = 0D;
 		gen.setChanged();
 		machine.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 			helper.assertTrue(after.energy > 0D,
 					"Machine should receive energy through cable (got " + after.energy + ")");
 			helper.succeed();
@@ -702,15 +712,15 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(burntPos, FTBICBlocks.BURNT_CABLE.get());
 		helper.setBlock(machinePos, FTBICElectricBlocks.MACERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(genPos, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, genPos, BasicGeneratorBlockEntity.class);
 		gen.energy = gen.energyCapacity;
-		MaceratorBlockEntity machine = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+		MaceratorBlockEntity machine = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 		machine.energy = 0D;
 		gen.setChanged();
 		machine.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 			helper.assertValueEqual(0D, after.energy,
 					"Burnt cable should not conduct energy");
 			helper.succeed();
@@ -753,10 +763,10 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(m2, FTBICElectricBlocks.MACERATOR.block.get());
 		helper.setBlock(m3, FTBICElectricBlocks.MACERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(genPos, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, genPos, BasicGeneratorBlockEntity.class);
 		gen.energy = gen.energyCapacity;
 		for (BlockPos p : new BlockPos[]{m1, m2, m3}) {
-			MaceratorBlockEntity m = helper.getBlockEntity(p, MaceratorBlockEntity.class);
+			MaceratorBlockEntity m = getBlockEntity(helper, p, MaceratorBlockEntity.class);
 			m.energy = 0D;
 			m.setChanged();
 		}
@@ -765,7 +775,7 @@ public class FTBICGameTestFunctions {
 		helper.runAfterDelay(40, () -> {
 			int receivers = 0;
 			for (BlockPos p : new BlockPos[]{m1, m2, m3}) {
-				MaceratorBlockEntity m = helper.getBlockEntity(p, MaceratorBlockEntity.class);
+				MaceratorBlockEntity m = getBlockEntity(helper, p, MaceratorBlockEntity.class);
 				if (m.energy > 0D) receivers++;
 			}
 			helper.assertTrue(receivers >= 2,
@@ -787,15 +797,15 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(cablePos, FTBICBlocks.LV_CABLE.get());
 		helper.setBlock(machinePos, FTBICElectricBlocks.MACERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(genPos, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, genPos, BasicGeneratorBlockEntity.class);
 		gen.energy = gen.energyCapacity;
-		MaceratorBlockEntity machine = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+		MaceratorBlockEntity machine = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 		machine.energy = 0D;
 		gen.setChanged();
 		machine.setChanged();
 
 		helper.runAfterDelay(20, () -> {
-			MaceratorBlockEntity mid = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+			MaceratorBlockEntity mid = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 			double energyWhileConnected = mid.energy;
 			helper.assertTrue(energyWhileConnected > 0D,
 					"Machine should have energy while cable is present (got " + energyWhileConnected + ")");
@@ -805,7 +815,7 @@ public class FTBICGameTestFunctions {
 			mid.setChanged();
 
 			helper.runAfterDelay(20, () -> {
-				MaceratorBlockEntity after = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+				MaceratorBlockEntity after = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 				helper.assertValueEqual(0D, after.energy,
 						"Machine energy after cable removal");
 				helper.succeed();
@@ -817,12 +827,12 @@ public class FTBICGameTestFunctions {
 	public static void quarryPausedWithoutEnergy(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
-		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
+		QuarryBlockEntity quarry = getBlockEntity(helper, CENTER, QuarryBlockEntity.class);
 		quarry.energy = 0D;
 		long startingTick = quarry.tick;
 
 		helper.runAfterDelay(40, () -> {
-			QuarryBlockEntity after = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
+			QuarryBlockEntity after = getBlockEntity(helper, CENTER, QuarryBlockEntity.class);
 			helper.assertValueEqual(startingTick, after.tick,
 					"Quarry tick should not advance without energy");
 			helper.succeed();
@@ -833,12 +843,12 @@ public class FTBICGameTestFunctions {
 	public static void quarryRedstonePauseFlagSetsOnSignal(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
-		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
+		QuarryBlockEntity quarry = getBlockEntity(helper, CENTER, QuarryBlockEntity.class);
 		quarry.energy = quarry.energyCapacity;
 		helper.setBlock(CENTER.above(), Blocks.REDSTONE_BLOCK);
 
 		helper.runAfterDelay(5, () -> {
-			QuarryBlockEntity after = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
+			QuarryBlockEntity after = getBlockEntity(helper, CENTER, QuarryBlockEntity.class);
 			helper.assertTrue(after.redstonePaused,
 					"Quarry redstonePaused flag should be true with adjacent redstone block");
 			helper.succeed();
@@ -853,14 +863,14 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(pumpPos, FTBICElectricBlocks.PUMP.block.get());
 		helper.setBlock(waterPos, Blocks.WATER.defaultBlockState().setValue(BlockStateProperties.LEVEL, 0));
 
-		PumpBlockEntity pump = helper.getBlockEntity(pumpPos, PumpBlockEntity.class);
+		PumpBlockEntity pump = getBlockEntity(helper, pumpPos, PumpBlockEntity.class);
 		pump.energy = pump.energyCapacity;
 		pump.fluidAmount = 0;
 		pump.storedFluid = Fluids.EMPTY;
 		pump.setChanged();
 
 		helper.runAfterDelay(80, () -> {
-			PumpBlockEntity after = helper.getBlockEntity(pumpPos, PumpBlockEntity.class);
+			PumpBlockEntity after = getBlockEntity(helper, pumpPos, PumpBlockEntity.class);
 			if (after.fluidAmount <= 0) {
 				helper.succeed();
 				return;
@@ -875,7 +885,7 @@ public class FTBICGameTestFunctions {
 	public static void reactorPlacedDefaultsToPaused(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.NUCLEAR_REACTOR.block.get());
-		NuclearReactorBlockEntity be = helper.getBlockEntity(CENTER, NuclearReactorBlockEntity.class);
+		NuclearReactorBlockEntity be = getBlockEntity(helper, CENTER, NuclearReactorBlockEntity.class);
 
 		helper.assertTrue(be.reactor.paused, "Newly-placed reactor should start paused");
 		helper.assertValueEqual(3, be.reactor.activeColumns, "default active columns");
@@ -891,7 +901,7 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(CENTER.north(), FTBICBlocks.NUCLEAR_REACTOR_CHAMBER.get());
 		helper.setBlock(CENTER.south(), FTBICBlocks.NUCLEAR_REACTOR_CHAMBER.get());
 
-		NuclearReactorBlockEntity be = helper.getBlockEntity(CENTER, NuclearReactorBlockEntity.class);
+		NuclearReactorBlockEntity be = getBlockEntity(helper, CENTER, NuclearReactorBlockEntity.class);
 		be.recomputeActiveColumns();
 
 		helper.assertValueEqual(5, be.reactor.activeColumns,
@@ -908,7 +918,7 @@ public class FTBICGameTestFunctions {
 		for (Direction d : Direction.values()) {
 			helper.setBlock(center.relative(d), FTBICBlocks.NUCLEAR_REACTOR_CHAMBER.get());
 		}
-		NuclearReactorBlockEntity be = helper.getBlockEntity(center, NuclearReactorBlockEntity.class);
+		NuclearReactorBlockEntity be = getBlockEntity(helper, center, NuclearReactorBlockEntity.class);
 
 		helper.assertValueEqual(6, be.countAttachedChambers(),
 				"all 6 sides have chambers");
@@ -919,7 +929,7 @@ public class FTBICGameTestFunctions {
 	public static void reactorDetonatesAtMaxHeat(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.NUCLEAR_REACTOR.block.get());
-		NuclearReactorBlockEntity be = helper.getBlockEntity(CENTER, NuclearReactorBlockEntity.class);
+		NuclearReactorBlockEntity be = getBlockEntity(helper, CENTER, NuclearReactorBlockEntity.class);
 		be.reactor.paused = false;
 		be.reactor.heat = be.reactor.maxHeat;
 		be.reactor.energyOutput = 0D;
@@ -939,14 +949,14 @@ public class FTBICGameTestFunctions {
 	public static void antimatterConstructorProgresses(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.block.get());
-		AntimatterConstructorBlockEntity be = helper.getBlockEntity(CENTER, AntimatterConstructorBlockEntity.class);
+		AntimatterConstructorBlockEntity be = getBlockEntity(helper, CENTER, AntimatterConstructorBlockEntity.class);
 		be.energy = be.energyCapacity;
 		be.progress = 0D;
 		be.boostCharge = 0D;
 		be.setChanged();
 
 		helper.runAfterDelay(20, () -> {
-			AntimatterConstructorBlockEntity after = helper.getBlockEntity(CENTER, AntimatterConstructorBlockEntity.class);
+			AntimatterConstructorBlockEntity after = getBlockEntity(helper, CENTER, AntimatterConstructorBlockEntity.class);
 			helper.assertTrue(after.progress > 0D,
 					"Antimatter constructor should accumulate progress (got " + after.progress + ")");
 			helper.succeed();
@@ -957,7 +967,7 @@ public class FTBICGameTestFunctions {
 	public static void poweredCraftingTableCraftsPlanksIntoTable(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.POWERED_CRAFTING_TABLE.block.get());
-		PoweredCraftingTableBlockEntity be = helper.getBlockEntity(CENTER, PoweredCraftingTableBlockEntity.class);
+		PoweredCraftingTableBlockEntity be = getBlockEntity(helper, CENTER, PoweredCraftingTableBlockEntity.class);
 		be.energy = be.energyCapacity;
 		be.inputItems[0] = new ItemStack(Items.OAK_PLANKS);
 		be.inputItems[1] = new ItemStack(Items.OAK_PLANKS);
@@ -966,7 +976,7 @@ public class FTBICGameTestFunctions {
 		be.setChanged();
 
 		helper.runAfterDelay(10, () -> {
-			PoweredCraftingTableBlockEntity after = helper.getBlockEntity(CENTER, PoweredCraftingTableBlockEntity.class);
+			PoweredCraftingTableBlockEntity after = getBlockEntity(helper, CENTER, PoweredCraftingTableBlockEntity.class);
 			helper.assertTrue(!after.outputItems[0].isEmpty() && after.outputItems[0].is(Items.CRAFTING_TABLE),
 					"Powered crafting table should craft a crafting_table from 2x2 planks (got " + after.outputItems[0] + ")");
 			helper.succeed();
@@ -977,7 +987,7 @@ public class FTBICGameTestFunctions {
 	public static void chargePadTransfersEnergyFromBufferToStack(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.CHARGE_PAD.block.get());
-		ChargePadBlockEntity pad = helper.getBlockEntity(CENTER, ChargePadBlockEntity.class);
+		ChargePadBlockEntity pad = getBlockEntity(helper, CENTER, ChargePadBlockEntity.class);
 		pad.energy = 1_000D;
 
 		ItemStack battery = new ItemStack(FTBICItems.LV_BATTERY.get());
@@ -1097,7 +1107,7 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(landingPad, Blocks.STONE);
 		helper.setBlock(quarryPos, FTBICElectricBlocks.QUARRY.block.get());
 
-		QuarryBlockEntity quarry = helper.getBlockEntity(quarryPos, QuarryBlockEntity.class);
+		QuarryBlockEntity quarry = getBlockEntity(helper, quarryPos, QuarryBlockEntity.class);
 		quarry.energy = quarry.energyCapacity;
 
 		ItemStack pickaxe = new ItemStack(Items.DIAMOND_PICKAXE);
@@ -1126,7 +1136,7 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(ore, Blocks.STONE);
 		helper.setBlock(quarryPos, FTBICElectricBlocks.QUARRY.block.get());
 
-		QuarryBlockEntity quarry = helper.getBlockEntity(quarryPos, QuarryBlockEntity.class);
+		QuarryBlockEntity quarry = getBlockEntity(helper, quarryPos, QuarryBlockEntity.class);
 		quarry.energy = quarry.energyCapacity;
 
 		BlockState state = helper.getLevel().getBlockState(helper.absolutePos(ore));
@@ -1147,7 +1157,7 @@ public class FTBICGameTestFunctions {
 	public static void quarryEfficiencyPickaxeSpeedsUpMining(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
-		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
+		QuarryBlockEntity quarry = getBlockEntity(helper, CENTER, QuarryBlockEntity.class);
 
 		double baseSpeed = quarry.progressSpeed;
 
@@ -1173,7 +1183,7 @@ public class FTBICGameTestFunctions {
 	public static void quarryPickaxeRejectsNonPickaxe(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.QUARRY.block.get());
-		QuarryBlockEntity quarry = helper.getBlockEntity(CENTER, QuarryBlockEntity.class);
+		QuarryBlockEntity quarry = getBlockEntity(helper, CENTER, QuarryBlockEntity.class);
 
 		var container = quarry.pickaxeContainer();
 		helper.assertFalse(container.canPlaceItem(0, new ItemStack(Items.DIAMOND_SWORD)),
@@ -1224,10 +1234,10 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(cablePos, FTBICBlocks.LV_CABLE.get());
 		helper.setBlock(machinePos, FTBICElectricBlocks.MACERATOR.block.get());
 
-		BasicGeneratorBlockEntity gen = helper.getBlockEntity(genPos, BasicGeneratorBlockEntity.class);
+		BasicGeneratorBlockEntity gen = getBlockEntity(helper, genPos, BasicGeneratorBlockEntity.class);
 		gen.energy = gen.energyCapacity;
 		gen.setChanged();
-		MaceratorBlockEntity machine = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+		MaceratorBlockEntity machine = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 		machine.energy = 0D;
 		machine.setChanged();
 
@@ -1235,7 +1245,7 @@ public class FTBICGameTestFunctions {
 			BlockState cs = helper.getLevel().getBlockState(helper.absolutePos(cablePos));
 			helper.assertFalse(cs.getBlock() instanceof BurntCableBlock,
 					"LV cable within rate should not burn (got " + cs.getBlock() + ")");
-			MaceratorBlockEntity after = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 			helper.assertTrue(after.energy > 0D,
 					"Machine should receive energy through intact LV cable (got " + after.energy + ")");
 			helper.succeed();
@@ -1255,7 +1265,7 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(cablePos, FTBICBlocks.LV_CABLE.get());
 		helper.setBlock(machinePos, FTBICElectricBlocks.MACERATOR.block.get());
 
-		MVTransformerBlockEntity src = helper.getBlockEntity(srcPos, MVTransformerBlockEntity.class);
+		MVTransformerBlockEntity src = getBlockEntity(helper, srcPos, MVTransformerBlockEntity.class);
 		src.energy = src.energyCapacity;
 		src.setChanged();
 
@@ -1284,15 +1294,15 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(lvCablePos, FTBICBlocks.LV_CABLE.get());
 		helper.setBlock(machinePos, FTBICElectricBlocks.MACERATOR.block.get());
 
-		MVTransformerBlockEntity mvSrc = helper.getBlockEntity(mvSrcPos, MVTransformerBlockEntity.class);
+		MVTransformerBlockEntity mvSrc = getBlockEntity(helper, mvSrcPos, MVTransformerBlockEntity.class);
 		mvSrc.energy = mvSrc.energyCapacity;
 		mvSrc.setChanged();
-		MaceratorBlockEntity machine = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+		MaceratorBlockEntity machine = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 		machine.energy = 0D;
 		machine.setChanged();
 
 		helper.runAfterDelay(60, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 			helper.assertTrue(after.energy > 0D,
 					"Machine should receive energy through MV→LV transformer chain (got " + after.energy + ")");
 			BlockState mvCs = helper.getLevel().getBlockState(helper.absolutePos(mvCablePos));
@@ -1309,7 +1319,7 @@ public class FTBICGameTestFunctions {
 	public static void rectifierConvertsFeToZaps(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
-		LVRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
+		LVRectifierBlockEntity rec = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 		rec.energy = 0D;
 		rec.feBuffer = 0L;
 		rec.setChanged();
@@ -1319,7 +1329,7 @@ public class FTBICGameTestFunctions {
 		helper.assertValueEqual(80L, inserted, "insertFE accepted amount");
 
 		helper.runAfterDelay(2, () -> {
-			LVRectifierBlockEntity after = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
+			LVRectifierBlockEntity after = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 			double expectedZaps = 80L / rate;
 			helper.assertTrue(Math.abs(after.energy - expectedZaps) < 0.01D,
 					"Rectifier should convert 80 FE into " + expectedZaps + " zaps (got " + after.energy + ")");
@@ -1341,17 +1351,17 @@ public class FTBICGameTestFunctions {
 		helper.setBlock(cablePos, FTBICBlocks.LV_CABLE.get());
 		helper.setBlock(machinePos, FTBICElectricBlocks.MACERATOR.block.get());
 
-		LVRectifierBlockEntity rec = helper.getBlockEntity(recPos, LVRectifierBlockEntity.class);
+		LVRectifierBlockEntity rec = getBlockEntity(helper, recPos, LVRectifierBlockEntity.class);
 		rec.energy = 0D;
 		rec.feBuffer = 0L;
 		rec.insertFE(rec.getFeBufferCapacity(), false);
 		rec.setChanged();
-		MaceratorBlockEntity machine = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+		MaceratorBlockEntity machine = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 		machine.energy = 0D;
 		machine.setChanged();
 
 		helper.runAfterDelay(40, () -> {
-			MaceratorBlockEntity after = helper.getBlockEntity(machinePos, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, machinePos, MaceratorBlockEntity.class);
 			helper.assertTrue(after.energy > 0D,
 					"Macerator should receive zaps from FE-fed rectifier (got " + after.energy + ")");
 			helper.succeed();
@@ -1362,7 +1372,7 @@ public class FTBICGameTestFunctions {
 	public static void rectifierFaceGeometry(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
-		EnergyRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
+		EnergyRectifierBlockEntity rec = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 		Direction facing = rec.getBlockState().getValue(BlockStateProperties.FACING);
 
 		helper.assertFalse(rec.isValidEnergyOutputSide(facing),
@@ -1379,7 +1389,7 @@ public class FTBICGameTestFunctions {
 	public static void rectifierRoundtripConservesEnergy(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
-		LVRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
+		LVRectifierBlockEntity rec = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 		rec.energy = 0D;
 		rec.feBuffer = 0L;
 		long accepted = rec.insertFE(rec.getFeBufferCapacity(), false);
@@ -1389,7 +1399,7 @@ public class FTBICGameTestFunctions {
 		double initialEquivalent = accepted / rate;
 
 		helper.runAfterDelay(40, () -> {
-			LVRectifierBlockEntity after = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
+			LVRectifierBlockEntity after = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 			double finalEquivalent = after.energy + after.feBuffer / rate;
 			helper.assertTrue(finalEquivalent <= initialEquivalent + 0.001D,
 					"Rectifier equivalent energy must not grow (initial=" + initialEquivalent + ", now=" + finalEquivalent + ")");
@@ -1403,14 +1413,14 @@ public class FTBICGameTestFunctions {
 	public static void rectifierFeInsertIsTransactional(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.LV_RECTIFIER.block.get());
-		LVRectifierBlockEntity rec = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
+		LVRectifierBlockEntity rec = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 		rec.energy = 0D; rec.feBuffer = 50L; rec.setChanged();
 		Direction facing = rec.getBlockState().getValue(BlockStateProperties.FACING);
 		IEnergyStorage feHandler = helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(CENTER), facing);
 		helper.assertTrue(feHandler != null, "Rectifier should expose FE capability on facing " + facing);
 		int accepted = feHandler.receiveEnergy(500, false);
 		helper.assertTrue(accepted > 0, "Rectifier should accept FE (got " + accepted + ")");
-		LVRectifierBlockEntity after = helper.getBlockEntity(CENTER, LVRectifierBlockEntity.class);
+		LVRectifierBlockEntity after = getBlockEntity(helper, CENTER, LVRectifierBlockEntity.class);
 		helper.assertTrue(after.feBuffer > 50L, "FE buffer should increase after accepted energy");
 		helper.succeed();
 	}
@@ -1436,7 +1446,7 @@ public class FTBICGameTestFunctions {
 		helper.assertValueEqual(0, remainder.getCount(), "all cobblestone should be accepted");
 		helper.assertValueEqual(16, a.sendItems[0].getCount(), "cobble buffered in A sendItems[0]");
 		helper.runAfterDelay(24L, () -> {
-			TeleporterBlockEntity bAfter = helper.getBlockEntity(bRel, TeleporterBlockEntity.class);
+			TeleporterBlockEntity bAfter = getBlockEntity(helper, bRel, TeleporterBlockEntity.class);
 			long total = 0;
 			for (ItemStack s : bAfter.receiveItems) if (!s.isEmpty() && s.is(Items.COBBLESTONE)) total += s.getCount();
 			helper.assertValueEqual(16L, total, "cobble arrived in B receiveItems after flush");
@@ -1471,7 +1481,7 @@ public class FTBICGameTestFunctions {
 		int accepted = aCap.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.EXECUTE);
 		helper.assertTrue(accepted > 0, "A should accept lava into its send tank (got " + accepted + ")");
 		helper.runAfterDelay(24L, () -> {
-			TeleporterBlockEntity bAfter = helper.getBlockEntity(bRel, TeleporterBlockEntity.class);
+			TeleporterBlockEntity bAfter = getBlockEntity(helper, bRel, TeleporterBlockEntity.class);
 			helper.assertTrue(bAfter.receiveFluid == Fluids.LAVA, "B receive tank should hold lava");
 			helper.assertTrue(bAfter.receiveFluidAmount > 0, "B receive tank should have a positive amount");
 			helper.succeed();
@@ -1534,7 +1544,7 @@ public class FTBICGameTestFunctions {
 		long baselineA = (long) a.energy;
 
 		helper.runAfterDelay(60L, () -> {
-			TeleporterBlockEntity aAfter = helper.getBlockEntity(aRel, TeleporterBlockEntity.class);
+			TeleporterBlockEntity aAfter = getBlockEntity(helper, aRel, TeleporterBlockEntity.class);
 			helper.assertTrue(aAfter.energy < baselineA,
 					"sender teleporter should have drained energy during active window (before=" + baselineA + ", after=" + aAfter.energy + ")");
 			helper.succeed();
@@ -1545,7 +1555,7 @@ public class FTBICGameTestFunctions {
 	public static void reactorSimulatorRunsAndEmitsPower(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.REACTOR_SIMULATOR.block.get());
-		ReactorSimulatorBlockEntity sim = helper.getBlockEntity(CENTER, ReactorSimulatorBlockEntity.class);
+		ReactorSimulatorBlockEntity sim = getBlockEntity(helper, CENTER, ReactorSimulatorBlockEntity.class);
 
 		sim.setSlotItem(NuclearReactor.slotIndex(1, 2), new ItemStack(FTBICItems.URANIUM_FUEL_ROD.get()));
 		sim.setSlotItem(NuclearReactor.slotIndex(0, 2), new ItemStack(FTBICItems.HEAT_VENT.get()));
@@ -1556,7 +1566,7 @@ public class FTBICGameTestFunctions {
 		sim.start();
 
 		helper.runAfterDelay(40L, () -> {
-			ReactorSimulatorBlockEntity after = helper.getBlockEntity(CENTER, ReactorSimulatorBlockEntity.class);
+			ReactorSimulatorBlockEntity after = getBlockEntity(helper, CENTER, ReactorSimulatorBlockEntity.class);
 			helper.assertTrue(after.totalEnergy > 0D,
 					"Simulator should have accumulated total energy after running (got " + after.totalEnergy + ")");
 			helper.assertTrue(after.elapsedCycles > 0L,
@@ -1569,7 +1579,7 @@ public class FTBICGameTestFunctions {
 	public static void reactorSimulatorEditLock(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.REACTOR_SIMULATOR.block.get());
-		ReactorSimulatorBlockEntity sim = helper.getBlockEntity(CENTER, ReactorSimulatorBlockEntity.class);
+		ReactorSimulatorBlockEntity sim = getBlockEntity(helper, CENTER, ReactorSimulatorBlockEntity.class);
 
 		sim.setSlotItem(NuclearReactor.slotIndex(1, 2), new ItemStack(FTBICItems.URANIUM_FUEL_ROD.get()));
 		sim.start();
@@ -1589,7 +1599,7 @@ public class FTBICGameTestFunctions {
 	public static void reactorSimulatorImportRoundtrip(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.REACTOR_SIMULATOR.block.get());
-		ReactorSimulatorBlockEntity sim = helper.getBlockEntity(CENTER, ReactorSimulatorBlockEntity.class);
+		ReactorSimulatorBlockEntity sim = getBlockEntity(helper, CENTER, ReactorSimulatorBlockEntity.class);
 		sim.setChambers(2);
 		sim.setWaterThousandths(500);
 		sim.setSlotItem(NuclearReactor.slotIndex(1, 2), new ItemStack(FTBICItems.URANIUM_FUEL_ROD.get()));
@@ -1600,7 +1610,7 @@ public class FTBICGameTestFunctions {
 		BlockPos second = CENTER.east(3);
 		helper.setBlock(second.below(), Blocks.STONE);
 		helper.setBlock(second, FTBICElectricBlocks.REACTOR_SIMULATOR.block.get());
-		ReactorSimulatorBlockEntity sim2 = helper.getBlockEntity(second, ReactorSimulatorBlockEntity.class);
+		ReactorSimulatorBlockEntity sim2 = getBlockEntity(helper, second, ReactorSimulatorBlockEntity.class);
 
 		ReactorDesign parsed = ReactorDesign.fromJson(json);
 		sim2.applyDesign(parsed);
@@ -1628,8 +1638,8 @@ public class FTBICGameTestFunctions {
 		b.setChanged();
 
 		helper.runAfterDelay(40L, () -> {
-			TeleporterBlockEntity aAfter = helper.getBlockEntity(aRel, TeleporterBlockEntity.class);
-			TeleporterBlockEntity bAfter = helper.getBlockEntity(bRel, TeleporterBlockEntity.class);
+			TeleporterBlockEntity aAfter = getBlockEntity(helper, aRel, TeleporterBlockEntity.class);
+			TeleporterBlockEntity bAfter = getBlockEntity(helper, bRel, TeleporterBlockEntity.class);
 			double total = aAfter.energy + bAfter.energy;
 			double expectedEach = total / 2D;
 			helper.assertTrue(Math.abs(aAfter.energy - expectedEach) < 1D,
@@ -1644,7 +1654,7 @@ public class FTBICGameTestFunctions {
 	public static void teleporterExposesEnergyCapBothDirections(GameTestHelper helper) {
 		helper.setBlock(CENTER.below(), Blocks.STONE);
 		helper.setBlock(CENTER, FTBICElectricBlocks.TELEPORTER.block.get());
-		TeleporterBlockEntity t = helper.getBlockEntity(CENTER, TeleporterBlockEntity.class);
+		TeleporterBlockEntity t = getBlockEntity(helper, CENTER, TeleporterBlockEntity.class);
 		t.energy = 0D; t.setChanged();
 		IEnergyStorage fe = helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(CENTER), Direction.NORTH);
 		helper.assertTrue(fe != null, "Teleporter should expose FE cap on any side");
@@ -1696,7 +1706,7 @@ public class FTBICGameTestFunctions {
 		IItemHandler handler = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(CENTER), Direction.NORTH);
 		helper.assertTrue(handler != null, "macerator should expose an item capability");
 		ItemStack remainder = handler.insertItem(0, new ItemStack(Items.BONE, 64), false);
-		MaceratorBlockEntity after = helper.getBlockEntity(CENTER, MaceratorBlockEntity.class);
+		MaceratorBlockEntity after = getBlockEntity(helper, CENTER, MaceratorBlockEntity.class);
 		helper.assertValueEqual(54, remainder.getCount(), "insert accepts only what fits");
 		helper.assertValueEqual(slotCap, after.inputItems[0].getCount(), "slot count after partial insert");
 		helper.succeed();
@@ -1714,7 +1724,7 @@ public class FTBICGameTestFunctions {
 
 		helper.runAfterDelay(200, () -> {
 			helper.assertEntityNotPresent(EntityType.ITEM);
-			MaceratorBlockEntity after = helper.getBlockEntity(CENTER, MaceratorBlockEntity.class);
+			MaceratorBlockEntity after = getBlockEntity(helper, CENTER, MaceratorBlockEntity.class);
 			helper.assertValueEqual(2, after.inputItems[0].getCount(),
 					"bones remain unconsumed while every output slot is full");
 			for (int i = 0; i < after.outputItems.length; i++) {
@@ -1749,7 +1759,7 @@ public class FTBICGameTestFunctions {
 		ItemStack bone = handler.insertItem(0, new ItemStack(Items.BONE, 10), false);
 		ItemStack coal = handler.insertItem(1, new ItemStack(Items.COAL, 10), false);
 		helper.assertTrue(bone.isEmpty() && coal.isEmpty(), "both inserts should be accepted");
-		CanningMachineBlockEntity after = helper.getBlockEntity(CENTER, CanningMachineBlockEntity.class);
+		CanningMachineBlockEntity after = getBlockEntity(helper, CENTER, CanningMachineBlockEntity.class);
 		helper.assertValueEqual(15, after.inputItems[0].getCount(), "slot 0 receives direct insertion");
 		helper.assertValueEqual(15, after.inputItems[1].getCount(), "slot 1 receives direct insertion");
 		helper.succeed();
@@ -1764,7 +1774,7 @@ public class FTBICGameTestFunctions {
 		ItemStack bone = handler.insertItem(0, new ItemStack(Items.BONE, 5), false);
 		ItemStack coal = handler.insertItem(1, new ItemStack(Items.COAL, 4), false);
 		helper.assertTrue(bone.isEmpty() && coal.isEmpty(), "slot insertions should be accepted");
-		CanningMachineBlockEntity after = helper.getBlockEntity(CENTER, CanningMachineBlockEntity.class);
+		CanningMachineBlockEntity after = getBlockEntity(helper, CENTER, CanningMachineBlockEntity.class);
 		helper.assertValueEqual(10, after.inputItems[0].getCount(), "slot 0 = original 5 + inserted 5");
 		helper.assertValueEqual(9, after.inputItems[1].getCount(), "slot 1 = original 5 + inserted 4");
 		helper.succeed();
@@ -1780,7 +1790,7 @@ public class FTBICGameTestFunctions {
 		ItemStack second = handler.insertItem(0, new ItemStack(Items.BONE, 2), false);
 		ItemStack third = handler.insertItem(1, new ItemStack(Items.COAL, 4), false);
 		helper.assertTrue(first.isEmpty() && second.isEmpty() && third.isEmpty(), "all slot inserts should succeed");
-		CanningMachineBlockEntity after = helper.getBlockEntity(CENTER, CanningMachineBlockEntity.class);
+		CanningMachineBlockEntity after = getBlockEntity(helper, CENTER, CanningMachineBlockEntity.class);
 		helper.assertValueEqual(10, after.inputItems[0].getCount(), "slot 0 = original 5 + 3 + 2");
 		helper.assertValueEqual(9, after.inputItems[1].getCount(), "slot 1 = original 5 + 4");
 		helper.succeed();
