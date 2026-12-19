@@ -14,14 +14,14 @@ import dev.ftb.mods.ftbic.util.EnergyArmorMaterial;
 import dev.ftb.mods.ftbic.util.EnergyTier;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.equipment.ArmorMaterials;
-import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -35,7 +35,7 @@ public interface FTBICItems {
 	DeferredRegister.Items REGISTRY = DeferredRegister.createItems(FTBIC.MOD_ID);
 	List<MaterialItem> MATERIALS = new ArrayList<>();
 
-	static Item.Properties props(Identifier name) {
+	static Item.Properties props(ResourceLocation name) {
 		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name));
 	}
 
@@ -185,30 +185,30 @@ public interface FTBICItems {
 			new MechanicalElytraItem(props(name)
 					.component(DataComponents.GLIDER, Unit.INSTANCE)
 					.humanoidArmor(ArmorMaterials.IRON,
-							ArmorType.CHESTPLATE)));
+							ArmorItem.Type.CHESTPLATE)));
 	DeferredItem<Item> CARBON_HELMET = REGISTRY.register("carbon_helmet", name ->
 			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorType.HELMET), EnergyArmorMaterial.CARBON, EquipmentSlot.HEAD));
+					ArmorItem.Type.HELMET), EnergyArmorMaterial.CARBON, EquipmentSlot.HEAD));
 	DeferredItem<Item> CARBON_CHESTPLATE = REGISTRY.register("carbon_chestplate", name ->
 			new EnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorType.CHESTPLATE), EnergyArmorMaterial.CARBON));
+					ArmorItem.Type.CHESTPLATE), EnergyArmorMaterial.CARBON));
 	DeferredItem<Item> CARBON_LEGGINGS = REGISTRY.register("carbon_leggings", name ->
 			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorType.LEGGINGS), EnergyArmorMaterial.CARBON, EquipmentSlot.LEGS));
+					ArmorItem.Type.LEGGINGS), EnergyArmorMaterial.CARBON, EquipmentSlot.LEGS));
 	DeferredItem<Item> CARBON_BOOTS = REGISTRY.register("carbon_boots", name ->
 			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorType.BOOTS), EnergyArmorMaterial.CARBON, EquipmentSlot.FEET));
+					ArmorItem.Type.BOOTS), EnergyArmorMaterial.CARBON, EquipmentSlot.FEET));
 	DeferredItem<Item> QUANTUM_HELMET = REGISTRY.register("quantum_helmet", name ->
 			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorType.HELMET), EnergyArmorMaterial.QUANTUM, EquipmentSlot.HEAD));
+					ArmorItem.Type.HELMET), EnergyArmorMaterial.QUANTUM, EquipmentSlot.HEAD));
 	DeferredItem<Item> QUANTUM_CHESTPLATE = REGISTRY.register("quantum_chestplate", name ->
 			new EnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorType.CHESTPLATE), EnergyArmorMaterial.QUANTUM));
+					ArmorItem.Type.CHESTPLATE), EnergyArmorMaterial.QUANTUM));
 	DeferredItem<Item> QUANTUM_LEGGINGS = REGISTRY.register("quantum_leggings", name ->
 			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorType.LEGGINGS), EnergyArmorMaterial.QUANTUM, EquipmentSlot.LEGS));
+					ArmorItem.Type.LEGGINGS), EnergyArmorMaterial.QUANTUM, EquipmentSlot.LEGS));
 	DeferredItem<Item> QUANTUM_BOOTS = REGISTRY.register("quantum_boots", name ->
 			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorType.BOOTS), EnergyArmorMaterial.QUANTUM, EquipmentSlot.FEET));
+					ArmorItem.Type.BOOTS), EnergyArmorMaterial.QUANTUM, EquipmentSlot.FEET));
 	DeferredItem<Item> NUKE_ARROW = REGISTRY.register("nuke_arrow", name -> new NukeArrowItem(props(name)));
 }
