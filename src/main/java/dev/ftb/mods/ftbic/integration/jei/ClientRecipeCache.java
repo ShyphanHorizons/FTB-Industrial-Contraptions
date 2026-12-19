@@ -63,7 +63,7 @@ public final class ClientRecipeCache {
 						&& (!machineRecipe.isVisibleJEI() || !hasResolvableInputs(machineRecipe))) {
 					continue;
 				}
-				RecipeType<?> jeiType = toJeiType(recipe);
+				RecipeType<?> jeiType = toJeiType(recipe.getType());
 				if (jeiType != null) {
 					CACHE.computeIfAbsent(jeiType, key -> new ArrayList<>()).add(recipe);
 				}
@@ -72,7 +72,7 @@ public final class ClientRecipeCache {
 		pushToJei();
 	}
 
-	public static synchronized void showRecipesForType(net.minecraft.world.item.crafting.RecipeType<?> vanillaType) {
+	public static synchronized void showRecipesForType(net.minecraft.world.item.crafting.RecipeType<?> recipeType) {
 		showRecipesForTypes(List.of(vanillaType));
 	}
 
@@ -81,7 +81,7 @@ public final class ClientRecipeCache {
 		runtime.getIngredientFilter().setFilterText(text);
 	}
 
-	public static synchronized void showRecipesForTypes(List<net.minecraft.world.item.crafting.RecipeType<?>> vanillaTypes) {
+	public static synchronized void showRecipesForTypes(List<net.minecraft.world.item.crafting.RecipeType<?>> recipeTypes) {
 		if (runtime == null) return;
 		List<RecipeType<?>> jeiTypes = new ArrayList<>();
 		for (net.minecraft.world.item.crafting.RecipeType<?> type : vanillaTypes) {
@@ -91,8 +91,8 @@ public final class ClientRecipeCache {
 		if (!jeiTypes.isEmpty()) runtime.getRecipesGui().showTypes(jeiTypes);
 	}
 
-	private static RecipeType<?> toJeiType(Recipe<?> recipe) {
-		var id = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+	private static RecipeType<?> toJeiType(net.minecraft.world.item.crafting.RecipeType<?> type) {
+		var id = BuiltInRegistries.RECIPE_TYPE.getKey(type);
 		if (id == null) return null;
 
 		if (id.getNamespace().equals(FTBIC.MOD_ID)) {

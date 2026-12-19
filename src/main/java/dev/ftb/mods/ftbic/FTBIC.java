@@ -5,6 +5,7 @@ import dev.ftb.mods.ftbic.block.FTBICBlocks;
 import dev.ftb.mods.ftbic.block.FTBICElectricBlocks;
 import dev.ftb.mods.ftbic.block.entity.FTBICBlockEntities;
 import dev.ftb.mods.ftbic.entity.FTBICEntities;
+import dev.ftb.mods.ftbic.item.FTBICArmorMaterials;
 import dev.ftb.mods.ftbic.item.FTBICItems;
 import dev.ftb.mods.ftbic.recipe.FTBICRecipes;
 import dev.ftb.mods.ftbic.registry.ModCreativeTabs;
@@ -36,6 +37,7 @@ public class FTBIC {
 		ModDataComponents.DATA_COMPONENTS.register(eventBus);
 		ModCreativeTabs.TABS.register(eventBus);
 		FTBICBlocks.REGISTRY.register(eventBus);
+		FTBICArmorMaterials.REGISTRY.register(eventBus);
 		FTBICItems.REGISTRY.register(eventBus);
 		FTBICBlockEntities.REGISTRY.register(eventBus);
 		FTBICSounds.REGISTRY.register(eventBus);

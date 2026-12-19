@@ -4,25 +4,29 @@ import dev.ftb.mods.ftbic.FTBICConfig;
 import dev.ftb.mods.ftbic.util.EnergyArmorMaterial;
 import dev.ftb.mods.ftbic.util.EnergyItemHandler;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Equipable;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+
 import java.util.List;
 
-
-public class EnergyArmorItem extends Item implements EnergyItemHandler, Equipable {
+public class EnergyArmorItem extends ArmorItem implements EnergyItemHandler {
 	public final EnergyArmorMaterial material;
 
-	public EnergyArmorItem(Properties props, EnergyArmorMaterial material) {
-		super(props.stacksTo(1));
+	public EnergyArmorItem(Properties props, EnergyArmorMaterial material, Holder<ArmorMaterial> armorMaterial) {
+		super(armorMaterial, ArmorItem.Type.CHESTPLATE, props.stacksTo(1));
 		this.material = material;
 	}
 
 	@Override
-	public EquipmentSlot getEquipmentSlot() { return EquipmentSlot.CHEST; }
+	public EquipmentSlot getEquipmentSlot() {
+		return EquipmentSlot.CHEST;
+	}
 
 	public EnergyArmorMaterial getMaterial() {
 		return material;
@@ -52,7 +56,7 @@ public class EnergyArmorItem extends Item implements EnergyItemHandler, Equipabl
 		double energy = getEnergy(stack);
 		double cap = getEnergyCapacity(stack);
 		tooltip.add(Component.translatable("item.ftbic.tooltip.energy",
-						EnergyItemHandler.formatEnergy(energy), EnergyItemHandler.formatEnergy(cap))
+					EnergyItemHandler.formatEnergy(energy), EnergyItemHandler.formatEnergy(cap))
 				.withStyle(ChatFormatting.GRAY));
 	}
 }

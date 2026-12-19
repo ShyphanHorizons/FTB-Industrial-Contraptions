@@ -2,6 +2,7 @@ package dev.ftb.mods.ftbic.item;
 
 import dev.ftb.mods.ftbic.FTBIC;
 import dev.ftb.mods.ftbic.FTBICConfig;
+import dev.ftb.mods.ftbic.item.FTBICArmorMaterials;
 import dev.ftb.mods.ftbic.block.ElectricBlockInstance;
 import dev.ftb.mods.ftbic.block.FTBICBlocks;
 import dev.ftb.mods.ftbic.item.reactor.CoolantItem;
@@ -178,20 +179,20 @@ public interface FTBICItems {
 	DeferredItem<Item> MECHANICAL_ELYTRA = REGISTRY.register("mechanical_elytra", name ->
 			new MechanicalElytraItem(props(name)));
 	DeferredItem<Item> CARBON_HELMET = REGISTRY.register("carbon_helmet", name ->
-			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.HEAD));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.HEAD, FTBICArmorMaterials.CARBON));
 	DeferredItem<Item> CARBON_CHESTPLATE = REGISTRY.register("carbon_chestplate", name ->
-			new EnergyArmorItem(props(name), EnergyArmorMaterial.CARBON));
+			new EnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, FTBICArmorMaterials.CARBON));
 	DeferredItem<Item> CARBON_LEGGINGS = REGISTRY.register("carbon_leggings", name ->
-			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.LEGS));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.LEGS, FTBICArmorMaterials.CARBON));
 	DeferredItem<Item> CARBON_BOOTS = REGISTRY.register("carbon_boots", name ->
-			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.FEET));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.FEET, FTBICArmorMaterials.CARBON));
 	DeferredItem<Item> QUANTUM_HELMET = REGISTRY.register("quantum_helmet", name ->
-			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.HEAD));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.HEAD, FTBICArmorMaterials.QUANTUM));
 	DeferredItem<Item> QUANTUM_CHESTPLATE = REGISTRY.register("quantum_chestplate", name ->
-			new EnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM));
+			new EnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, FTBICArmorMaterials.QUANTUM));
 	DeferredItem<Item> QUANTUM_LEGGINGS = REGISTRY.register("quantum_leggings", name ->
-			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.LEGS));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.LEGS, FTBICArmorMaterials.QUANTUM));
 	DeferredItem<Item> QUANTUM_BOOTS = REGISTRY.register("quantum_boots", name ->
-			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.FEET));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.FEET, FTBICArmorMaterials.QUANTUM));
 	DeferredItem<Item> NUKE_ARROW = REGISTRY.register("nuke_arrow", name -> new NukeArrowItem(props(name)));
 }
