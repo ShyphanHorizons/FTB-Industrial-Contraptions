@@ -1,6 +1,7 @@
 {
+  "replace": false,
   "values": [
-    "ftbic:carbon_chestplate",
-    "ftbic:quantum_chestplate"
+    "gravisuitcontra:gravitation_chestplate",
+    "gravisuitcontra:advanced_carbon_chestplate"
   ]
 }

@@ -17,9 +17,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-public class NuclearReactorChamberBlock extends Block {
+public class NuclearReactorChamberBlock extends Block implements SprayPaintable {
 	public NuclearReactorChamberBlock(BlockBehaviour.Properties props) {
 		super(props.strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops());
+		registerDefaultState(defaultBlockState().setValue(SprayPaintable.COLOR, net.minecraft.world.item.DyeColor.WHITE));
+	}
+
+	@Override
+	protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+		builder.add(SprayPaintable.COLOR);
 	}
 
 	@Override

@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -25,6 +26,10 @@ public class CableBlock extends BaseCableBlock {
 	public CableBlock(BlockBehaviour.Properties props, EnergyTier tier, int border) {
 		super(props, border);
 		this.tier = tier;
+		DyeColor defaultColor = tier == EnergyTier.IV ? DyeColor.WHITE : DyeColor.BLACK;
+		registerDefaultState(defaultBlockState()
+				.setValue(SprayPaintable.COLOR, defaultColor)
+				.setValue(SprayPaintable.PAINTED, false));
 	}
 
 	public BlockState getBurntState(BlockState state) {

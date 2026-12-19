@@ -1,32 +1,482 @@
 {
   "variants": {
-    "facing=east,lit=false": {
+    "facing=east,lit=false,color=white": {
       "model": "ftbic:block/iron_furnace_off",
       "y": 90
     },
-    "facing=east,lit=true": {
+    "facing=east,lit=false,color=orange": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=magenta": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=yellow": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=lime": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=pink": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=gray": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=cyan": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=purple": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=blue": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=brown": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=green": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=red": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=false,color=black": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 90
+    },
+    "facing=east,lit=true,color=white": {
       "model": "ftbic:block/iron_furnace_on",
       "y": 90
     },
-    "facing=north,lit=false": {
+    "facing=east,lit=true,color=orange": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=magenta": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=yellow": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=lime": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=pink": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=gray": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=cyan": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=purple": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=blue": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=brown": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=green": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=red": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=east,lit=true,color=black": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 90
+    },
+    "facing=north,lit=false,color=white": {
       "model": "ftbic:block/iron_furnace_off"
     },
-    "facing=north,lit=true": {
+    "facing=north,lit=false,color=orange": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=magenta": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=yellow": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=lime": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=pink": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=gray": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=cyan": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=purple": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=blue": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=brown": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=green": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=red": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=false,color=black": {
+      "model": "ftbic:block/iron_furnace_off"
+    },
+    "facing=north,lit=true,color=white": {
       "model": "ftbic:block/iron_furnace_on"
     },
-    "facing=south,lit=false": {
+    "facing=north,lit=true,color=orange": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=magenta": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=yellow": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=lime": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=pink": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=gray": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=cyan": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=purple": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=blue": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=brown": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=green": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=red": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=north,lit=true,color=black": {
+      "model": "ftbic:block/iron_furnace_on"
+    },
+    "facing=south,lit=false,color=white": {
       "model": "ftbic:block/iron_furnace_off",
       "y": 180
     },
-    "facing=south,lit=true": {
+    "facing=south,lit=false,color=orange": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=magenta": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=yellow": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=lime": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=pink": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=gray": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=cyan": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=purple": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=blue": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=brown": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=green": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=red": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=false,color=black": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 180
+    },
+    "facing=south,lit=true,color=white": {
       "model": "ftbic:block/iron_furnace_on",
       "y": 180
     },
-    "facing=west,lit=false": {
+    "facing=south,lit=true,color=orange": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=magenta": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=yellow": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=lime": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=pink": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=gray": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=cyan": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=purple": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=blue": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=brown": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=green": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=red": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=south,lit=true,color=black": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 180
+    },
+    "facing=west,lit=false,color=white": {
       "model": "ftbic:block/iron_furnace_off",
       "y": 270
     },
-    "facing=west,lit=true": {
+    "facing=west,lit=false,color=orange": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=magenta": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=yellow": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=lime": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=pink": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=gray": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=cyan": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=purple": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=blue": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=brown": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=green": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=red": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=false,color=black": {
+      "model": "ftbic:block/iron_furnace_off",
+      "y": 270
+    },
+    "facing=west,lit=true,color=white": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=orange": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=magenta": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=light_blue": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=yellow": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=lime": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=pink": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=gray": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=light_gray": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=cyan": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=purple": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=blue": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=brown": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=green": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=red": {
+      "model": "ftbic:block/iron_furnace_on",
+      "y": 270
+    },
+    "facing=west,lit=true,color=black": {
       "model": "ftbic:block/iron_furnace_on",
       "y": 270
     }

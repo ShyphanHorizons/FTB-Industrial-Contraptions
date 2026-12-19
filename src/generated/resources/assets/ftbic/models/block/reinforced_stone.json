@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "ftbic:block/tinted_cube_all",
   "textures": {
     "all": "ftbic:block/reinforced_stone"
   }

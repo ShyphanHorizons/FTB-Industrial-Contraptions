@@ -15,9 +15,16 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-public class IronFurnaceBlock extends FurnaceBlock {
+public class IronFurnaceBlock extends FurnaceBlock implements SprayPaintable {
 	public IronFurnaceBlock(BlockBehaviour.Properties props) {
 		super(props.requiresCorrectToolForDrops().strength(3.5F).lightLevel(v -> v.getValue(LIT) ? 13 : 0));
+		registerDefaultState(defaultBlockState().setValue(SprayPaintable.COLOR, net.minecraft.world.item.DyeColor.WHITE));
+	}
+
+	@Override
+	protected void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+		super.createBlockStateDefinition(builder);
+		builder.add(SprayPaintable.COLOR);
 	}
 
 	@Override

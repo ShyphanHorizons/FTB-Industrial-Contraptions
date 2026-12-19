@@ -28,11 +28,11 @@ public interface FTBICBlocks {
 	DeferredBlock<ReinforcedGlassBlock> REINFORCED_GLASS = REGISTRY.register("reinforced_glass",
 			name -> new ReinforcedGlassBlock(props(name).sound(SoundType.GLASS).strength(10F, 10_000_000_000F).requiresCorrectToolForDrops().noOcclusion()));
 
-	DeferredBlock<Block> MACHINE_BLOCK = REGISTRY.register("machine_block",
-			name -> new Block(props(name).sound(SoundType.METAL).strength(5F, 6F).requiresCorrectToolForDrops()));
+	DeferredBlock<SprayPaintableBlock> MACHINE_BLOCK = REGISTRY.register("machine_block",
+			name -> new SprayPaintableBlock(props(name).sound(SoundType.METAL).strength(5F, 6F).requiresCorrectToolForDrops()));
 
-	DeferredBlock<Block> ADVANCED_MACHINE_BLOCK = REGISTRY.register("advanced_machine_block",
-			name -> new Block(props(name).sound(SoundType.METAL).strength(5F, 6F).requiresCorrectToolForDrops()));
+	DeferredBlock<SprayPaintableBlock> ADVANCED_MACHINE_BLOCK = REGISTRY.register("advanced_machine_block",
+			name -> new SprayPaintableBlock(props(name).sound(SoundType.METAL).strength(5F, 6F).requiresCorrectToolForDrops()));
 
 	DeferredBlock<IronFurnaceBlock> IRON_FURNACE = REGISTRY.register("iron_furnace",
 			name -> new IronFurnaceBlock(props(name)));
