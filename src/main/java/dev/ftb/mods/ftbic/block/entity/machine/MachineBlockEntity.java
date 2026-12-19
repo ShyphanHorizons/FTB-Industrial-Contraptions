@@ -84,7 +84,7 @@ public class MachineBlockEntity extends BasicMachineBlockEntity {
 		if (recipeType == FTBICRecipes.SMELTING && inputItems.length > 0 && !inputItems[0].isEmpty()) {
 			for (RecipeHolder<SmeltingRecipe> holder : server.getRecipeManager().getAllRecipesFor(RecipeType.SMELTING)) {
 				SmeltingRecipe sr = holder.value();
-				if (sr.ingredient().test(inputItems[0])) {
+				if (sr.getIngredients().get(0).test(inputItems[0])) {
 					MachineRecipe synthetic = adaptCooking(sr, inputItems[0]);
 					if (canFitOutputs(synthetic)) {
 						cachedRecipe = synthetic;
@@ -121,7 +121,7 @@ public class MachineBlockEntity extends BasicMachineBlockEntity {
 		double baseTicks = FTBICConfig.MACHINES.MACHINE_RECIPE_BASE_TICKS.get();
 		return new MachineRecipe(
 				recipeType,
-				List.of(new IngredientWithCount(sr.ingredient(), 1)),
+				List.of(new IngredientWithCount(sr.getIngredients().get(0), 1)),
 				List.of(),
 				List.of(new StackWithChance(template, 1D)),
 				List.of(),
