@@ -94,33 +94,33 @@ public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu
 			Component label = this.menu.isPaused()
 					? Component.literal("Paused (" + this.menu.getEnergyOutput() + " z/t when active)")
 					: Component.literal("Output: " + this.menu.getEnergyOutput() + " z/t");
-			g.setTooltipForNextFrame(label, mouseX, mouseY);
+			g.renderTooltip(this.font, label, mouseX, mouseY);
 		}
 		if (isIn(mouseX, mouseY, leftPos + 115, stripY, 54, 10)) {
 			int pct = Math.round(this.menu.getHeatFraction() * 100F);
-			g.setTooltipForNextFrame(Component.translatable("ftbic.jade.reactor_heat", pct), mouseX, mouseY);
+			g.renderTooltip(this.font, Component.translatable("ftbic.jade.reactor_heat", pct), mouseX, mouseY);
 		}
 		if (isIn(mouseX, mouseY, leftPos + 105, topPos + 5, 9, 10)) {
 			Component label = this.menu.isPaused()
 					? Component.literal("Resume reactor")
 					: Component.literal("Pause reactor");
-			g.setTooltipForNextFrame(label, mouseX, mouseY);
+			g.renderTooltip(this.font, label, mouseX, mouseY);
 		}
 		if (isIn(mouseX, mouseY, leftPos + 105, stripY, 9, 10)) {
 			Component label = this.menu.allowRedstone()
 					? Component.literal("Redstone control: enabled")
 					: Component.literal("Redstone control: disabled");
-			g.setTooltipForNextFrame(label, mouseX, mouseY);
+			g.renderTooltip(this.font, label, mouseX, mouseY);
 		}
 		if (isIn(mouseX, mouseY, leftPos + 94, topPos + 5, 9, 10)) {
-			g.setTooltipForNextFrame(Component.literal("Show reactor components in JEI"), mouseX, mouseY);
+			g.renderTooltip(this.font, Component.literal("Show reactor components in JEI"), mouseX, mouseY);
 		}
 	}
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
-		int mx = (int) event.x();
-		int my = (int) event.y();
+		int mx = (int) mouseX;
+		int my = (int) mouseY;
 		int stripY = topPos + CONTROL_STRIP_TOP + (CONTROL_STRIP_H - 10) / 2;
 		if (isIn(mx, my, leftPos + 105, topPos + 5, 9, 10)) {
 			send(0);
