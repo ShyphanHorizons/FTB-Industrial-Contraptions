@@ -31,7 +31,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
@@ -151,8 +150,8 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 	}
 
 	@Override
-	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
-		super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, boolean movedByPiston) {
+		super.neighborChanged(state, level, pos, block, movedByPiston);
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ElectricBlockEntity be) {
 			be.neighborChanged(pos, block);
 		}
