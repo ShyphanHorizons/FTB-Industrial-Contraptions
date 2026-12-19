@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -116,7 +116,7 @@ public class LandmarkBlock extends Block implements SimpleWaterloggedBlock {
 			if (!dig.hasAnchorLandmark()) continue;
 			dig.resize();
 			if (player != null) {
-				Identifier key = BuiltInRegistries.BLOCK.getKey(dig.getBlockState().getBlock());
+				ResourceLocation key = BuiltInRegistries.BLOCK.getKey(dig.getBlockState().getBlock());
 				String machine = key == null ? "machine" : key.getPath();
 				if (report == null) report = new StringBuilder();
 				else report.append('\n');
