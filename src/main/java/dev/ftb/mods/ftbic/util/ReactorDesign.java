@@ -10,7 +10,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.ftb.mods.ftbic.item.reactor.NuclearReactor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +25,7 @@ public record ReactorDesign(int version, int chambers, double water, List<Design
 
 	public static final Codec<DesignSlot> SLOT_CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.INT.fieldOf("slot").forGetter(DesignSlot::slot),
-			Identifier.CODEC.fieldOf("id").forGetter(DesignSlot::id)
+			ResourceLocation.CODEC.fieldOf("id").forGetter(DesignSlot::id)
 	).apply(i, DesignSlot::new));
 
 	public static final Codec<ReactorDesign> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -35,7 +35,7 @@ public record ReactorDesign(int version, int chambers, double water, List<Design
 			SLOT_CODEC.listOf().fieldOf("slots").forGetter(ReactorDesign::slots)
 	).apply(i, ReactorDesign::new));
 
-	public record DesignSlot(int slot, Identifier id) {}
+	public record DesignSlot(int slot, ResourceLocation id) {}
 
 	public String toJson() {
 		JsonElement json = CODEC.encodeStart(JsonOps.INSTANCE, this).getOrThrow();
@@ -59,7 +59,7 @@ public record ReactorDesign(int version, int chambers, double water, List<Design
 		for (int i = 0; i < slots.length; i++) {
 			ItemStack s = slots[i];
 			if (s.isEmpty()) continue;
-			Identifier key = BuiltInRegistries.ITEM.getKey(s.getItem());
+			ResourceLocation key = BuiltInRegistries.ITEM.getKey(s.getItem());
 			list.add(new DesignSlot(i, key));
 		}
 		return new ReactorDesign(CURRENT_VERSION, chambers, water, list);
