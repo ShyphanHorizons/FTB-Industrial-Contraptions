@@ -1,13 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dyes/white"
-      }
-    }
-  ],
   "type": "ftbic:canning",
   "inputs": [
     {
@@ -17,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/white"
+      "ingredient": "minecraft:white_dye"
     }
   ],
   "outputs": [
