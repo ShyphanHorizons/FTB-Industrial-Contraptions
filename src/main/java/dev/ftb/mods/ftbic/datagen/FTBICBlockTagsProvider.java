@@ -11,8 +11,8 @@ import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import java.util.concurrent.CompletableFuture;
 
 public class FTBICBlockTagsProvider extends BlockTagsProvider {
-	public FTBICBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-		super(output, lookup, FTBIC.MOD_ID);
+	public FTBICBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, net.neoforged.neoforge.common.data.ExistingFileHelper helper) {
+		super(output, lookup, FTBIC.MOD_ID, helper);
 	}
 
 	@Override
