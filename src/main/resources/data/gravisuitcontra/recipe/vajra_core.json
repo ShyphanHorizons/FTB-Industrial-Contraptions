@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "ftbic:iridium_plate"
+    },
+    "M": {
+      "item": "gravisuitcontra:magnetron"
+    },
+    "C": {
+      "item": "ftbic:iridium_circuit"
+    },
+    "S": {
+      "item": "gravisuitcontra:superconductor"
+    }
+  },
+  "pattern": [
+    "IMI",
+    "CSC",
+    "IMI"
+  ],
+  "result": {
+    "item": "gravisuitcontra:vajra_core"
+  },
+  "show_notification": false
+}

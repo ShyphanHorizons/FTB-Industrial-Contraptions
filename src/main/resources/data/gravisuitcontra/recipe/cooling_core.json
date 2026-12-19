@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "ftbic:advanced_heat_exchanger"
+    },
+    "X": {
+      "item": "ftbic:component_heat_vent"
+    },
+    "V": {
+      "item": "ftbic:advanced_heat_vent"
+    },
+    "I": {
+      "item": "ftbic:iridium_plate"
+    }
+  },
+  "pattern": [
+    "HXH",
+    "VIV",
+    "HXH"
+  ],
+  "result": {
+    "item": "gravisuitcontra:cooling_core"
+  },
+  "show_notification": false
+}

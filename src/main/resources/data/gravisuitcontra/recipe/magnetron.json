@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "ftbic:iron_plate"
+    },
+    "C": {
+      "item": "ftbic:copper_coil"
+    },
+    "S": {
+      "item": "gravisuitcontra:superconductor"
+    }
+  },
+  "pattern": [
+    "PCP",
+    "CSC",
+    "PCP"
+  ],
+  "result": {
+    "item": "gravisuitcontra:magnetron"
+  },
+  "show_notification": false
+}

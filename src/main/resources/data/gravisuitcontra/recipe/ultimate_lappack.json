@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "ftbic:iridium_plate"
+    },
+    "C": {
+      "item": "ftbic:iridium_circuit"
+    },
+    "A": {
+      "item": "ftbic:antimatter_crystal"
+    },
+    "L": {
+      "item": "gravisuitcontra:advanced_lappack"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "ALA",
+    "I I"
+  ],
+  "result": {
+    "item": "gravisuitcontra:ultimate_lappack"
+  },
+  "show_notification": false
+}

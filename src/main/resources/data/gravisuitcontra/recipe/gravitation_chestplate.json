@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "gravisuitcontra:superconductor"
+    },
+    "Q": {
+      "item": "ftbic:quantum_chestplate"
+    },
+    "G": {
+      "item": "gravisuitcontra:gravitation_engine"
+    },
+    "L": {
+      "item": "gravisuitcontra:ultimate_lappack"
+    }
+  },
+  "pattern": [
+    "SQS",
+    "GLG",
+    "S S"
+  ],
+  "result": {
+    "item": "gravisuitcontra:gravitation_chestplate"
+  },
+  "show_notification": false
+}
