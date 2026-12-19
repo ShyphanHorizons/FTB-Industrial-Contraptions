@@ -4,7 +4,7 @@
   "key": {
     "A": "ftbic:advanced_alloy",
     "C": "ftbic:carbon_plate",
-    "I": "ftbic:iridium_plate"
+    "I": "ftbic:iridium_alloy"
   },
   "pattern": [
     "ACA",
