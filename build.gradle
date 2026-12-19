@@ -435,7 +435,7 @@ tasks.register('verifyBackportResources') {
         }
 
         def gravisuit = parser.parse(new File(outputRoot, 'data/gravisuitcontra/recipe/advanced_chainsaw.json'), 'UTF-8')
-        if (!(gravisuit.key.I instanceof Map) || gravisuit.key.I.item != 'ftbic:iridium_plate') {
+        if (!(gravisuit.key.I instanceof Map) || gravisuit.key.I.item != 'ftbic:iridium_alloy') {
             throw new GradleException('GraviSuit shaped-recipe ingredients were not converted to the 1.21.1 format')
         }
 
