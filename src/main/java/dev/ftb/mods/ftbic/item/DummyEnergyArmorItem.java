@@ -33,7 +33,7 @@ public class DummyEnergyArmorItem extends ArmorItem {
 		return slot;
 	}
 
-	public EnergyArmorMaterial getMaterial() {
+	public EnergyArmorMaterial getEnergyArmorMaterial() {
 		return material;
 	}
 }

@@ -37,9 +37,9 @@ public final class EnergyArmorDamageHandler {
 		}
 
 		float protection = 0.35F;
-		if (isMatchingDummy(player, EquipmentSlot.HEAD, armor.getMaterial())) protection += 0.25F;
-		if (isMatchingDummy(player, EquipmentSlot.LEGS, armor.getMaterial())) protection += 0.35F;
-		if (isMatchingDummy(player, EquipmentSlot.FEET, armor.getMaterial())) protection += 0.15F;
+		if (isMatchingDummy(player, EquipmentSlot.HEAD, armor.getEnergyArmorMaterial())) protection += 0.25F;
+		if (isMatchingDummy(player, EquipmentSlot.LEGS, armor.getEnergyArmorMaterial())) protection += 0.35F;
+		if (isMatchingDummy(player, EquipmentSlot.FEET, armor.getEnergyArmorMaterial())) protection += 0.15F;
 		protection = Math.min(protection, 1F);
 
 		float absorbed = incoming * protection;
@@ -71,7 +71,7 @@ public final class EnergyArmorDamageHandler {
 
 	private static boolean isMatchingDummy(Player player, EquipmentSlot slot, EnergyArmorMaterial material) {
 		ItemStack stack = player.getItemBySlot(slot);
-		return stack.getItem() instanceof DummyEnergyArmorItem dummy && dummy.getMaterial() == material;
+		return stack.getItem() instanceof DummyEnergyArmorItem dummy && dummy.getEnergyArmorMaterial() == material;
 	}
 
 	private EnergyArmorDamageHandler() {}

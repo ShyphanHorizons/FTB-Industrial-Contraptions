@@ -28,7 +28,7 @@ public class EnergyArmorItem extends ArmorItem implements EnergyItemHandler {
 		return EquipmentSlot.CHEST;
 	}
 
-	public EnergyArmorMaterial getMaterial() {
+	public EnergyArmorMaterial getEnergyArmorMaterial() {
 		return material;
 	}
 

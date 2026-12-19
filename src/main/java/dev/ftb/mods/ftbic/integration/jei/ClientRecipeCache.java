@@ -72,7 +72,7 @@ public final class ClientRecipeCache {
 		pushToJei();
 	}
 
-	public static synchronized void showRecipesForType(net.minecraft.world.item.crafting.RecipeType<?> recipeType) {
+	public static synchronized void showRecipesForType(net.minecraft.world.item.crafting.RecipeType<?> vanillaType) {
 		showRecipesForTypes(List.of(vanillaType));
 	}
 
@@ -81,7 +81,7 @@ public final class ClientRecipeCache {
 		runtime.getIngredientFilter().setFilterText(text);
 	}
 
-	public static synchronized void showRecipesForTypes(List<net.minecraft.world.item.crafting.RecipeType<?>> recipeTypes) {
+	public static synchronized void showRecipesForTypes(List<net.minecraft.world.item.crafting.RecipeType<?>> vanillaTypes) {
 		if (runtime == null) return;
 		List<RecipeType<?>> jeiTypes = new ArrayList<>();
 		for (net.minecraft.world.item.crafting.RecipeType<?> type : vanillaTypes) {
