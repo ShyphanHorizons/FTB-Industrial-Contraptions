@@ -65,7 +65,7 @@ public class FTBICGuideRecipeTypes implements RecipeTypeMappingSupplier {
 		}
 		LytSlotGrid inputGrid = inputIngredients.isEmpty()
 				? new LytSlotGrid(1, 1)
-				: LytSlotGrid.rowFromIngredients(inputIngredients, true);
+				: LytSlotGrid.row(inputIngredients, true);
 
 		List<ItemStack> outputStacks = new ArrayList<>();
 		for (StackWithChance out : recipe.outputs) {
@@ -116,7 +116,7 @@ public class FTBICGuideRecipeTypes implements RecipeTypeMappingSupplier {
 
 	private LytStandardRecipeBox<BasicGeneratorFuelRecipe> buildFuelBox(RecipeHolder<BasicGeneratorFuelRecipe> holder) {
 		BasicGeneratorFuelRecipe recipe = holder.value();
-		LytSlotGrid inputGrid = LytSlotGrid.rowFromIngredients(List.of(recipe.ingredient()), true);
+		LytSlotGrid inputGrid = LytSlotGrid.row(List.of(recipe.ingredient()), true);
 		double seconds = recipe.ticks() / 20.0D;
 		double zapsPerTick = FTBICElectricBlocks.BASIC_GENERATOR.maxEnergyOutput.get();
 		long totalZaps = Math.round(zapsPerTick * recipe.ticks());
@@ -132,7 +132,7 @@ public class FTBICGuideRecipeTypes implements RecipeTypeMappingSupplier {
 
 	private LytStandardRecipeBox<AntimatterBoostRecipe> buildBoostBox(RecipeHolder<AntimatterBoostRecipe> holder) {
 		AntimatterBoostRecipe recipe = holder.value();
-		LytSlotGrid inputGrid = LytSlotGrid.rowFromIngredients(List.of(recipe.ingredient()), true);
+		LytSlotGrid inputGrid = LytSlotGrid.row(List.of(recipe.ingredient()), true);
 		return LytStandardRecipeBox.<AntimatterBoostRecipe>builder()
 				.icon(FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.item.get())
 				.title(FTBICElectricBlocks.ANTIMATTER_CONSTRUCTOR.name)
