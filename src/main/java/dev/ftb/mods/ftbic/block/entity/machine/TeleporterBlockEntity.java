@@ -11,10 +11,14 @@ import dev.ftb.mods.ftbic.util.TeleporterEntry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,8 +35,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import dev.ftb.mods.ftbic.util.CachedEnergyStorage;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -177,91 +179,94 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
 		if (linkedPos != null && linkedDimension != null) {
-			output.putInt("LinkedX", linkedPos.getX());
-			output.putInt("LinkedY", linkedPos.getY());
-			output.putInt("LinkedZ", linkedPos.getZ());
-			output.putString("LinkedDimension", linkedDimension.identifier().toString());
-			if (linkedName != null && !linkedName.isEmpty()) {
-				output.putString("LinkedName", linkedName);
-			}
+			tag.putInt("LinkedX", linkedPos.getX());
+			tag.putInt("LinkedY", linkedPos.getY());
+			tag.putInt("LinkedZ", linkedPos.getZ());
+			tag.putString("LinkedDimension", linkedDimension.location().toString());
+			if (linkedName != null && !linkedName.isEmpty()) tag.putString("LinkedName", linkedName);
 		}
-		if (warmup > 0) output.putInt("Warmup", warmup);
-		if (cooldown > 0) output.putInt("Cooldown", cooldown);
-		if (isPublic) output.putBoolean("Public", true);
-		if (!name.isEmpty()) output.putString("Name", name);
-		saveStackArray(output, "SendItems", sendItems);
-		saveStackArray(output, "ReceiveItems", receiveItems);
-		saveTank(output, "SendFluid", "SendAmount", sendFluid, sendFluidAmount);
-		saveTank(output, "ReceiveFluid", "ReceiveAmount", receiveFluid, receiveFluidAmount);
+		if (warmup > 0) tag.putInt("Warmup", warmup);
+		if (cooldown > 0) tag.putInt("Cooldown", cooldown);
+		if (isPublic) tag.putBoolean("Public", true);
+		if (!name.isEmpty()) tag.putString("Name", name);
+		saveStackArray(tag, "SendItems", sendItems, registries);
+		saveStackArray(tag, "ReceiveItems", receiveItems, registries);
+		saveTank(tag, "SendFluid", "SendAmount", sendFluid, sendFluidAmount);
+		saveTank(tag, "ReceiveFluid", "ReceiveAmount", receiveFluid, receiveFluidAmount);
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
 		linkedPos = null;
 		linkedDimension = null;
 		linkedName = "";
-		String dim = input.getStringOr("LinkedDimension", "");
+		String dim = tag.getString("LinkedDimension");
 		if (!dim.isEmpty()) {
 			ResourceLocation id = ResourceLocation.tryParse(dim);
 			if (id != null) {
-				linkedPos = new BlockPos(
-						input.getIntOr("LinkedX", 0),
-						input.getIntOr("LinkedY", 0),
-						input.getIntOr("LinkedZ", 0));
+				linkedPos = new BlockPos(tag.getInt("LinkedX"), tag.getInt("LinkedY"), tag.getInt("LinkedZ"));
 				linkedDimension = ResourceKey.create(Registries.DIMENSION, id);
-				linkedName = input.getStringOr("LinkedName", "");
+				linkedName = tag.getString("LinkedName");
 			}
 		}
-		warmup = input.getIntOr("Warmup", 0);
-		cooldown = input.getIntOr("Cooldown", 0);
-		isPublic = input.getBooleanOr("Public", false);
-		name = input.getStringOr("Name", "");
-		loadStackArray(input, "SendItems", sendItems);
-		loadStackArray(input, "ReceiveItems", receiveItems);
-		sendFluid = loadFluid(input, "SendFluid");
-		sendFluidAmount = Mth.clamp(input.getIntOr("SendAmount", 0), 0, TANK_CAPACITY);
+		warmup = tag.getInt("Warmup");
+		cooldown = tag.getInt("Cooldown");
+		isPublic = tag.getBoolean("Public");
+		name = tag.getString("Name");
+		loadStackArray(tag, "SendItems", sendItems, registries);
+		loadStackArray(tag, "ReceiveItems", receiveItems, registries);
+		sendFluid = loadFluid(tag, "SendFluid");
+		sendFluidAmount = Mth.clamp(tag.getInt("SendAmount"), 0, TANK_CAPACITY);
 		if (sendFluid == Fluids.EMPTY) sendFluidAmount = 0;
-		receiveFluid = loadFluid(input, "ReceiveFluid");
-		receiveFluidAmount = Mth.clamp(input.getIntOr("ReceiveAmount", 0), 0, TANK_CAPACITY);
+		receiveFluid = loadFluid(tag, "ReceiveFluid");
+		receiveFluidAmount = Mth.clamp(tag.getInt("ReceiveAmount"), 0, TANK_CAPACITY);
 		if (receiveFluid == Fluids.EMPTY) receiveFluidAmount = 0;
 	}
 
-	private static void saveStackArray(ValueOutput output, String key, ItemStack[] stacks) {
-		boolean any = false;
-		for (ItemStack s : stacks) if (!s.isEmpty()) { any = true; break; }
-		if (!any) return;
-		ValueOutput.TypedOutputList<ElectricBlockEntity.SlotStack> list = output.list(key, ElectricBlockEntity.SlotStack.CODEC);
+	private static void saveStackArray(CompoundTag tag, String key, ItemStack[] stacks, HolderLookup.Provider registries) {
+		ListTag list = new ListTag();
 		for (int i = 0; i < stacks.length; i++) {
-			if (!stacks[i].isEmpty()) list.add(new ElectricBlockEntity.SlotStack(i, stacks[i]));
+			if (!stacks[i].isEmpty()) {
+				CompoundTag entry = new CompoundTag();
+				entry.putInt("Slot", i);
+				entry.put("Item", stacks[i].save(registries));
+				list.add(entry);
+			}
+		}
+		if (!list.isEmpty()) tag.put(key, list);
+	}
+
+	private static void loadStackArray(CompoundTag tag, String key, ItemStack[] stacks, HolderLookup.Provider registries) {
+		Arrays.fill(stacks, ItemStack.EMPTY);
+		ListTag list = tag.getList(key, Tag.TAG_COMPOUND);
+		for (int i = 0; i < list.size(); i++) {
+			CompoundTag entry = list.getCompound(i);
+			int slot = entry.getInt("Slot");
+			if (slot >= 0 && slot < stacks.length) {
+				ItemStack.parse(registries, entry.getCompound("Item")).ifPresent(stack -> stacks[slot] = stack);
+			}
 		}
 	}
 
-	private static void loadStackArray(ValueInput input, String key, ItemStack[] stacks) {
-		Arrays.fill(stacks, ItemStack.EMPTY);
-		input.listOrEmpty(key, ElectricBlockEntity.SlotStack.CODEC).forEach(e -> {
-			if (e.slot() >= 0 && e.slot() < stacks.length) stacks[e.slot()] = e.stack();
-		});
+	private static void saveTank(CompoundTag tag, String fluidKey, String amountKey, Fluid fluid, int amount) {
+		if (amount <= 0 || fluid == Fluids.EMPTY) return;
+		ResourceLocation id = BuiltInRegistries.FLUID.getKey(fluid);
+		if (id == null) return;
+		tag.putString(fluidKey, id.toString());
+		tag.putInt(amountKey, amount);
 	}
 
-	private static void saveTank(ValueOutput output, String fluidKey, String amountKey, Fluid f, int amount) {
-		if (amount <= 0 || f == Fluids.EMPTY) return;
-		ResourceLocation fid = BuiltInRegistries.FLUID.getKey(f);
-		if (fid == null) return;
-		output.putString(fluidKey, fid.toString());
-		output.putInt(amountKey, amount);
-	}
-
-	private static Fluid loadFluid(ValueInput input, String key) {
-		String id = input.getStringOr(key, "");
+	private static Fluid loadFluid(CompoundTag tag, String key) {
+		String id = tag.getString(key);
 		if (id.isEmpty()) return Fluids.EMPTY;
 		ResourceLocation parsed = ResourceLocation.tryParse(id);
 		if (parsed == null) return Fluids.EMPTY;
-		Fluid f = BuiltInRegistries.FLUID.getValue(ResourceKey.create(Registries.FLUID, parsed));
-		return f == null ? Fluids.EMPTY : f;
+		Fluid fluid = BuiltInRegistries.FLUID.getValue(ResourceKey.create(Registries.FLUID, parsed));
+		return fluid == null ? Fluids.EMPTY : fluid;
 	}
 
 	@Override
