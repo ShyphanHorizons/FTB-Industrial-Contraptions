@@ -113,6 +113,57 @@ tasks.withType(ProcessResources).configureEach {
     }
 }
 
+// Convert the shorthand ingredient strings emitted by the 26.1 data generator
+// to the object form expected by Minecraft/NeoForge 1.21.1. This runs on the
+// processed resource copy, leaving the checked-in source JSON untouched.
+tasks.named('processResources', ProcessResources).configure {
+    doLast {
+        def recipeRoot = destinationDir.toPath().resolve('data/ftbic/recipe')
+        if (java.nio.file.Files.isDirectory(recipeRoot)) {
+            def convertIngredient = { value ->
+                if (value instanceof String) {
+                    value.startsWith('#') ? [tag: value.substring(1)] : [item: value]
+                } else {
+                    value
+                }
+            }
+
+            Closure convertNode
+            convertNode = { value ->
+                if (value instanceof Map) {
+                    def converted = new LinkedHashMap()
+                    value.each { key, child ->
+                        if (key == 'key' && child instanceof Map) {
+                            converted[key] = child.collectEntries { symbol, ingredient ->
+                                [(symbol): convertIngredient(ingredient)]
+                            }
+                        } else if (key == 'ingredients' && child instanceof List) {
+                            converted[key] = child.collect { convertIngredient(it) }
+                        } else if (key == 'ingredient') {
+                            converted[key] = convertIngredient(child)
+                        } else {
+                            converted[key] = convertNode(child)
+                        }
+                    }
+                    return converted
+                }
+                if (value instanceof List) {
+                    return value.collect { convertNode(it) }
+                }
+                return value
+            }
+
+            def parser = new groovy.json.JsonSlurper()
+            def serializer = groovy.json.JsonOutput
+            fileTree(recipeRoot.toFile()).matching { include '**/*.json' }.files.each { recipeFile ->
+                def data = parser.parse(recipeFile, 'UTF-8')
+                def converted = convertNode(data)
+                recipeFile.setText(serializer.prettyPrint(serializer.toJson(converted)) + System.lineSeparator(), 'UTF-8')
+            }
+        }
+    }
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
 }
