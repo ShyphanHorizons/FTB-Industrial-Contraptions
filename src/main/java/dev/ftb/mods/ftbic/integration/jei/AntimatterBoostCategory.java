@@ -32,7 +32,7 @@ public class AntimatterBoostCategory extends AbstractRecipeCategory<AntimatterBo
 	public void setRecipe(IRecipeLayoutBuilder builder, AntimatterBoostRecipe recipe, IFocusGroup focuses) {
 		builder.addInputSlot(4, 4)
 				.setStandardSlotBackground()
-				.add(recipe.ingredient());
+				.addIngredients(recipe.ingredient());
 	}
 
 	@Override
