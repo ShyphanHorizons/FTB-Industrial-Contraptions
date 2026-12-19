@@ -4,16 +4,15 @@ import dev.ftb.mods.ftbic.FTBIC;
 import dev.ftb.mods.ftbic.screen.NuclearReactorMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import dev.ftb.mods.ftbic.integration.jei.ClientRecipeCache;
 
 public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu> {
-	public static final Identifier NUCLEAR_REACTOR_TEXTURE = FTBIC.id("textures/gui/nuclear_reactor.png");
+	public static final ResourceLocation NUCLEAR_REACTOR_TEXTURE = FTBIC.id("textures/gui/nuclear_reactor.png");
 
 	private static final int GRID_TOP = 17;
 	private static final int GRID_BOTTOM = GRID_TOP + 6 * 18;
@@ -30,7 +29,7 @@ public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu
 	}
 
 	@Override
-	protected Identifier getScreenTexture() {
+	protected ResourceLocation getScreenTexture() {
 		return NUCLEAR_REACTOR_TEXTURE;
 	}
 
@@ -43,7 +42,7 @@ public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu
 	}
 
 	@Override
-	protected void extractOverlays(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+	protected void renderOverlays(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
 		int activeColumns = this.menu.getActiveColumns();
 		int gridLeft = leftPos + 7;
 		int slotSize = 18;
@@ -89,7 +88,7 @@ public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu
 	}
 
 	@Override
-	protected void extractOverlayTooltips(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+	protected void renderOverlayTooltips(GuiGraphics g, int mouseX, int mouseY) {
 		int stripY = topPos + CONTROL_STRIP_TOP + (CONTROL_STRIP_H - 10) / 2;
 		if (isIn(mouseX, mouseY, leftPos + 115, topPos + 5, 54, 10)) {
 			Component label = this.menu.isPaused()
@@ -119,7 +118,7 @@ public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu
 	}
 
 	@Override
-	public boolean mouseClicked(MouseButtonEvent event, boolean dragging) {
+	public boolean mouseClicked(double mouseX, double mouseY, int button) {
 		int mx = (int) event.x();
 		int my = (int) event.y();
 		int stripY = topPos + CONTROL_STRIP_TOP + (CONTROL_STRIP_H - 10) / 2;
@@ -135,7 +134,7 @@ public class NuclearReactorScreen extends ElectricBlockScreen<NuclearReactorMenu
 			ClientRecipeCache.setSearchFilter("@ftbic reactor");
 			return true;
 		}
-		return super.mouseClicked(event, dragging);
+		return super.mouseClicked(mouseX, mouseY, button);
 	}
 
 	private void send(int buttonId) {
