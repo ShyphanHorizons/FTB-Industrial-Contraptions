@@ -8,7 +8,7 @@
       }
     },
     {
-      "ingredient": "#c:dyes/magenta"
+      "ingredient": "minecraft:magenta_dye"
     }
   ],
   "outputs": [
