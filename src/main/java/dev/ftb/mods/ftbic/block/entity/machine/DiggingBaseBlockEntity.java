@@ -265,7 +265,7 @@ public class DiggingBaseBlockEntity extends BasicMachineBlockEntity {
 	private int findMinableY(int x, int z) {
 		if (level == null) return INVALID_Y;
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, 0, z);
-		int bottom = level.getMinY();
+		int bottom = level.getMinBuildHeight();
 		for (int y = worldPosition.getY() - 1; y >= bottom; y--) {
 			pos.setY(y);
 			if (!level.isLoaded(pos)) continue;
@@ -297,8 +297,8 @@ public class DiggingBaseBlockEntity extends BasicMachineBlockEntity {
 		boolean useLandmarks = hasAnchorLandmark();
 		if (useLandmarks) {
 			BlockPos.MutableBlockPos mut = new BlockPos.MutableBlockPos();
-			int yMin = Math.max(level.getMinY(), qy - 128);
-			int yMax = Math.min(level.getMaxY() - 1, qy + 4);
+			int yMin = Math.max(level.getMinBuildHeight(), qy - 128);
+			int yMax = Math.min(level.getMaxBuildHeight() - 1, qy + 4);
 			for (int dx = -radius; dx <= radius; dx++) {
 				for (int dz = -radius; dz <= radius; dz++) {
 					if (dx == 0 && dz == 0) continue;
