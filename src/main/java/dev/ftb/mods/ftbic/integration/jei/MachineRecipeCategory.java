@@ -62,14 +62,14 @@ public class MachineRecipeCategory extends AbstractRecipeCategory<MachineRecipe>
 			int cnt = in.count();
 			if (cnt > 1) {
 				List<ItemStack> stacks = new ArrayList<>();
-				in.ingredient().items().forEach(h -> {
+				in.ingredient().getItems().forEach(h -> {
 					ItemStack stack = new ItemStack(h);
 					stack.setCount(cnt);
 					stacks.add(stack);
 				});
 				slot.addItemStacks(stacks);
 			} else {
-				slot.add(in.ingredient());
+				slot.addIngredients(in.ingredient());
 			}
 			idx++;
 			if (idx >= 2) break;
@@ -87,7 +87,7 @@ public class MachineRecipeCategory extends AbstractRecipeCategory<MachineRecipe>
 			var slot = builder.addOutputSlot(ox, SLOT_Y);
 			if (singleOutput) slot.setOutputSlotBackground();
 			else slot.setStandardSlotBackground();
-			slot.add(stack);
+			slot.addItemStack(stack);
 			double chance = out.chance();
 			if (chance < 1.0D) {
 				slot.addRichTooltipCallback((slotView, tooltip) ->
