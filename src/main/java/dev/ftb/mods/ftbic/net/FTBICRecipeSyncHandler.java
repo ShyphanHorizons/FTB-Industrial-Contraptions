@@ -20,18 +20,6 @@ public final class FTBICRecipeSyncHandler {
 
 	@SubscribeEvent
 	public static void onDatapackSync(OnDatapackSyncEvent event) {
-		event.sendRecipes(
-				FTBICRecipes.SMELTING.TYPE.get(),
-				FTBICRecipes.MACERATING.TYPE.get(),
-				FTBICRecipes.SEPARATING.TYPE.get(),
-				FTBICRecipes.COMPRESSING.TYPE.get(),
-				FTBICRecipes.REPROCESSING.TYPE.get(),
-				FTBICRecipes.CANNING.TYPE.get(),
-				FTBICRecipes.ROLLING.TYPE.get(),
-				FTBICRecipes.EXTRUDING.TYPE.get(),
-				FTBICRecipes.BASIC_GENERATOR_FUEL.get(),
-				FTBICRecipes.ANTIMATTER_BOOST.get());
-
 		MinecraftServer server = event.getPlayerList().getServer();
 		List<RecipeHolder<?>> all = collect(server);
 		if (event.getPlayer() != null) {
@@ -45,7 +33,7 @@ public final class FTBICRecipeSyncHandler {
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static List<RecipeHolder<?>> collect(MinecraftServer server) {
-		var map = server.getRecipeManager().recipeMap();
+		var recipes = server.getRecipeManager().getRecipes();
 		List<RecipeHolder<?>> out = new ArrayList<>();
 		RecipeType<?>[] types = new RecipeType<?>[] {
 				FTBICRecipes.SMELTING.TYPE.get(), FTBICRecipes.MACERATING.TYPE.get(), FTBICRecipes.SEPARATING.TYPE.get(),
@@ -54,9 +42,13 @@ public final class FTBICRecipeSyncHandler {
 				FTBICRecipes.BASIC_GENERATOR_FUEL.get(), FTBICRecipes.ANTIMATTER_BOOST.get(),
 		};
 		for (RecipeType<?> t : types) {
-			out.addAll((Collection<? extends RecipeHolder<?>>) map.byType((RecipeType) t));
+			for (RecipeHolder<?> recipe : recipes) {
+				if (recipe.value().getType() == t) out.add(recipe);
+			}
 		}
-		out.addAll((Collection<? extends RecipeHolder<?>>) map.byType((RecipeType) RecipeType.SMELTING));
+		for (RecipeHolder<?> recipe : recipes) {
+			if (recipe.value().getType() == RecipeType.SMELTING) out.add(recipe);
+		}
 		return out;
 	}
 
