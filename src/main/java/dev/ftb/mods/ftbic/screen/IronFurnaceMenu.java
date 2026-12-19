@@ -14,6 +14,6 @@ public class IronFurnaceMenu extends AbstractFurnaceMenu {
 	}
 
 	public IronFurnaceMenu(int id, Inventory playerInv, Container container, ContainerData data) {
-		super(FTBICMenus.IRON_FURNACE.get(), RecipeType.SMELTING, RecipePropertySet.FURNACE_INPUT, RecipeBookType.FURNACE, id, playerInv, container, data);
+		super(FTBICMenus.IRON_FURNACE.get(), RecipeType.SMELTING, RecipeBookType.FURNACE, id, playerInv, container, data);
 	}
 }
