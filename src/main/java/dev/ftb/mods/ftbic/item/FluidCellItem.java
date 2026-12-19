@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -53,16 +54,16 @@ public class FluidCellItem extends Item {
 	}
 
 	@Override
-	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		FluidStack stored = getStored(stack);
 		BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
-		if (hit.getType() != HitResult.Type.BLOCK) return InteractionResult.PASS;
+		if (hit.getType() != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack);
 
 		BlockPos pos = hit.getBlockPos();
 		if (!level.mayInteract(player, pos)
 				|| !player.mayUseItemAt(pos.relative(hit.getDirection()), hit.getDirection(), stack)) {
-			return InteractionResult.FAIL;
+			return InteractionResultHolder.fail(stack);
 		}
 
 		BlockState state = level.getBlockState(pos);
@@ -80,7 +81,7 @@ public class FluidCellItem extends Item {
 					if (player instanceof ServerPlayer sp) {
 						CriteriaTriggers.FILLED_BUCKET.trigger(sp, picked);
 					}
-					return InteractionResult.SUCCESS.heldItemTransformedTo(result);
+					return InteractionResultHolder.sidedSuccess(result, level.isClientSide());
 				}
 			}
 		}
