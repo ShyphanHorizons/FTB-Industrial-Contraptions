@@ -13,7 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -49,7 +48,6 @@ public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandl
 	@Override
 	public IRecipeTransferError transferRecipe(PoweredCraftingTableMenu container, CraftingRecipe recipe,
 			IRecipeSlotsView slots, Player player, boolean maxTransfer, boolean doTransfer) {
-		CraftingRecipe recipe = holder.value();
 
 		List<Optional<Ingredient>> grid = new ArrayList<>(9);
 		for (int i = 0; i < 9; i++) grid.add(Optional.empty());
@@ -65,7 +63,7 @@ public class PoweredCraftingTableTransferHandler implements IRecipeTransferHandl
 				}
 			}
 		} else if (recipe instanceof ShapelessRecipe) {
-			List<Ingredient> ings = recipe.placementInfo().ingredients();
+			List<Ingredient> ings = recipe.getIngredients();
 			if (ings.size() > 9) return helper.createInternalError();
 			for (int i = 0; i < ings.size(); i++) grid.set(i, Optional.of(ings.get(i)));
 		} else {
