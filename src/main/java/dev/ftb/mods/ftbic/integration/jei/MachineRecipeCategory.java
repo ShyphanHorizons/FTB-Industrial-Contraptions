@@ -13,18 +13,15 @@ import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.category.AbstractRecipeCategory;
-import mezz.jei.api.recipe.types.IRecipeHolderType;
-import mezz.jei.api.recipe.types.IRecipeType;
+import mezz.jei.api.recipe.RecipeType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class MachineRecipeCategory extends AbstractRecipeCategory<RecipeHolder<MachineRecipe>> {
+public class MachineRecipeCategory extends AbstractRecipeCategory<MachineRecipe> {
 	public static final int WIDTH = 112;
 	public static final int HEIGHT = 26;
 
@@ -50,13 +47,12 @@ public class MachineRecipeCategory extends AbstractRecipeCategory<RecipeHolder<M
 	}
 
 	@SuppressWarnings("unchecked")
-	private static IRecipeHolderType<MachineRecipe> jeiRecipeType(MachineRecipeType type) {
-		return IRecipeType.create((RecipeType<MachineRecipe>) (RecipeType<?>) type.TYPE.get());
+	private static RecipeType<MachineRecipe> jeiRecipeType(MachineRecipeType type) {
+		return RecipeType.create("ftbic", type.id, MachineRecipe.class);
 	}
 
 	@Override
-	public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<MachineRecipe> holder, IFocusGroup focuses) {
-		MachineRecipe recipe = holder.value();
+	public void setRecipe(IRecipeLayoutBuilder builder, MachineRecipe recipe, IFocusGroup focuses) {
 
 		int inputCount = Math.min(2, recipe.inputs.size());
 		int idx = 0;
@@ -103,15 +99,15 @@ public class MachineRecipeCategory extends AbstractRecipeCategory<RecipeHolder<M
 	}
 
 	@Override
-	public void createRecipeExtras(IRecipeExtrasBuilder builder, RecipeHolder<MachineRecipe> holder, IFocusGroup focuses) {
+	public void createRecipeExtras(IRecipeExtrasBuilder builder, MachineRecipe recipe, IFocusGroup focuses) {
 		builder.addAnimatedRecipeArrow(50).setPosition(ARROW_X, ARROW_Y);
 	}
 
 	@Override
-	public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<MachineRecipe> recipe, IRecipeSlotsView slots, double mouseX, double mouseY) {
+	public void getTooltip(ITooltipBuilder tooltip, MachineRecipe recipe, IRecipeSlotsView slots, double mouseX, double mouseY) {
 		if (mouseX >= ARROW_HIT_X0 && mouseX < ARROW_HIT_X1 && mouseY >= ARROW_HIT_Y0 && mouseY < ARROW_HIT_Y1) {
 			double baseTicks = FTBICConfig.MACHINES.MACHINE_RECIPE_BASE_TICKS.get();
-			double ticks = recipe.value().processingTime * baseTicks;
+			double ticks = recipe.processingTime * baseTicks;
 			double energyPerTick = machine.energyUsage.get();
 			long zaps = Math.round(ticks * energyPerTick);
 			double seconds = ticks / 20.0D;
