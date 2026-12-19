@@ -111,7 +111,7 @@ public class MachineRecipe implements Recipe<NoInput> {
 			}
 			displays.add(new ShapelessCraftingRecipeDisplay(
 					ingredientDisplays,
-					new SlotDisplay.ItemStackSlotDisplay(out.template()),
+					new SlotDisplay.ItemStackSlotDisplay(out.stack()),
 					craftingStation
 			));
 		}
