@@ -224,6 +224,9 @@ dependencies {
     implementation("curse.maven:jade-324717:7545219")
 
     implementation("curse.maven:ftb-materials-1124942:8400478")
+    // FTB Materials requires FTBLibrary at runtime. Keep it on the dev/GameTest
+    // runtime classpath so the headless server exercises real recipe/datapack loading.
+    runtimeOnly("curse.maven:ftb-library-forge-404465:10116940")
 
     // GuideME - In-game guidebook (optional)
     implementation("org.appliedenergistics:guideme:${guideme_version}")
