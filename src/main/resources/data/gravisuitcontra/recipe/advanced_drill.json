@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "I": {
-      "item": "ftbic:iridium_plate"
+      "item": "ftbmaterials:iridium_plate"
     },
     "D": {
       "item": "minecraft:diamond"
@@ -27,7 +27,7 @@
     "AOA"
   ],
   "result": {
-    "item": "gravisuitcontra:advanced_drill"
+    "id": "gravisuitcontra:advanced_drill"
   },
   "show_notification": false
 }

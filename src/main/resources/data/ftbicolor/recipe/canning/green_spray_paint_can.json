@@ -8,7 +8,9 @@
       }
     },
     {
-      "ingredient": "#c:dyes/green"
+      "ingredient": {
+        "tag": "c:dyes/green"
+      }
     }
   ],
   "outputs": [

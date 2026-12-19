@@ -21,7 +21,7 @@
     "P P"
   ],
   "result": {
-    "item": "gravisuitcontra:advanced_lappack"
+    "id": "gravisuitcontra:advanced_lappack"
   },
   "show_notification": false
 }

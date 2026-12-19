@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "P": {
-      "item": "ftbic:iron_plate"
+      "item": "ftbmaterials:iron_plate"
     },
     "C": {
       "item": "ftbic:copper_coil"
@@ -18,7 +18,7 @@
     "PCP"
   ],
   "result": {
-    "item": "gravisuitcontra:magnetron"
+    "id": "gravisuitcontra:magnetron"
   },
   "show_notification": false
 }

@@ -9,7 +9,7 @@
       "item": "ftbic:carbon_plate"
     },
     "I": {
-      "item": "ftbic:iridium_plate"
+      "item": "ftbmaterials:iridium_plate"
     }
   },
   "pattern": [
@@ -19,7 +19,7 @@
   ],
   "result": {
     "count": 3,
-    "item": "gravisuitcontra:superconductor_cover"
+    "id": "gravisuitcontra:superconductor_cover"
   },
   "show_notification": false
 }

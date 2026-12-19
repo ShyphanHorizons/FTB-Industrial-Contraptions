@@ -3,7 +3,7 @@
   "category": "misc",
   "key": {
     "I": {
-      "item": "ftbic:iridium_plate"
+      "item": "ftbmaterials:iridium_plate"
     },
     "M": {
       "item": "gravisuitcontra:magnetron"
@@ -21,7 +21,7 @@
     "IMI"
   ],
   "result": {
-    "item": "gravisuitcontra:vajra_core"
+    "id": "gravisuitcontra:vajra_core"
   },
   "show_notification": false
 }

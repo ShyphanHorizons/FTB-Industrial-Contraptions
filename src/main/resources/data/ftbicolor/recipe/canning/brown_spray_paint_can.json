@@ -8,7 +8,9 @@
       }
     },
     {
-      "ingredient": "#c:dyes/brown"
+      "ingredient": {
+        "tag": "c:dyes/brown"
+      }
     }
   ],
   "outputs": [

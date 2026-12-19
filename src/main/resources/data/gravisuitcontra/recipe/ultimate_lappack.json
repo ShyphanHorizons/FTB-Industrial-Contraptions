@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "I": {
-      "item": "ftbic:iridium_plate"
+      "item": "ftbmaterials:iridium_plate"
     },
     "C": {
       "item": "ftbic:iridium_circuit"
@@ -21,7 +21,7 @@
     "I I"
   ],
   "result": {
-    "item": "gravisuitcontra:ultimate_lappack"
+    "id": "gravisuitcontra:ultimate_lappack"
   },
   "show_notification": false
 }

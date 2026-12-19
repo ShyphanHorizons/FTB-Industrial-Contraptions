@@ -8,7 +8,9 @@
       }
     },
     {
-      "ingredient": "#c:dyes/yellow"
+      "ingredient": {
+        "tag": "c:dyes/yellow"
+      }
     }
   ],
   "outputs": [

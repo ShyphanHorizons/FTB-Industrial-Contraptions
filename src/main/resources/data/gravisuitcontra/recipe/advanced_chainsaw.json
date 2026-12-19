@@ -3,7 +3,7 @@
   "category": "equipment",
   "key": {
     "I": {
-      "item": "ftbic:iridium_plate"
+      "item": "ftbmaterials:iridium_plate"
     },
     "X": {
       "item": "minecraft:diamond_axe"
@@ -27,7 +27,7 @@
     "AOA"
   ],
   "result": {
-    "item": "gravisuitcontra:advanced_chainsaw"
+    "id": "gravisuitcontra:advanced_chainsaw"
   },
   "show_notification": false
 }

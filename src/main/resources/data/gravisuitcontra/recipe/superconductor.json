@@ -9,7 +9,7 @@
       "item": "ftbic:graphene"
     },
     "X": {
-      "item": "ftbic:superconducting_cable"
+      "item": "ftbic:iv_cable"
     }
   },
   "pattern": [
@@ -19,7 +19,7 @@
   ],
   "result": {
     "count": 3,
-    "item": "gravisuitcontra:superconductor"
+    "id": "gravisuitcontra:superconductor"
   },
   "show_notification": false
 }

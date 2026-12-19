@@ -8,7 +8,9 @@
       }
     },
     {
-      "ingredient": "#c:dyes/orange"
+      "ingredient": {
+        "tag": "c:dyes/orange"
+      }
     }
   ],
   "outputs": [

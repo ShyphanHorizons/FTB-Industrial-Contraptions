@@ -12,7 +12,7 @@
       "item": "ftbic:advanced_heat_vent"
     },
     "I": {
-      "item": "ftbic:iridium_plate"
+      "item": "ftbmaterials:iridium_plate"
     }
   },
   "pattern": [
@@ -21,7 +21,7 @@
     "HXH"
   ],
   "result": {
-    "item": "gravisuitcontra:cooling_core"
+    "id": "gravisuitcontra:cooling_core"
   },
   "show_notification": false
 }

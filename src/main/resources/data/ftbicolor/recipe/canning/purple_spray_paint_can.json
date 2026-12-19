@@ -8,7 +8,9 @@
       }
     },
     {
-      "ingredient": "#c:dyes/purple"
+      "ingredient": {
+        "tag": "c:dyes/purple"
+      }
     }
   ],
   "outputs": [
