@@ -13,7 +13,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeType as MinecraftRecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.client.Minecraft;
 
