@@ -3,7 +3,7 @@ package dev.ftb.mods.ftbic.util;
 import dev.ftb.mods.ftbic.FTBIC;
 import dev.ftb.mods.ftbic.item.reactor.NuclearReactor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -106,8 +106,8 @@ public final class ReactorPresetLibrary {
 
 	private static ReactorDesign buildEntryLevel() {
 		List<ReactorDesign.DesignSlot> slots = new ArrayList<>();
-		Identifier rod = Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "dual_uranium_fuel_rod");
-		Identifier over = Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "overclocked_heat_vent");
+		ResourceLocation rod = ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "dual_uranium_fuel_rod");
+		ResourceLocation over = ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "overclocked_heat_vent");
 		String[] grid = {
 				"RVVR",
 				"VVVV",
@@ -122,8 +122,8 @@ public final class ReactorPresetLibrary {
 
 	private static ReactorDesign buildMidTier() {
 		List<ReactorDesign.DesignSlot> slots = new ArrayList<>();
-		Identifier rod = Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "dual_uranium_fuel_rod");
-		Identifier over = Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "overclocked_heat_vent");
+		ResourceLocation rod = ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "dual_uranium_fuel_rod");
+		ResourceLocation over = ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "overclocked_heat_vent");
 		String[] grid = {
 				"RVVVVR",
 				"VVVVVV",
@@ -136,7 +136,7 @@ public final class ReactorPresetLibrary {
 		return new ReactorDesign(ReactorDesign.CURRENT_VERSION, 3, 1.0D, slots);
 	}
 
-	private static void fillGrid(List<ReactorDesign.DesignSlot> slots, String[] grid, Identifier rod, Identifier vent) {
+	private static void fillGrid(List<ReactorDesign.DesignSlot> slots, String[] grid, ResourceLocation rod, ResourceLocation vent) {
 		for (int row = 0; row < grid.length; row++) {
 			String line = grid[row];
 			for (int col = 0; col < line.length(); col++) {
@@ -149,9 +149,9 @@ public final class ReactorPresetLibrary {
 
 	private static ReactorDesign buildMax() {
 		List<ReactorDesign.DesignSlot> slots = new ArrayList<>();
-		Identifier rod = Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "quad_uranium_fuel_rod");
-		Identifier over = Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "overclocked_heat_vent");
-		Identifier ref = Identifier.fromNamespaceAndPath(FTBIC.MOD_ID, "iridium_neutron_reflector");
+		ResourceLocation rod = ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "quad_uranium_fuel_rod");
+		ResourceLocation over = ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "overclocked_heat_vent");
+		ResourceLocation ref = ResourceLocation.fromNamespaceAndPath(FTBIC.MOD_ID, "iridium_neutron_reflector");
 
 		for (int col = 0; col < 9; col++) addSlot(slots, col, 0, over);
 		for (int col = 0; col < 9; col++) addSlot(slots, col, 5, over);
@@ -185,7 +185,7 @@ public final class ReactorPresetLibrary {
 		return new ReactorDesign(ReactorDesign.CURRENT_VERSION, 6, 1.0D, slots);
 	}
 
-	private static void addSlot(List<ReactorDesign.DesignSlot> out, int col, int row, Identifier id) {
+	private static void addSlot(List<ReactorDesign.DesignSlot> out, int col, int row, ResourceLocation id) {
 		out.add(new ReactorDesign.DesignSlot(row * NuclearReactor.MAX_COLUMNS + col, id));
 	}
 
