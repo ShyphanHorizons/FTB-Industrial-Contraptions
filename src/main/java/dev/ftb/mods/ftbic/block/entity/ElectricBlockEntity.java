@@ -12,6 +12,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -33,8 +35,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
@@ -125,42 +125,47 @@ public class ElectricBlockEntity extends BlockEntity implements ZapEnergyHandler
 	}
 
 	@Override
-	protected void saveAdditional(ValueOutput output) {
-		super.saveAdditional(output);
-		output.putDouble("Energy", energy);
-		if (burnt) {
-			output.putBoolean("Burnt", true);
-		}
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putDouble("Energy", energy);
+		if (burnt) tag.putBoolean("Burnt", true);
 		if (!placerId.equals(Util.NIL_UUID)) {
-			output.store("PlacerId", UUIDUtil.CODEC, placerId);
-			output.putString("PlacerName", placerName);
+			tag.putUUID("PlacerId", placerId);
+			tag.putString("PlacerName", placerName);
 		}
 		if (getSlotCount() > 0) {
-			ValueOutput.TypedOutputList<SlotStack> list = output.list("Inventory", SlotStack.CODEC);
+			ListTag list = new ListTag();
 			for (int slot = 0; slot < getSlotCount(); slot++) {
 				ItemStack stack = getStackInSlot(slot);
 				if (!stack.isEmpty()) {
-					list.add(new SlotStack(slot, stack));
+					CompoundTag entry = new CompoundTag();
+					entry.putInt("Slot", slot);
+					entry.put("Item", stack.save(registries));
+					list.add(entry);
 				}
 			}
+			tag.put("Inventory", list);
 		}
 	}
 
 	@Override
-	protected void loadAdditional(ValueInput input) {
-		super.loadAdditional(input);
-		energy = input.getDoubleOr("Energy", 0D);
-		burnt = input.getBooleanOr("Burnt", false);
-		placerId = input.read("PlacerId", UUIDUtil.CODEC).orElse(Util.NIL_UUID);
-		placerName = input.getStringOr("PlacerName", "");
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		energy = tag.getDouble("Energy");
+		burnt = tag.getBoolean("Burnt");
+		placerId = tag.hasUUID("PlacerId") ? tag.getUUID("PlacerId") : Util.NIL_UUID;
+		placerName = tag.getString("PlacerName");
 		if (getSlotCount() > 0) {
 			Arrays.fill(inputItems, ItemStack.EMPTY);
 			Arrays.fill(outputItems, ItemStack.EMPTY);
-			input.listOrEmpty("Inventory", SlotStack.CODEC).forEach(e -> {
-				if (e.slot >= 0 && e.slot < getSlotCount()) {
-					setStackInSlot(e.slot, e.stack);
+			ListTag list = tag.getList("Inventory", Tag.TAG_COMPOUND);
+			for (int i = 0; i < list.size(); i++) {
+				CompoundTag entry = list.getCompound(i);
+				int slot = entry.getInt("Slot");
+				if (slot >= 0 && slot < getSlotCount()) {
+					ItemStack.parse(registries, entry.getCompound("Item")).ifPresent(stack -> setStackInSlot(slot, stack));
 				}
-			});
+			}
 		}
 		initProperties();
 		upgradesChanged();
