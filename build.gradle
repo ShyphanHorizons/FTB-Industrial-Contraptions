@@ -10,6 +10,75 @@ tasks.named('wrapper', Wrapper).configure {
 	distributionType = Wrapper.DistributionType.BIN
 }
 
+// The Colorations textures are the upstream, hand-authored per-colour versions of
+// the normal FTBIC textures. Pull the pinned MIT resource pack at build time instead
+// of applying a destructive RGB tint to every face of every machine.
+def ftbicolorUpstreamCommit = 'dd9835fae4307ed045ad377164a791b9c265aec6'
+def ftbicolorGeneratedResources = layout.buildDirectory.dir('generated/ftbicolor-resource-pack')
+def ftbicolorZip = layout.buildDirectory.file("tmp/ftbicolor-${ftbicolorUpstreamCommit}.zip")
+
+tasks.register('prepareFtbicolorResourcePack') {
+    outputs.dir(ftbicolorGeneratedResources)
+    doLast {
+        def localOverridePack = file('src/main/resources/ftbicolor_override')
+        def outputRoot = ftbicolorGeneratedResources.get().asFile
+        project.delete(outputRoot)
+
+        if (localOverridePack.isDirectory()) {
+            copy {
+                from(localOverridePack)
+                into(new File(outputRoot, 'ftbicolor_override'))
+            }
+        } else {
+            def archiveFile = ftbicolorZip.get().asFile
+            archiveFile.parentFile.mkdirs()
+            if (!archiveFile.isFile()) {
+                def archiveUrl = new URL("https://codeload.github.com/WoXayZ/FTBIndustrialColorations/zip/${ftbicolorUpstreamCommit}")
+                archiveUrl.openConnection().with { connection ->
+                    connectTimeout = 15000
+                    readTimeout = 30000
+                    setRequestProperty('User-Agent', 'FTB-Industrial-Contraptions-build')
+                    connection.getInputStream().withCloseable { input ->
+                        archiveFile.withOutputStream { output -> output << input }
+                    }
+                }
+            }
+
+            copy {
+                from(zipTree(archiveFile)) {
+                    include '**/src/main/resources/ftbicolor_override/**'
+                    eachFile { details ->
+                        def marker = 'src/main/resources/ftbicolor_override/'
+                        def markerIndex = details.path.indexOf(marker)
+                        if (markerIndex >= 0) {
+                            details.path = 'ftbicolor_override/' + details.path.substring(markerIndex + marker.length())
+                        }
+                    }
+                    includeEmptyDirs = false
+                }
+                into(outputRoot)
+            }
+        }
+
+        // The upstream pack was authored for Minecraft 26.1.2. Re-declare the pack
+        // metadata for the 1.21.1 resource-pack format; the model and texture assets
+        // themselves remain the official Colorations assets.
+        def packMetadata = new File(outputRoot, 'ftbicolor_override/pack.mcmeta')
+        packMetadata.parentFile.mkdirs()
+        packMetadata.setText('''{
+  "pack": {
+    "pack_format": 34,
+    "description": "FTB Industrial Colorations original textures (Minecraft 1.21.1)"
+  }
+}
+''', 'UTF-8')
+    }
+}
+
+sourceSets.main.resources {
+    srcDir ftbicolorGeneratedResources
+}
+
 apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/v1/gradle/maven.gradle'
 apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/v1/gradle/publishing-2.gradle'
 apply from: 'https://raw.githubusercontent.com/FTBTeam/mods-meta/v1/gradle/utils.gradle'
@@ -61,7 +130,9 @@ neoForge {
     }
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+tasks.named('processResources', ProcessResources).configure {
+    dependsOn tasks.named('prepareFtbicolorResourcePack')
+}
 
 repositories {
 	mavenCentral()
