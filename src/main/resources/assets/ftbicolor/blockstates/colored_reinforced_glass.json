@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=white": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=orange": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=magenta": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=light_blue": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=yellow": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=lime": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=pink": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=gray": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=light_gray": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=cyan": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=purple": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=blue": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=brown": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=green": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=red": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    },
+    "color=black": {
+      "model": "ftbicolor:block/colored_reinforced_glass"
+    }
+  }
+}

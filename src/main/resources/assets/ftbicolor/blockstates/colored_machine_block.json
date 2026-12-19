@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "color=white": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=orange": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=magenta": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=light_blue": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=yellow": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=lime": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=pink": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=gray": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=light_gray": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=cyan": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=purple": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=blue": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=brown": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=green": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=red": {
+      "model": "ftbicolor:block/colored_machine_block"
+    },
+    "color=black": {
+      "model": "ftbicolor:block/colored_machine_block"
+    }
+  }
+}

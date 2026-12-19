@@ -1,6 +1,7 @@
 package dev.ftb.mods.ftbic.item;
 
 import dev.ftb.mods.ftbic.block.SprayPaintable;
+import com.ftbicolor.FTBIColor;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -19,6 +20,9 @@ public class SprayPaintCanItem extends Item {
 
 	@Override
 	public InteractionResult useOn(UseOnContext ctx) {
+		if (FTBIColor.consumeVanillaCan(ctx, dark)) {
+			return InteractionResult.SUCCESS;
+		}
 		BlockState state = ctx.getLevel().getBlockState(ctx.getClickedPos());
 		if (state.getBlock() instanceof SprayPaintable paintable) {
 			if (paintable.paint(state, ctx.getLevel(), ctx.getClickedPos(), dark)

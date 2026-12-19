@@ -61,6 +61,9 @@ neoForge {
         "gravisuitcontra" {
             sourceSet sourceSets.main
         }
+        "ftbicolor" {
+            sourceSet sourceSets.main
+        }
     }
 }
 

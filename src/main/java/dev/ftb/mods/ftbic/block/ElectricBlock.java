@@ -1,5 +1,7 @@
 package dev.ftb.mods.ftbic.block;
 
+import com.ftbicolor.FTBIColor;
+
 import dev.ftb.mods.ftbic.block.entity.ElectricBlockEntity;
 import dev.ftb.mods.ftbic.item.FTBICItems;
 import net.minecraft.core.BlockPos;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -43,7 +46,10 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 	public ElectricBlock(ElectricBlockInstance m, BlockBehaviour.Properties props) {
 		super(props.strength(3.5F).requiresCorrectToolForDrops());
 		electricBlockInstance = m;
-		BlockState state = getStateDefinition().any().setValue(SprayPaintable.DARK, false);
+		BlockState state = getStateDefinition().any()
+				.setValue(SprayPaintable.DARK, false)
+				.setValue(FTBIColor.COLOR, DyeColor.WHITE)
+				.setValue(FTBIColor.PAINTED, false);
 
 		if (m.facingProperty != null) {
 			state = state.setValue(m.facingProperty, Direction.SOUTH);
@@ -69,7 +75,7 @@ public class ElectricBlock extends Block implements EntityBlock, SprayPaintable 
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(SprayPaintable.DARK);
+		builder.add(SprayPaintable.DARK, FTBIColor.COLOR, FTBIColor.PAINTED);
 
 		if (ElectricBlockInstance.current != null) {
 			if (ElectricBlockInstance.current.facingProperty != null) {
