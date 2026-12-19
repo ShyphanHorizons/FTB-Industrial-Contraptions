@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "I": "ftbic:iridium_plate",
+    "I": "ftbic:iridium_alloy",
     "C": "ftbic:iridium_circuit",
     "A": "ftbic:antimatter_crystal",
     "L": "gravisuitcontra:advanced_lappack"
