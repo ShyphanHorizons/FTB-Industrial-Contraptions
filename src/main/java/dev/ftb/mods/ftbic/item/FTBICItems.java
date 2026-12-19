@@ -12,16 +12,10 @@ import dev.ftb.mods.ftbic.item.reactor.NeutronReflectorItem;
 import dev.ftb.mods.ftbic.item.reactor.ReactorPlatingItem;
 import dev.ftb.mods.ftbic.util.EnergyArmorMaterial;
 import dev.ftb.mods.ftbic.util.EnergyTier;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ArmorMaterials;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -36,7 +30,7 @@ public interface FTBICItems {
 	List<MaterialItem> MATERIALS = new ArrayList<>();
 
 	static Item.Properties props(ResourceLocation name) {
-		return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, name));
+		return new Item.Properties();
 	}
 
 	static double safeGet(ModConfigSpec.DoubleValue value, double fallback) {
@@ -182,33 +176,22 @@ public interface FTBICItems {
 	DeferredItem<Item> EJECTOR_UPGRADE = REGISTRY.register("ejector_upgrade", name -> new UpgradeItem(props(name), 1));
 
 	DeferredItem<Item> MECHANICAL_ELYTRA = REGISTRY.register("mechanical_elytra", name ->
-			new MechanicalElytraItem(props(name)
-					.component(DataComponents.GLIDER, Unit.INSTANCE)
-					.humanoidArmor(ArmorMaterials.IRON,
-							ArmorItem.Type.CHESTPLATE)));
+			new MechanicalElytraItem(props(name)));
 	DeferredItem<Item> CARBON_HELMET = REGISTRY.register("carbon_helmet", name ->
-			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorItem.Type.HELMET), EnergyArmorMaterial.CARBON, EquipmentSlot.HEAD));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.HEAD));
 	DeferredItem<Item> CARBON_CHESTPLATE = REGISTRY.register("carbon_chestplate", name ->
-			new EnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorItem.Type.CHESTPLATE), EnergyArmorMaterial.CARBON));
+			new EnergyArmorItem(props(name), EnergyArmorMaterial.CARBON));
 	DeferredItem<Item> CARBON_LEGGINGS = REGISTRY.register("carbon_leggings", name ->
-			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorItem.Type.LEGGINGS), EnergyArmorMaterial.CARBON, EquipmentSlot.LEGS));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.LEGS));
 	DeferredItem<Item> CARBON_BOOTS = REGISTRY.register("carbon_boots", name ->
-			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.DIAMOND,
-					ArmorItem.Type.BOOTS), EnergyArmorMaterial.CARBON, EquipmentSlot.FEET));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.CARBON, EquipmentSlot.FEET));
 	DeferredItem<Item> QUANTUM_HELMET = REGISTRY.register("quantum_helmet", name ->
-			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorItem.Type.HELMET), EnergyArmorMaterial.QUANTUM, EquipmentSlot.HEAD));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.HEAD));
 	DeferredItem<Item> QUANTUM_CHESTPLATE = REGISTRY.register("quantum_chestplate", name ->
-			new EnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorItem.Type.CHESTPLATE), EnergyArmorMaterial.QUANTUM));
+			new EnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM));
 	DeferredItem<Item> QUANTUM_LEGGINGS = REGISTRY.register("quantum_leggings", name ->
-			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorItem.Type.LEGGINGS), EnergyArmorMaterial.QUANTUM, EquipmentSlot.LEGS));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.LEGS));
 	DeferredItem<Item> QUANTUM_BOOTS = REGISTRY.register("quantum_boots", name ->
-			new DummyEnergyArmorItem(props(name).humanoidArmor(ArmorMaterials.NETHERITE,
-					ArmorItem.Type.BOOTS), EnergyArmorMaterial.QUANTUM, EquipmentSlot.FEET));
+			new DummyEnergyArmorItem(props(name), EnergyArmorMaterial.QUANTUM, EquipmentSlot.FEET));
 	DeferredItem<Item> NUKE_ARROW = REGISTRY.register("nuke_arrow", name -> new NukeArrowItem(props(name)));
 }
