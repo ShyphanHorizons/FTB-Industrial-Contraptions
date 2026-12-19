@@ -37,10 +37,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import dev.ftb.mods.ftbic.util.CachedEnergyStorage;
 import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -452,79 +448,6 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 		return peerLevel.getBlockEntity(linkedPos) instanceof TeleporterBlockEntity t ? t : null;
 	}
 
-	public int tryInsertItem(ItemResource resource, int amount, TransactionContext tx) {
-		if (resource.isEmpty() || amount <= 0) return 0;
-		int inserted = 0;
-		for (int i = 0; i < sendItems.length && inserted < amount; i++) {
-			inserted += insertItemAt(i, resource, amount - inserted, tx);
-		}
-		return inserted;
-	}
-
-	public int insertItemAt(int index, ItemResource resource, int amount, TransactionContext tx) {
-		if (index < 0 || index >= sendItems.length) return 0;
-		if (resource.isEmpty() || amount <= 0) return 0;
-		ItemStack existing = sendItems[index];
-		int cap = Math.min(resource.getMaxStackSize(), 64);
-		int room;
-		if (existing.isEmpty()) room = cap;
-		else if (!resource.matches(existing)) return 0;
-		else room = cap - existing.getCount();
-		int accepted = Math.min(amount, room);
-		if (accepted <= 0) return 0;
-		snapshotItems(tx);
-		if (existing.isEmpty()) sendItems[index] = resource.toStack(accepted);
-		else { ItemStack grown = existing.copy(); grown.grow(accepted); sendItems[index] = grown; }
-		return accepted;
-	}
-
-	public int tryExtractItem(ItemResource resource, int amount, TransactionContext tx) {
-		if (resource.isEmpty() || amount <= 0) return 0;
-		int extracted = 0;
-		for (int i = 0; i < receiveItems.length && extracted < amount; i++) {
-			extracted += extractItemAt(i, resource, amount - extracted, tx);
-		}
-		return extracted;
-	}
-
-	public int extractItemAt(int slotOffset, ItemResource resource, int amount, TransactionContext tx) {
-		if (slotOffset < 0 || slotOffset >= receiveItems.length) return 0;
-		if (resource.isEmpty() || amount <= 0) return 0;
-		ItemStack existing = receiveItems[slotOffset];
-		if (existing.isEmpty() || !resource.matches(existing)) return 0;
-		int taken = Math.min(amount, existing.getCount());
-		snapshotItems(tx);
-		ItemStack shrunk = existing.copy();
-		shrunk.shrink(taken);
-		receiveItems[slotOffset] = shrunk.isEmpty() ? ItemStack.EMPTY : shrunk;
-		return taken;
-	}
-
-	public int tryInsertFluid(FluidResource resource, int amount, TransactionContext tx) {
-		if (resource.isEmpty() || amount <= 0) return 0;
-		Fluid f = resource.getFluid();
-		if (sendFluid != Fluids.EMPTY && sendFluid != f) return 0;
-		int room = TANK_CAPACITY - sendFluidAmount;
-		int accepted = Math.min(amount, room);
-		if (accepted <= 0) return 0;
-		snapshotFluids(tx);
-		sendFluid = f;
-		sendFluidAmount += accepted;
-		return accepted;
-	}
-
-	public int tryExtractFluid(FluidResource resource, int amount, TransactionContext tx) {
-		if (resource.isEmpty() || amount <= 0) return 0;
-		Fluid f = resource.getFluid();
-		if (receiveFluid == Fluids.EMPTY || receiveFluid != f) return 0;
-		int taken = Math.min(amount, receiveFluidAmount);
-		if (taken <= 0) return 0;
-		snapshotFluids(tx);
-		receiveFluidAmount -= taken;
-		if (receiveFluidAmount <= 0) { receiveFluid = Fluids.EMPTY; receiveFluidAmount = 0; }
-		return taken;
-	}
-
 	public int insertIntoReceiveDirect(ItemResource resource, int amount) {
 		if (resource.isEmpty() || amount <= 0) return 0;
 		int cap = Math.min(resource.getMaxStackSize(), 64);
@@ -537,6 +460,31 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 				receiveItems[i] = resource.toStack(take);
 				inserted += take;
 			} else if (resource.matches(existing)) {
+				int room = cap - existing.getCount();
+				if (room <= 0) continue;
+				int take = Math.min(want, room);
+				ItemStack grown = existing.copy();
+				grown.grow(take);
+				receiveItems[i] = grown;
+				inserted += take;
+			}
+		}
+		if (inserted > 0) setChanged();
+		return inserted;
+	}
+
+	public int insertIntoReceiveDirect(ItemStack stack, int amount) {
+		if (stack.isEmpty() || amount <= 0) return 0;
+		int cap = Math.min(stack.getMaxStackSize(), 64);
+		int inserted = 0;
+		for (int i = 0; i < receiveItems.length && inserted < amount; i++) {
+			ItemStack existing = receiveItems[i];
+			int want = amount - inserted;
+			if (existing.isEmpty()) {
+				int take = Math.min(want, cap);
+				receiveItems[i] = stack.copyWithCount(take);
+				inserted += take;
+			} else if (ItemStack.isSameItemSameComponents(existing, stack)) {
 				int room = cap - existing.getCount();
 				if (room <= 0) continue;
 				int take = Math.min(want, room);
@@ -571,7 +519,7 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 			ItemStack src = sendItems[i];
 			if (src.isEmpty()) continue;
 			int want = Math.min(src.getCount(), itemBudget);
-			int moved = peer.insertIntoReceiveDirect(ItemResource.of(src), want);
+			int moved = peer.insertIntoReceiveDirect(src, want);
 			if (moved > 0) {
 				ItemStack shrunk = src.copy();
 				shrunk.shrink(moved);
@@ -598,7 +546,7 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 		for (int i = 0; i < sendItems.length; i++) {
 			ItemStack s = sendItems[i];
 			if (s.isEmpty()) continue;
-			int moved = insertIntoReceiveDirect(ItemResource.of(s), s.getCount());
+			int moved = insertIntoReceiveDirect(s, s.getCount());
 			if (moved > 0) {
 				ItemStack shrunk = s.copy();
 				shrunk.shrink(moved);
@@ -633,59 +581,6 @@ public class TeleporterBlockEntity extends GeneratorBlockEntity {
 
 	public boolean isSendSlot(int index) { return index >= 0 && index < SEND_SLOTS; }
 	public boolean isReceiveSlot(int index) { return index >= SEND_SLOTS && index < SEND_SLOTS + RECEIVE_SLOTS; }
-
-	private record ItemSnapshot(ItemStack[] send, ItemStack[] receive) {}
-	private record FluidSnapshot(Fluid sendFluid, int sendAmount, Fluid receiveFluid, int receiveAmount) {}
-
-	private final SnapshotJournal<ItemSnapshot> itemJournal = new SnapshotJournal<>() {
-		@Override
-		protected ItemSnapshot createSnapshot() {
-			ItemStack[] s = new ItemStack[sendItems.length];
-			ItemStack[] r = new ItemStack[receiveItems.length];
-			for (int i = 0; i < s.length; i++) s[i] = sendItems[i].copy();
-			for (int i = 0; i < r.length; i++) r[i] = receiveItems[i].copy();
-			return new ItemSnapshot(s, r);
-		}
-
-		@Override
-		protected void revertToSnapshot(ItemSnapshot snap) {
-			System.arraycopy(snap.send(), 0, sendItems, 0, sendItems.length);
-			System.arraycopy(snap.receive(), 0, receiveItems, 0, receiveItems.length);
-		}
-
-		@Override
-		protected void onRootCommit(ItemSnapshot original) {
-			setChanged();
-		}
-	};
-
-	private final SnapshotJournal<FluidSnapshot> fluidJournal = new SnapshotJournal<>() {
-		@Override
-		protected FluidSnapshot createSnapshot() {
-			return new FluidSnapshot(sendFluid, sendFluidAmount, receiveFluid, receiveFluidAmount);
-		}
-
-		@Override
-		protected void revertToSnapshot(FluidSnapshot snap) {
-			sendFluid = snap.sendFluid();
-			sendFluidAmount = snap.sendAmount();
-			receiveFluid = snap.receiveFluid();
-			receiveFluidAmount = snap.receiveAmount();
-		}
-
-		@Override
-		protected void onRootCommit(FluidSnapshot original) {
-			setChanged();
-		}
-	};
-
-	private void snapshotItems(TransactionContext tx) {
-		itemJournal.updateSnapshots(tx);
-	}
-
-	private void snapshotFluids(TransactionContext tx) {
-		fluidJournal.updateSnapshots(tx);
-	}
 
 	private void balancePairEnergy() {
 		if (!(level instanceof ServerLevel serverLevel)) return;
